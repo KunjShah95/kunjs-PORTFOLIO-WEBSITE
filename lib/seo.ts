@@ -96,7 +96,7 @@ export function pageMeta({
   const socialTitle = ogTitle ?? title;
   const socialDescription = ogDescription ?? description;
   const socialImage = image ?? {
-    url: `${ORIGIN}/og-image.png`,
+    url: `${ORIGIN}/og-image-v2.png`,
     width: 1200,
     height: 630,
     alt: socialTitle,

@@ -114,7 +114,7 @@ export function PersonSiteJsonLd() {
               height: 512,
               caption: `${site.name} | ${site.role}`,
             },
-            image: `${ORIGIN}/og-image.png`,
+            image: `${ORIGIN}/og-image-v2.png`,
             email: `mailto:${site.email}`,
             description:
               "AI engineering practice building production agent systems, RAG pipelines, edge computer vision, and full-stack AI applications for teams shipping real products.",
@@ -444,7 +444,7 @@ export function blogPostingJsonLd({
     wordCount,
     keywords: keywords.join(", "),
     articleSection: section,
-    image: image ? [image] : [`${ORIGIN}/og-image.png`],
+    image: image ? [image] : [`${ORIGIN}/og-image-v2.png`],
     author: { "@id": PERSON_ID },
     publisher: { "@id": ORGANIZATION_ID },
     isPartOf: { "@id": BLOG_ID },
