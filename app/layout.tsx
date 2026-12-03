@@ -147,6 +147,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // The site ships its own light and dark themes. Declaring that stops mobile
+  // browsers (Android force-dark, in-app browsers) from algorithmically
+  // inverting the light theme, which left the fixed bottom bar light on a
+  // darkened page.
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({

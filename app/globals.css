@@ -235,6 +235,10 @@
    block Tailwind emits from `@theme` without relying on source order.
    ========================================================================== */
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
 :root[data-theme="dark"] {
   color-scheme: dark;
 
