@@ -25,8 +25,11 @@ import { site } from "@/lib/site-data";
  *    like a real badge on a strap, then keeps a slow idle sway.
  * 2. Tilt. Over the card, it leans toward the cursor in 3D and a soft
  *    glare follows the pointer across the laminate.
- * 3. Throw. It can be grabbed (mouse or touch) and pulled; the rotation
- *    follows the pull and it springs back on release.
+ * 3. Throw. It can be grabbed and pulled; the rotation follows the pull
+ *    and it springs back on release. On touch only a sideways pull is
+ *    taken: vertical swipes belong to the page, so the card never traps
+ *    scrolling on a phone (`touch-action: pan-y`, and the browser's
+ *    pointercancel on scroll releases the card).
  *
  * Reduced motion drops only the motion nobody asked for (settle swing and idle
  * sway). Tilt and throw are user-driven and stay.
@@ -90,7 +93,7 @@ export function HeroBadge({ className }: { className?: string }) {
   });
   const rotate = useTransform(() => sway.get() + pullRotate.get());
   const y = pullY;
-  const start = useRef<{ px: number; py: number } | null>(null);
+  const start = useRef<{ px: number; py: number; touch: boolean } | null>(null);
 
   // Resistance grows with distance, like a strap pulling back.
   const elastic = (d: number) => Math.sign(d) * Math.min(Math.abs(d) * 0.55, 260);
@@ -100,6 +103,7 @@ export function HeroBadge({ className }: { className?: string }) {
     start.current = {
       px: e.clientX - pullX.get() / 0.55,
       py: e.clientY - pullY.get() / 0.55,
+      touch: e.pointerType === "touch",
     };
     tiltX.set(0);
     tiltY.set(0);
@@ -107,7 +111,7 @@ export function HeroBadge({ className }: { className?: string }) {
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!start.current) return;
     pullX.set(elastic(e.clientX - start.current.px));
-    pullY.set(elastic(e.clientY - start.current.py));
+    if (!start.current.touch) pullY.set(elastic(e.clientY - start.current.py));
   };
   const release = () => {
     if (!start.current) return;
@@ -137,7 +141,7 @@ export function HeroBadge({ className }: { className?: string }) {
   return (
     <div className={cn("relative flex flex-col items-center", className)}>
       <motion.div
-        className="relative flex flex-col items-center cursor-grab active:cursor-grabbing touch-none select-none"
+        className="relative flex flex-col items-center cursor-grab active:cursor-grabbing touch-pan-y select-none"
         onLostPointerCapture={release}
         onPointerCancel={release}
         onPointerDown={onPointerDown}
@@ -148,15 +152,11 @@ export function HeroBadge({ className }: { className?: string }) {
         style={{ x: pullX, y, rotate, transformOrigin: "50% -60%" }}
       >
         {/* Strap: runs up and fades out before it reaches the header or the
-            headline. Woven text, like a real event lanyard. */}
+            headline. */}
         <div
           aria-hidden="true"
-          className="absolute bottom-[calc(100%-6px)] left-1/2 -translate-x-1/2 w-7 h-20 lg:h-36 overflow-hidden rounded-b-sm bg-signal shadow-[inset_-3px_0_0_rgb(0_0_0/0.12),inset_3px_0_0_rgb(255_255_255/0.18)] [mask-image:linear-gradient(to_top,#000_55%,transparent)]"
-        >
-          <span className="absolute left-1/2 bottom-3 -translate-x-1/2 whitespace-nowrap [writing-mode:vertical-rl] rotate-180 font-mono text-[9px] font-semibold uppercase tracking-[0.3em] text-[#0d0d0c]/75">
-            {site.name} &middot; AI Engineer &middot; {site.name}
-          </span>
-        </div>
+          className="absolute bottom-[calc(100%-6px)] left-1/2 -translate-x-1/2 w-7 h-20 lg:h-36 rounded-b-sm bg-signal shadow-[inset_-3px_0_0_rgb(0_0_0/0.12),inset_3px_0_0_rgb(255_255_255/0.18)] [mask-image:linear-gradient(to_top,#000_55%,transparent)]"
+        />
 
         {/* Clip */}
         <div aria-hidden="true" className="relative z-10 -mb-3 flex flex-col items-center">
@@ -167,7 +167,7 @@ export function HeroBadge({ className }: { className?: string }) {
         {/* Card */}
         <div className="[perspective:900px]">
           <motion.figure
-            className="relative w-[248px] sm:w-[280px] rounded-[22px] border border-border-hairline bg-surface-card p-3 shadow-[0_1px_0_rgb(255_255_255/0.7)_inset,0_40px_80px_-30px_rgb(13_13_12/0.45),0_10px_24px_-12px_rgb(13_13_12/0.25)] [transform-style:preserve-3d]"
+            className="relative w-[220px] sm:w-[264px] rounded-[22px] border border-border-hairline bg-surface-card p-3 shadow-[0_1px_0_rgb(255_255_255/0.7)_inset,0_40px_80px_-30px_rgb(13_13_12/0.45),0_10px_24px_-12px_rgb(13_13_12/0.25)] [transform-style:preserve-3d]"
             onPointerLeave={onCardLeave}
             onPointerMove={onCardMove}
             style={{ rotateX, rotateY }}
@@ -182,13 +182,6 @@ export function HeroBadge({ className }: { className?: string }) {
             {/* Punched slot the clip goes through. */}
             <div aria-hidden="true" className="mx-auto mb-3 h-2 w-12 rounded-full bg-surface-container shadow-[inset_0_1px_2px_rgb(0_0_0/0.18)]" />
 
-            <div className="flex items-center justify-between px-1 pb-3">
-              <span className="eyebrow text-text-muted">Engineer</span>
-              <span className="grid h-6 w-6 place-items-center rounded-md bg-primary font-mono text-[9px] font-semibold text-on-primary">
-                {site.initials}
-              </span>
-            </div>
-
             <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-surface-container">
               <Image
                 alt={`${site.name} at DevFest Baroda, wearing a conference lanyard.`}
@@ -196,50 +189,20 @@ export function HeroBadge({ className }: { className?: string }) {
                 draggable={false}
                 fill
                 priority
-                sizes="280px"
+                sizes="(min-width: 640px) 264px, 220px"
                 src="/profile.png"
               />
-              <span className="absolute bottom-2 left-2 rounded-full bg-[#0d0d0c]/70 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#f2f1ec] backdrop-blur-sm">
-                DevFest Baroda
-              </span>
             </div>
 
             <figcaption className="flex flex-col gap-1 px-1 pt-4">
-              <span className="text-[1.625rem] leading-none font-semibold tracking-[-0.04em] text-text-primary">
+              <span className="text-[1.5rem] leading-none font-semibold tracking-[-0.04em] text-text-primary">
                 {site.name}
               </span>
-              <span className="font-body-sm text-body-sm text-text-secondary">
-                Agents &middot; Search &middot; Full-stack AI
-              </span>
+              <span className="font-body-sm text-body-sm text-text-secondary">AI engineer, {site.location}</span>
             </figcaption>
-
-            <div className="mt-4 flex items-end justify-between gap-3 border-t border-dashed border-border-dotted px-1 pt-3">
-              <span className="flex flex-col gap-1">
-                <span className="flex items-center gap-1.5 font-body-sm text-[12px] text-text-primary">
-                  <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inset-0 rounded-full bg-accent-emerald opacity-60 animate-ping" />
-                    <span className="relative h-1.5 w-1.5 rounded-full bg-accent-emerald" />
-                  </span>
-                  Booking projects
-                </span>
-                <span className="eyebrow text-text-muted">{site.location}</span>
-              </span>
-              {/* Decorative barcode. */}
-              <span
-                aria-hidden="true"
-                className="h-7 w-20 opacity-80 [background:repeating-linear-gradient(90deg,var(--color-text-primary)_0_2px,transparent_2px_4px,var(--color-text-primary)_4px_5px,transparent_5px_8px,var(--color-text-primary)_8px_11px,transparent_11px_12px)]"
-              />
-            </div>
           </motion.figure>
         </div>
       </motion.div>
-
-      <p aria-hidden="true" className="mt-8 hidden md:flex items-center gap-2 text-text-muted">
-        <span className="display-accent text-[1.25rem]">go on, give it a pull</span>
-        <svg fill="none" height="18" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" viewBox="0 0 24 24" width="18">
-          <path d="M4 18c4-1 8-5 9-12M13 6l-3 2M13 6l2 3" />
-        </svg>
-      </p>
     </div>
   );
 }

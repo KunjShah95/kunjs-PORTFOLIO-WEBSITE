@@ -146,10 +146,6 @@ export default async function HomePage() {
 
           <div className="shell-container relative z-10 w-full grid gap-12 lg:grid-cols-12 lg:gap-x-12 lg:items-center pt-28 pb-24 md:pt-28 md:pb-24">
             <div className="flex flex-col gap-7 lg:col-span-7">
-              <p className="eyebrow text-text-muted title-card [animation-delay:0.1s]">
-                Kunj Shah presents &middot; an applied AI engineer
-              </p>
-
               {/* Plain text in one node, painted on the first frame (it starts
                   blurred, never invisible): this is the LCP element. */}
               <h1
