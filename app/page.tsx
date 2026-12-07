@@ -5,7 +5,6 @@ import { DemoVideo } from "@/components/projects/demo-video";
 import { Icon } from "@/components/icon";
 import { HeroBadge } from "@/components/home/hero-badge";
 import { ServicesBento } from "@/components/home/services-bento";
-import { LocalClock } from "@/components/ui/local-clock";
 import { CopyEmailRow } from "@/components/ui/copy-email";
 import { ProofLinks } from "@/components/ui/proof-links";
 import {
@@ -111,10 +110,6 @@ export default async function HomePage() {
           <div className="flex flex-col gap-7 lg:col-span-7">
             <p className="title-card [animation-delay:0.05s] flex flex-wrap items-center gap-x-3 gap-y-1 eyebrow text-text-muted">
               <span>{site.name}</span>
-              <span aria-hidden="true">/</span>
-              <span>AI engineer at {currentJob.company}</span>
-              <span aria-hidden="true">/</span>
-              <LocalClock />
             </p>
 
             <h1
