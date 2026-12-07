@@ -306,9 +306,10 @@ function Search() {
               <div className="sb-answer" data-done={s.done || undefined} data-layout={wide ? "wide" : "compact"} data-on={s.on || undefined}>
                 <p className="sb-answer__q">How many leave days carry over?</p>
                 <p className="sb-answer__a">
-                  Up to 10 unused days carry into the next year
-                  <sup className="sb-cite">1</sup>, and they expire at the end of
-                  March<sup className="sb-cite">2</sup>.
+                  Up to 10 unused days carry into the next{" "}
+                  <span className="whitespace-nowrap">year<sup className="sb-cite">1</sup>,</span>{" "}
+                  and they expire at the end of{" "}
+                  <span className="whitespace-nowrap">March<sup className="sb-cite">2</sup>.</span>
                 </p>
                 <div className="sb-sources">
                   {SOURCES.map((src, i) => (
@@ -321,7 +322,7 @@ function Search() {
                 </div>
                 <div className="sb-eval">
                   <span className="sb-eval__tick">✓</span>
-                  retrieval eval &middot; 20 questions &middot; above the floor
+                  {wide ? "retrieval eval · 20 questions · above the floor" : "eval · 20 questions · passed"}
                 </div>
               </div>
             )}

@@ -272,6 +272,9 @@
     font-size: 14px;
     line-height: 21px;
     color: var(--ink);
+    /* Only the card's empty edge bleeds off the tile; the words stop at
+       the tile's own padding, so nothing readable is ever cut. */
+    padding-right: calc(var(--pad) + 40px + 22px);
   }
   & .sb-answer__q {
     margin: 0;

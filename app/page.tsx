@@ -104,7 +104,7 @@ export default async function HomePage() {
             node, painted on the first frame. */}
         <section
           aria-labelledby="hero-title"
-          className="grid gap-12 pt-6 md:pt-10 lg:grid-cols-12 lg:gap-x-10 lg:items-center"
+          className="grid gap-12 lg:grid-cols-12 lg:gap-x-10 lg:items-start"
           id="about"
         >
           <div className="flex flex-col gap-7 lg:col-span-7">
@@ -173,7 +173,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="theme-paper relative lg:col-span-5 flex justify-center pt-10 lg:pt-0">
+          <div className="theme-paper relative lg:col-span-5 flex justify-center pt-10 lg:pt-16">
             <HeroBadge />
           </div>
         </section>
@@ -496,14 +496,14 @@ export default async function HomePage() {
                 },
               ].map((row) => (
                 <li
-                  className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 border-t border-border-hairline py-4 md:grid-cols-[14rem_1fr_auto] md:items-baseline"
+                  className="grid gap-y-1 border-t border-border-hairline py-4 md:grid-cols-[14rem_1fr_auto] md:gap-x-6 md:items-baseline"
                   key={row.name}
                 >
                   <span className="font-body-md text-body-md font-medium text-text-primary">{row.name}</span>
-                  <span className="font-label-meta text-[14px] text-text-primary text-right md:order-last" data-numeric>
+                  <span className="font-label-meta text-[14px] text-text-primary md:text-right md:order-last" data-numeric>
                     {row.price}
                   </span>
-                  <span className="col-span-2 md:col-span-1 font-body-sm text-body-sm text-text-secondary">{row.body}</span>
+                  <span className="font-body-sm text-body-sm text-text-secondary">{row.body}</span>
                 </li>
               ))}
             </ul>

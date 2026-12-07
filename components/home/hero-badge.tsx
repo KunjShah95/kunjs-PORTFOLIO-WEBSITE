@@ -155,7 +155,7 @@ export function HeroBadge({ className }: { className?: string }) {
             headline. */}
         <div
           aria-hidden="true"
-          className="absolute bottom-[calc(100%-6px)] left-1/2 -translate-x-1/2 w-7 h-20 lg:h-36 rounded-b-sm bg-signal shadow-[inset_-3px_0_0_rgb(0_0_0/0.12),inset_3px_0_0_rgb(255_255_255/0.18)] [mask-image:linear-gradient(to_top,#000_55%,transparent)]"
+          className="absolute bottom-[calc(100%-6px)] left-1/2 -translate-x-1/2 w-7 h-20 lg:h-24 rounded-b-sm bg-signal shadow-[inset_-3px_0_0_rgb(0_0_0/0.12),inset_3px_0_0_rgb(255_255_255/0.18)] [mask-image:linear-gradient(to_top,#000_55%,transparent)]"
         />
 
         {/* Clip */}

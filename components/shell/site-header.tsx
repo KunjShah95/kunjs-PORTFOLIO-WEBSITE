@@ -73,9 +73,6 @@ export function SiteHeader() {
             <span className="font-headline-md text-headline-md text-text-primary truncate tracking-tight">
               {site.name}
             </span>
-            <span className="font-body-sm text-body-sm text-text-muted truncate xl:hidden">
-              {site.role}
-            </span>
           </span>
         </Link>
 
