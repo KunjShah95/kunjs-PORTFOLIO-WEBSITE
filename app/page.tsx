@@ -20,8 +20,11 @@ import { ArrowAffordance } from "@/components/ui/primitives";
 import {
   clientFaqs,
   clientProof,
+  education,
   engagements,
+  githubClaimFloors,
   githubClaimFloorsLabel,
+  jobs,
   indexItems,
   mergedContributions,
   metrics,
@@ -68,7 +71,7 @@ export const metadata: Metadata = {
       "generative AI consultant India",
       "machine learning engineer Gujarat",
     ],
-    ogTitle: "Kunj Shah | I build the AI feature, then prove it works",
+    ogTitle: "Kunj Shah | AI systems that keep working after the demo",
     ogDescription:
       "Agents, document search and full-stack AI apps for founders and small teams, shipped in two to four weeks with the tests that prove they work.",
   }),
@@ -96,6 +99,7 @@ export default async function HomePage() {
   const [lead, ...rest] = featured.map(
     (slug) => projects.find((p) => p.slug === slug)!,
   );
+  const [currentJob, previousJob] = jobs;
   const upstream = mergedContributions.filter((c) => c.caseStudy).slice(0, 2);
 
   return (
@@ -120,10 +124,9 @@ export default async function HomePage() {
       />
       <div className="stack-page">
         {/* ---------------------------------------------------- scene 01 */}
-        {/* The opening scene. A full-bleed dark set: letterbox bars that open
-            like a curtain, film grain, a spotlight on the badge, and film
-            metadata in the bars. Who, what, for whom and the next step are
-            still all inside the first screen. */}
+        {/* The opening screen. Dark and quiet: one warm light behind the
+            badge, no grain or letterbox. Who, what, and the next step all
+            sit inside the first screen. */}
         <section
           aria-labelledby="hero-title"
           className="full-bleed theme-ink relative isolate overflow-hidden bg-surface text-text-primary -mt-24 md:-mt-32 lg:-mt-36 min-h-[100svh] flex items-center"
@@ -131,37 +134,34 @@ export default async function HomePage() {
         >
           {/* Set lighting: a warm pool behind the badge, edges falling off. */}
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_72%_45%,rgb(255_140_80/0.16),transparent_55%),radial-gradient(ellipse_at_center,transparent_40%,rgb(0_0_0/0.75))]" />
-          <div aria-hidden="true" className="spotlight-beam absolute -z-10 top-0 right-[4%] h-full w-[46%] hidden lg:block" />
-          <div aria-hidden="true" className="absolute inset-0 z-20 overflow-hidden pointer-events-none">
-            <div className="film-grain absolute" />
-          </div>
-
-          {/* Letterbox bars, with the local time written on the bottom one. */}
-          <div aria-hidden="true" className="letterbox-top absolute inset-x-0 top-0 z-30 bg-black" />
-          <div className="letterbox-bottom absolute inset-x-0 bottom-0 z-30 bg-black flex items-center">
-            <div className="shell-container flex items-center justify-end gap-4 eyebrow text-[#8f8d85]">
-              <LocalClock />
-            </div>
-          </div>
 
           <div className="shell-container relative z-10 w-full grid gap-12 lg:grid-cols-12 lg:gap-x-12 lg:items-center pt-28 pb-24 md:pt-28 md:pb-24">
             <div className="flex flex-col gap-7 lg:col-span-7">
               {/* Plain text in one node, painted on the first frame (it starts
                   blurred, never invisible): this is the LCP element. */}
+              <p className="title-card [animation-delay:0.1s] flex flex-wrap items-center gap-x-3 gap-y-1 eyebrow text-text-muted">
+                <span>{site.name}</span>
+                <span aria-hidden="true">/</span>
+                <span>AI engineer</span>
+                <span aria-hidden="true">/</span>
+                <LocalClock />
+              </p>
+
               <h1
-                className="text-[clamp(2.75rem,1.5rem+4.6vw,5rem)] leading-[0.96] font-semibold tracking-[-0.05em] text-text-primary text-balance"
+                className="text-[clamp(2.5rem,1.4rem+4.2vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-text-primary text-balance"
                 id="hero-title"
               >
-                <span className="title-card block [animation-delay:0.15s]">I build the AI</span>
-                <span className="title-card block [animation-delay:0.22s]">feature, then</span>
-                <span className="title-card block [animation-delay:0.3s] display-accent text-[1.08em] tracking-[-0.03em] text-signal-ink">
-                  prove it works.
+                <span className="title-card block [animation-delay:0.15s]">I build AI systems</span>
+                <span className="title-card block [animation-delay:0.22s] text-text-secondary">
+                  that keep working after the demo.
                 </span>
               </h1>
 
-              <p className="title-card [animation-delay:0.38s] font-body-lg text-body-lg text-text-secondary max-w-[52ch]">
-                I&apos;m {site.name}, an AI engineer in Ahmedabad.{" "}
-                {site.offer}
+              <p className="title-card [animation-delay:0.3s] font-body-lg text-body-lg text-text-secondary max-w-[54ch]">
+                Agents, document search and full-stack AI apps, each with the
+                tests that show where it holds and where it breaks. I&apos;m in
+                my final year of Computer Science at Indus University and
+                working on production AI at Ideaboat.
               </p>
 
               <div className="title-card [animation-delay:0.45s] flex flex-col gap-5">
@@ -271,6 +271,102 @@ export default async function HomePage() {
             <span className="text-text-primary font-medium">Microsoft</span>.
             Every number on this page links to the work behind it.
           </p>
+        </section>
+
+        {/* ------------------------------------------------------------ about */}
+        {/* Who is behind the work, in plain first person. Every line here is
+            drawn from site-data (jobs, education, claim floors), so the bio
+            can never drift from the rest of the site. */}
+        <section aria-labelledby="about-title" className="grid gap-12 lg:grid-cols-12 lg:gap-x-12 scroll-mt-24" id="me">
+          <div className="flex flex-col gap-8 lg:col-span-7">
+            <div className="flex flex-col gap-4">
+              <span className="eyebrow text-text-muted">About</span>
+              <h2
+                className="text-[clamp(2rem,1.3rem+2.6vw,3.25rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-text-primary text-balance"
+                id="about-title"
+              >
+                The person behind the work.
+              </h2>
+            </div>
+            <div className="flex flex-col gap-5 font-body-lg text-body-lg text-text-secondary max-w-[60ch]">
+              <p>
+                I&apos;m Kunj, {site.age}, a final-year Computer Science student
+                at {education.institution} in {site.location.split(",")[0]}. Most
+                of my time goes into the part of AI products that demos skip:
+                checking that an agent did what it says it did, making search
+                show where an answer came from, and keeping logs that tell you
+                which step broke.
+              </p>
+              <p>
+                Since July I&apos;ve been at {currentJob.company}, building AI/ML
+                features in Python and FastAPI services with React and Node on
+                the front. Before that I spent three months at{" "}
+                {previousJob.company} automating enterprise workflows with
+                multi-agent systems.
+              </p>
+              <p>
+                Outside work I contribute to code I don&apos;t own:{" "}
+                {githubClaimFloorsLabel()} merged pull requests across{" "}
+                {githubClaimFloors.externalRepos} repositories{" "}
+                {publicMergedLabel()}, including
+                OWASP&apos;s agent-security harness and Microsoft&apos;s
+                AI-Engineering-Coach. I write up what I learn, and take on
+                freelance builds for founders when the scope is clear.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              <Link className={buttonStyles.link} href="/about">
+                Longer version <ArrowAffordance />
+              </Link>
+              <Link className={buttonStyles.link} href="/experience">
+                Experience <ArrowAffordance />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 lg:pt-14">
+            <p className="eyebrow text-text-muted pb-3">Right now</p>
+            <dl className="flex flex-col border-t border-border-hairline">
+              {[
+                {
+                  term: "Work",
+                  detail: `${currentJob.role}, ${currentJob.company}`,
+                  meta: currentJob.period,
+                },
+                {
+                  term: "Study",
+                  detail: `${education.degree}, ${education.institution}`,
+                  meta: education.period,
+                },
+                {
+                  term: "Building",
+                  detail: "Walkcast Lab: replays failed agent runs as CI fixtures",
+                  meta: "Open source",
+                },
+                {
+                  term: "Measuring",
+                  detail: "BenchMax: reproducible LLM serving benchmarks",
+                  meta: "Research",
+                },
+                {
+                  term: "Open to",
+                  detail: "Full-time AI engineering roles, remote or relocating",
+                  meta: "Graduating 2027",
+                },
+              ].map((row) => (
+                <div
+                  className="grid grid-cols-[6.5rem_1fr] gap-4 py-4 border-b border-border-hairline"
+                  key={row.term}
+                >
+                  <dt className="font-body-sm text-body-sm text-text-muted">{row.term}</dt>
+                  <dd className="flex flex-col gap-0.5">
+                    <span className="font-body-md text-body-md text-text-primary">{row.detail}</span>
+                    <span className="font-body-sm text-body-sm text-text-muted">{row.meta}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         {/* -------------------------------------------------------- services */}
@@ -419,9 +515,6 @@ export default async function HomePage() {
           className="full-bleed theme-ink relative isolate overflow-hidden bg-surface py-16 md:py-24 scroll-mt-16"
           id="reel"
         >
-          <div aria-hidden="true" className="absolute inset-0 z-20 overflow-hidden pointer-events-none">
-            <div className="film-grain absolute" />
-          </div>
           <div className="shell-container flex flex-col items-center gap-4 text-center mb-12">
             <span className="eyebrow text-text-muted">Demo reels</span>
             <h2

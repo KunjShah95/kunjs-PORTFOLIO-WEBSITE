@@ -31,7 +31,7 @@ export const site = {
   locationLong: "Ahmedabad, Gujarat, India",
   timezone: "UTC +5:30",
   website: "https://kunjshah.in",
-  hero: "I build the AI feature, then prove it works.",
+  hero: "I build AI systems that keep working after the demo.",
   /** One-sentence offer, used under the headline and in meta descriptions. */
   offer:
     "Founders and small teams hire me to ship agents, document search and full-stack AI apps in two to four weeks, with the tests that show exactly where they hold and where they break.",

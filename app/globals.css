@@ -331,29 +331,14 @@
   --color-shadow-soft: rgb(0 0 0 / 0.4);
 }
 
-/* Justified body copy, site-wide.
-   Unlayered on purpose, so it wins over any text-left/center utility on a
-   paragraph. Hyphenation keeps narrow cards from opening wide gaps between
-   words, and inside centred blocks the last line stays centred so a short
-   lead does not hang off to the left. Single-line paragraphs are
-   unaffected: justification never touches a last line. */
+/* Body copy is ragged-right, site-wide. Justified text opened rivers of
+   space and hyphenated words on phones; pretty wrapping keeps the right
+   edge even enough without either. */
 p,
 dd,
 li > p,
 summary + p {
-  text-align: justify;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  /* Balanced wrapping shortens lines on purpose, and justification then
-     stretches them back out into wide gaps. Pretty wrapping fills lines. */
   text-wrap: pretty;
-}
-
-.text-center p,
-.text-center dd,
-p.text-center,
-.items-center > p {
-  text-align-last: center;
 }
 
 /* An ink scope: the dark palette applied to one panel on a light page.
