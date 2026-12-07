@@ -122,11 +122,10 @@ export default async function HomePage() {
               </span>
             </h1>
 
-            <p className="title-card [animation-delay:0.22s] font-body-lg text-body-lg text-text-secondary max-w-[54ch]">
-              I work on production AI/ML features at {currentJob.company}, in
-              Python and FastAPI with React on the front. Before that,
-              multi-agent automation at Phaze AI. Everything I ship comes with
-              the tests that show where it holds and where it breaks.
+            <p className="title-card [animation-delay:0.22s] font-body-lg text-body-lg text-text-secondary max-w-[46ch]">
+              Production AI at {currentJob.company}, previously multi-agent
+              automation at Phaze AI. Shipped with tests that show where it
+              holds and where it breaks.
             </p>
 
             <div className="title-card [animation-delay:0.28s] flex flex-col gap-5">
