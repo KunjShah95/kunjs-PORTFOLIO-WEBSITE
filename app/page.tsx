@@ -4,6 +4,7 @@ import { PageShell } from "@/components/shell/page-shell";
 import { DemoVideo } from "@/components/projects/demo-video";
 import { Icon } from "@/components/icon";
 import { HeroBadge } from "@/components/home/hero-badge";
+import { ServicesBento } from "@/components/home/services-bento";
 import { LocalClock } from "@/components/ui/local-clock";
 import { CopyEmailRow } from "@/components/ui/copy-email";
 import { ProofLinks } from "@/components/ui/proof-links";
@@ -27,7 +28,6 @@ import {
   pricingIncludes,
   pricingTiers,
   projects,
-  services,
   site,
 } from "@/lib/site-data";
 import {
@@ -460,34 +460,20 @@ export default async function HomePage() {
           n="05"
           title="What I build for founders and small teams."
         >
-          <ol className="border-t border-border-hairline">
-            {services.map((service, i) => (
-              <li className="grid gap-3 py-6 border-b border-border-hairline md:grid-cols-9 md:gap-x-8" key={service.title}>
-                <span className="md:col-span-2 font-label-meta text-[12px] text-text-muted pt-1">
-                  {String(i + 1).padStart(2, "0")} &middot; {service.pill}
-                </span>
-                <div className="md:col-span-7 flex flex-col gap-2">
-                  <h3 className="font-body-lg text-body-lg font-medium text-text-primary">{service.title}</h3>
-                  <p className="font-body-md text-body-md text-text-secondary max-w-[64ch]">
-                    <span className="text-text-muted">{service.problem}</span> {service.deliverable}
-                  </p>
-                  <p className="font-body-sm text-body-sm text-text-primary border-l-2 border-signal pl-3">
-                    {service.proof}
-                  </p>
-                  {servicePageFor(service.pill) && (
-                    <Link
-                      className={cn(buttonStyles.link, "w-fit")}
-                      data-track="Service Page Clicked"
-                      data-track-from="home-services"
-                      href={servicePageFor(service.pill)!}
-                    >
-                      How I build {service.pill === "RAG" ? "RAG search" : "agents"} <ArrowAffordance />
-                    </Link>
-                  )}
-                </div>
-              </li>
+          <ServicesBento shipped={systemCounts.shipped} />
+          <div className="-mt-4 flex flex-wrap gap-x-6 gap-y-1">
+            {servicePages.map((page) => (
+              <Link
+                className={buttonStyles.link}
+                data-track="Service Page Clicked"
+                data-track-from="home-services"
+                href={page.path}
+                key={page.path}
+              >
+                How I build {page.pill === "RAG" ? "RAG search" : page.pill.toLowerCase()} <ArrowAffordance />
+              </Link>
             ))}
-          </ol>
+          </div>
 
           {/* How a project runs, as one ruled row of four steps. */}
           <div>
@@ -701,11 +687,6 @@ function Section({
       </div>
     </section>
   );
-}
-
-/** The dedicated page for a service, when it has one. */
-function servicePageFor(pill: string): string | undefined {
-  return servicePages.find((page) => page.pill === pill)?.path;
 }
 
 /** Walkcast has no demo recording; its row gets a typeset stand-in. */
