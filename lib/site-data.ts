@@ -31,10 +31,10 @@ export const site = {
   locationLong: "Ahmedabad, Gujarat, India",
   timezone: "UTC +5:30",
   website: "https://kunjshah.in",
-  hero: "I build AI systems that keep working after the demo.",
+  hero: "AI engineer building agents and search that hold up in production.",
   /** One-sentence offer, used under the headline and in meta descriptions. */
   offer:
-    "Founders and small teams hire me to ship agents, document search and full-stack AI apps in two to four weeks, with the tests that show exactly where they hold and where they break.",
+    "I work on production AI at Ideaboat and take a few fixed-price builds for founders: agents, document search and full-stack AI apps, each shipped with the tests that show where they hold and where they break.",
   links: {
     github: "https://github.com/KunjShah95",
     githubAlt: "https://github.com/KunjShah01",
@@ -1864,12 +1864,17 @@ export const hiringFaqs = [
   {
     question: "Who is Kunj Shah?",
     answer:
-      `Kunj Shah is an AI engineer and agent builder based in Ahmedabad, India. He ships production AI systems: autonomous agents, RAG pipelines, edge computer vision, and full-stack AI apps, with ${systemCounts.shipped} shipped projects and ${githubClaimFloorsLabel()} merged pull requests in repositories he doesn't own ${publicMergedLabel()}.`,
+      `Kunj Shah is an AI engineer in Ahmedabad, India. He works on production AI/ML features at Ideaboat in Python and FastAPI, and before that built multi-agent workflow automation at Phaze AI. He has ${systemCounts.shipped} shipped AI systems (agents, RAG search, edge computer vision, full-stack AI apps) and ${githubClaimFloorsLabel()} merged pull requests in repositories he doesn't own ${publicMergedLabel()}.`,
   },
   {
-    question: "Is Kunj Shah available for freelance AI work?",
+    question: "Is Kunj Shah open to full-time roles?",
     answer:
-      "Yes. Kunj is open to fixed-scope builds, hourly consulting, monthly retainers, and full-time AI/ML roles. Rates and engagement models are published in INR at kunjshah.in/pricing.md; email kkshah2005@gmail.com or use the contact form.",
+      "Yes. Kunj is open to full-time AI engineering roles, remote or relocating, and finishes a B.Tech in Computer Science at Indus University in 2027. His resume is at kunjshah.in/kunjshah_cv.pdf and his work history at kunjshah.in/experience.",
+  },
+  {
+    question: "Does Kunj Shah take freelance AI work?",
+    answer:
+      "Yes, a few fixed-price projects at a time alongside his job: AI agents, document search (RAG) and full-stack AI apps, quoted in INR after a free 15-minute call. Hourly reviews and monthly retainers are also available. Rates are at kunjshah.in/pricing.md; email kkshah2005@gmail.com or use kunjshah.in/contact.",
   },
   {
     question: "What does Kunj Shah build?",

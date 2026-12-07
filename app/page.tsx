@@ -17,6 +17,7 @@ import {
   clientProof,
   education,
   githubClaimFloorsLabel,
+  hiringFaqs,
   jobs,
   mergedContributions,
   metrics,
@@ -33,6 +34,7 @@ import { getOpenSourceActivity, timeAgo } from "@/lib/github";
 import { getContributions } from "@/lib/contributions";
 import { JsonLd, profilePageJsonLd } from "@/components/seo/json-ld";
 import { pageMeta } from "@/lib/seo";
+import { ORIGIN } from "@/lib/routes";
 import { cn } from "@/lib/cn";
 
 /** Live GitHub activity is re-fetched at most every fifteen minutes. */
@@ -86,6 +88,9 @@ export default async function HomePage() {
     .filter((p) => !(featured as readonly string[]).includes(p.slug))
     .slice(0, 6);
   const [currentJob] = jobs;
+  // The citation how-to stays on /contact and llms.txt; the rest are the
+  // questions a visitor or an answer engine actually asks about me.
+  const quickAnswers = hiringFaqs.filter((f) => !f.question.startsWith("How do I cite"));
   const upstream = mergedContributions.filter((c) => c.caseStudy).slice(0, 2);
 
   return (
@@ -93,7 +98,7 @@ export default async function HomePage() {
       <JsonLd
         data={profilePageJsonLd({
           path: "",
-          name: "Kunj Shah | AI Engineer & Agent Builder",
+          name: "Kunj Shah | AI Engineer in Ahmedabad",
           description: `${site.hero} ${site.offer}`,
         })}
       />
@@ -108,15 +113,18 @@ export default async function HomePage() {
           id="about"
         >
           <div className="flex flex-col gap-7 lg:col-span-7">
-            <p className="title-card [animation-delay:0.05s] flex flex-wrap items-center gap-x-3 gap-y-1 eyebrow text-text-muted">
-              <span>{site.name}</span>
-            </p>
-
+            {/* The name is part of the h1, so the page's main heading names
+                the person it is about ("Kunj Shah, AI engineer building…"),
+                which is what search and answer engines key the entity on. */}
             <h1
               className="text-[clamp(2.25rem,1.4rem+3.4vw,3.75rem)] leading-[1.04] font-medium tracking-[-0.035em] text-text-primary text-balance"
               id="hero-title"
             >
-              <span className="title-card block [animation-delay:0.1s]">AI engineer building agents</span>
+              <span className="title-card [animation-delay:0.05s] block mb-7 eyebrow text-text-muted">
+                {site.name}
+                <span className="sr-only">, </span>
+              </span>
+              <span className="title-card block [animation-delay:0.1s]">AI engineer building agents</span>{" "}
               <span className="title-card block [animation-delay:0.16s] text-text-muted">
                 and search that hold up in production.
               </span>
@@ -221,7 +229,7 @@ export default async function HomePage() {
           id="experience"
           label="Experience"
           n="01"
-          title="Where I work, and what I ship there."
+          title="Experience: where I work, and what I ship there."
         >
           <ol className="border-t border-border-hairline">
             {jobs.map((job) => (
@@ -378,7 +386,7 @@ export default async function HomePage() {
         {/* Who is behind the work, in plain first person. Every fact is read
             from site-data (jobs, education, claim floors), so the bio can
             never drift from the rest of the site. */}
-        <Section id="me" label="About" n="04" title="The short version.">
+        <Section id="me" label="About" n="04" title="About me, the short version.">
           <div className="grid gap-10 xl:grid-cols-9 xl:gap-x-10">
             <div className="flex flex-col gap-5 font-body-lg text-body-lg text-text-secondary xl:col-span-5">
               <p>
@@ -432,7 +440,7 @@ export default async function HomePage() {
           id="writing"
           label="Writing"
           n="05"
-          title="Notes from the work."
+          title="Writing on agents, search and evals."
         >
           <ul className="border-t border-border-hairline">
             {essaysByDate.slice(0, 4).map((post) => (
@@ -537,8 +545,40 @@ export default async function HomePage() {
           ))}
         </Section>
 
+        {/* ---------------------------------------------------- quick answers */}
+        {/* Short, quotable answers to what people (and answer engines) ask
+            about me. The same text is emitted as FAQPage schema below, so
+            what is marked up is exactly what is on the page. */}
+        <Section id="faq" label="Quick answers" n="07" title="Questions people ask about me.">
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "@id": `${ORIGIN}/#faq`,
+              mainEntity: quickAnswers.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: { "@type": "Answer", text: item.answer },
+              })),
+            }}
+          />
+          <div className="border-t border-border-hairline">
+            {quickAnswers.map((faq, i) => (
+              <details className="group border-b border-border-hairline" key={faq.question} open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 py-4 font-body-md text-body-md font-medium text-text-primary [&::-webkit-details-marker]:hidden">
+                  <h3>{faq.question}</h3>
+                  <span aria-hidden="true" className="font-label-meta text-text-muted transition-transform duration-200 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p className="pb-5 pr-8 font-body-md text-body-md text-text-secondary max-w-[64ch]">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </Section>
+
         {/* ---------------------------------------------------------- contact */}
-        <Section id="contact" label="Contact" n="07" title="Hiring, or have something to build?">
+        <Section id="contact" label="Contact" n="08" title="Hiring, or have something to build?">
           <p className="-mt-4 font-body-lg text-body-lg text-text-secondary max-w-[56ch]">
             Email is best. Send two or three sentences about the role or the
             project and I reply within one working day.
