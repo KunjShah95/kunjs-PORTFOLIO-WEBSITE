@@ -70,7 +70,7 @@ export async function generateMetadata(
     publishedTime: essay.date,
     authors: [{ name: site.name, url: `${ORIGIN}/` }],
     image: {
-      url: essay.image ?? `${ORIGIN}/og-image-v2.png`,
+      url: essay.image ?? `${ORIGIN}/og-image-v3.png`,
       width: 1200,
       height: 630,
       alt: essay.title,

@@ -55,19 +55,19 @@ export function SiteFooter() {
               {site.location}
             </Link>
             . I build agents, document search and
-            full-stack AI apps, with the tests that prove they work.
+            full-stack AI apps that hold up in production.
           </p>
           <Link
             className="w-fit inline-flex items-center min-h-11 -my-1 py-1 font-body-sm text-body-sm font-medium text-text-primary link-dots link-dots-mid"
             data-track="Contact CTA Clicked"
             data-track-from="footer"
-            href="/contact#inquiryForm"
+            href="/contact"
           >
-            Start a project
+            Get in touch
           </Link>
         </div>
 
-        <nav aria-label="Site index" className="md:col-span-5 md:col-start-6">
+        <nav aria-label="Site index" className="md:col-span-5 md:col-start-5">
           <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-0 md:gap-y-2">
             {indexItems.map((item) => (
               <li key={item.href}>
@@ -84,8 +84,8 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <nav aria-label="Profiles and contact" className="md:col-span-2 md:col-start-11">
-        <ul className="flex md:flex-col gap-x-5 gap-y-2 flex-wrap">
+        <nav aria-label="Profiles and contact" className="md:col-span-3 md:col-start-10">
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 md:grid md:grid-cols-2 md:gap-x-6">
           {social.map((link) => (
             <li key={link.label}>
               <a

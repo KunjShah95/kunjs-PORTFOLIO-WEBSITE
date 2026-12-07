@@ -15,8 +15,8 @@ import { site } from "@/lib/site-data";
 /** Primary desktop destinations. Everything else lives in the index menu. */
 const desktopNav = [
   { href: "/projects", label: "Work" },
-  { href: "/#services", label: "Services" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/experience", label: "Experience" },
+  { href: "/open-source", label: "Open source" },
   { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ] as const;
@@ -116,9 +116,9 @@ export function SiteHeader() {
             className="hidden md:inline-flex items-center gap-1.5 h-9 pl-3.5 pr-3 rounded-[3px] bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary-container transition-colors group"
             data-track="Contact CTA Clicked"
             data-track-from="header"
-            href="/contact#inquiryForm"
+            href="/contact"
           >
-            Start a project
+            Get in touch
             <Icon
               className="transition-transform duration-300 group-hover:translate-x-0.5"
               name="arrow_forward"

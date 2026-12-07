@@ -102,7 +102,7 @@ export const metadata: Metadata = {
     // `metadataBase` alone is not applied to images by every consumer.
     images: [
       {
-        url: `${ORIGIN}/og-image-v2.png`,
+        url: `${ORIGIN}/og-image-v3.png`,
         width: 1200,
         height: 630,
         alt: `${site.name} | ${site.role}`,
@@ -115,7 +115,7 @@ export const metadata: Metadata = {
     title: `${site.name} | ${site.role} in Ahmedabad, India`,
     description:
       "Production AI systems: autonomous agents, RAG pipelines, edge computer vision, and full-stack AI apps.",
-    images: [`${ORIGIN}/og-image-v2.png`],
+    images: [`${ORIGIN}/og-image-v3.png`],
   },
   robots: {
     index: true,
