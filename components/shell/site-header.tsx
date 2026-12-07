@@ -16,7 +16,6 @@ import { site } from "@/lib/site-data";
 const desktopNav = [
   { href: "/projects", label: "Work" },
   { href: "/experience", label: "Experience" },
-  { href: "/open-source", label: "Open source" },
   { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ] as const;

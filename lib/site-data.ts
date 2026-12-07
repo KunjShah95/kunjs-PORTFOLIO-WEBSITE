@@ -34,7 +34,7 @@ export const site = {
   hero: "AI engineer building agents and search that hold up in production.",
   /** One-sentence offer, used under the headline and in meta descriptions. */
   offer:
-    "I work on production AI at Ideaboat and take a few fixed-price builds for founders: agents, document search and full-stack AI apps, each shipped with the tests that show where they hold and where they break.",
+    "Most recently full-stack AI at Ideaboat; now open to full-time AI engineering roles and a few fixed-price builds for founders: agents, document search and full-stack AI apps, each shipped with the tests that show where they hold and where they break.",
   links: {
     github: "https://github.com/KunjShah95",
     githubAlt: "https://github.com/KunjShah01",
@@ -827,13 +827,12 @@ export type Job = {
 export const jobs: readonly Job[] = [
   {
     company: "Ideaboat",
-    role: "Python Developer & Full Stack AI/ML Intern",
-    period: "Jul 2026 - Present",
+    role: "Full Stack AI Engineer Intern",
+    period: "Jul 2026 - Nov 2026",
     kind: "Full Stack · AI/ML",
     description:
-      "Building AI/ML features in production Python and FastAPI services with React and Node frontends, database design, deployment, and third-party integrations.",
+      "Built AI/ML features in production Python and FastAPI services with React and Node frontends, database design, deployment, and third-party integrations.",
     skills: ["Python", "FastAPI", "React", "Node.js", "PostgreSQL", "Deploy"],
-    live: true,
   },
   {
     company: "PHAZE_AI",
@@ -1640,7 +1639,7 @@ export const engagements = [
     audience: "Hiring managers",
     icon: "verified",
     title: "Full-time AI or full-stack role",
-    body: "Final-year B.Tech student at Indus University, interning on production AI/ML work at Ideaboat. Open to AI engineering and full-stack roles on teams that measure what they ship.",
+    body: "Final-year B.Tech student at Indus University; most recently a Full Stack AI Engineer intern at Ideaboat (Jul–Nov 2026). Open to AI engineering and full-stack roles on teams that measure what they ship.",
     proof: [
       "2 internships shipping production AI/ML features",
       `${systemCounts.built} systems built, ${systemCounts.shipped} shipped to users`,
@@ -1864,7 +1863,7 @@ export const hiringFaqs = [
   {
     question: "Who is Kunj Shah?",
     answer:
-      `Kunj Shah is an AI engineer in Ahmedabad, India. He works on production AI/ML features at Ideaboat in Python and FastAPI, and before that built multi-agent workflow automation at Phaze AI. He has ${systemCounts.shipped} shipped AI systems (agents, RAG search, edge computer vision, full-stack AI apps) and ${githubClaimFloorsLabel()} merged pull requests in repositories he doesn't own ${publicMergedLabel()}.`,
+      `Kunj Shah is an AI engineer in Ahmedabad, India. Most recently he was a Full Stack AI Engineer intern at Ideaboat (Jul–Nov 2026), building AI/ML features in Python and FastAPI, and before that built multi-agent workflow automation at Phaze AI. He has ${systemCounts.shipped} shipped AI systems (agents, RAG search, edge computer vision, full-stack AI apps) and ${githubClaimFloorsLabel()} merged pull requests in repositories he doesn't own ${publicMergedLabel()}.`,
   },
   {
     question: "Is Kunj Shah open to full-time roles?",
@@ -1874,7 +1873,7 @@ export const hiringFaqs = [
   {
     question: "Does Kunj Shah take freelance AI work?",
     answer:
-      "Yes, a few fixed-price projects at a time alongside his job: AI agents, document search (RAG) and full-stack AI apps, quoted in INR after a free 15-minute call. Hourly reviews and monthly retainers are also available. Rates are at kunjshah.in/pricing.md; email kkshah2005@gmail.com or use kunjshah.in/contact.",
+      "Yes, a few fixed-price projects at a time: AI agents, document search (RAG) and full-stack AI apps, quoted in INR after a free 15-minute call. Hourly reviews and monthly retainers are also available. Rates are at kunjshah.in/pricing.md; email kkshah2005@gmail.com or use kunjshah.in/contact.",
   },
   {
     question: "What does Kunj Shah build?",

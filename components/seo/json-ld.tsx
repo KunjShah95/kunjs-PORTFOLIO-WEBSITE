@@ -1,4 +1,4 @@
-import { education, jobs, services, site } from "@/lib/site-data";
+import { education, services, site } from "@/lib/site-data";
 import { ORIGIN } from "@/lib/routes";
 import { contentUpdatedAt } from "@/lib/freshness";
 
@@ -97,9 +97,9 @@ export function PersonSiteJsonLd() {
             ],
             knowsLanguage: ["English", "Gujarati", "Hindi"],
             sameAs,
-            // The employer, as its own entity: answer engines resolve
-            // "where does Kunj Shah work" from this, not from the practice.
-            worksFor: { "@type": "Organization", name: jobs[0].company },
+            // Between roles: past employers are named in the description and
+            // on /experience; the only current organisation is the practice.
+            worksFor: { "@id": ORGANIZATION_ID },
             hasOccupation: {
               "@type": "Occupation",
               name: "AI Engineer",

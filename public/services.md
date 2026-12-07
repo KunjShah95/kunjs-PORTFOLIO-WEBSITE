@@ -65,7 +65,7 @@ what actually ships, then the shipped system that backs the claim.
 
 ### Hiring managers: Full-time AI or full-stack role
 
-Final-year B.Tech student at Indus University, interning on production AI/ML work at Ideaboat. Open to AI engineering and full-stack roles on teams that measure what they ship.
+Final-year B.Tech student at Indus University; most recently a Full Stack AI Engineer intern at Ideaboat (Jul–Nov 2026). Open to AI engineering and full-stack roles on teams that measure what they ship.
 
 - 2 internships shipping production AI/ML features
 - 16 systems built, 14 shipped to users

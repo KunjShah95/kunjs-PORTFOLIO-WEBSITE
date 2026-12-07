@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     ],
     ogTitle: "Kunj Shah | AI engineer building agents and search for production",
     ogDescription:
-      "AI engineer in Ahmedabad, working on production AI at Ideaboat. Agents, RAG search and edge computer vision, each shipped with the tests that show where it holds.",
+      "AI engineer in Ahmedabad, open to full-time roles; most recently full-stack AI at Ideaboat. Agents, RAG search and edge computer vision, each shipped with the tests that show where it holds.",
   }),
   // The root `title.template` only applies to child segments, so the home
   // page would otherwise ship a title without the name in it.
@@ -87,7 +87,7 @@ export default async function HomePage() {
   const others = projects
     .filter((p) => !(featured as readonly string[]).includes(p.slug))
     .slice(0, 6);
-  const [currentJob] = jobs;
+  const [lastJob] = jobs;
   // The citation how-to stays on /contact and llms.txt; the rest are the
   // questions a visitor or an answer engine actually asks about me.
   const quickAnswers = hiringFaqs.filter((f) => !f.question.startsWith("How do I cite"));
@@ -131,9 +131,9 @@ export default async function HomePage() {
             </h1>
 
             <p className="title-card [animation-delay:0.22s] font-body-lg text-body-lg text-text-secondary max-w-[46ch]">
-              Production AI at {currentJob.company}, previously multi-agent
-              automation at Phaze AI. Shipped with tests that show where it
-              holds and where it breaks.
+              Full-stack AI at {lastJob.company} and multi-agent automation at
+              Phaze AI, each shipped with tests that show where it holds and
+              where it breaks.
             </p>
 
             <div className="title-card [animation-delay:0.28s] flex flex-col gap-5">
@@ -398,7 +398,7 @@ export default async function HomePage() {
               </p>
               <p>
                 I&apos;m finishing a B.Tech in Computer Science at{" "}
-                {education.institution} alongside the job. Outside work I
+                {education.institution}, graduating in 2027. Alongside it I
                 contribute to code I don&apos;t own, write up what I learn, and
                 take on a few fixed-scope builds for founders.
               </p>
@@ -411,7 +411,7 @@ export default async function HomePage() {
               <p className="eyebrow text-text-muted pb-3">Right now</p>
               <dl className="border-t border-border-hairline">
                 {[
-                  { term: "Work", detail: `${currentJob.role}, ${currentJob.company}`, meta: currentJob.period },
+                  { term: "Last role", detail: `${lastJob.role}, ${lastJob.company}`, meta: lastJob.period },
                   { term: "Study", detail: `${education.degree}, ${education.institution}`, meta: education.period },
                   { term: "Building", detail: "Walkcast Lab, which replays failed agent runs as CI fixtures", meta: "Open source" },
                   { term: "Measuring", detail: "BenchMax, reproducible LLM serving benchmarks", meta: "Research" },

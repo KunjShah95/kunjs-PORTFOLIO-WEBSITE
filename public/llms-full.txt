@@ -51,7 +51,7 @@ Each service leads with the problem it solves, what ships, and proof from a buil
 
 **Ways to work together:**
 
-- Hiring managers: Full-time AI or full-stack role. Final-year B.Tech student at Indus University, interning on production AI/ML work at Ideaboat. Open to AI engineering and full-stack roles on teams that measure what they ship.
+- Hiring managers: Full-time AI or full-stack role. Final-year B.Tech student at Indus University; most recently a Full Stack AI Engineer intern at Ideaboat (Jul–Nov 2026). Open to AI engineering and full-stack roles on teams that measure what they ship.
 - Founders and small businesses: AI product build or workflow automation. A scoped pilot delivered end to end: discovery, build, tests, deployment and handover. Each pilot has a fixed price, agreed in writing before work starts.
 - Open-source maintainers: Contributions and maintainership. Merged work in the OWASP agent-security harness and Microsoft AI-Engineering-Coach, including a security-regression CI workflow and AGENTS.md documentation. Ready to take on maintainer or triage responsibility where the project is agent and AI tooling.
 
@@ -158,7 +158,7 @@ The /writing page lists the current set.
 ## Experience
 
 - PHAZE_AI: Automation Intern (DEC 2025–FEB 2026): multi-agent enterprise workflows, AI into full-stack prod pipelines (Python/Agents/Full-Stack/Automation)
-- Ideaboat: Python Developer & Full Stack AI/ML Intern (JUL 2026–present): Python/FastAPI/React/Node, AI/ML prod, DB design, deploy, integrations
+- Ideaboat: Full Stack AI Engineer Intern (JUL 2026–NOV 2026): Python/FastAPI/React/Node, AI/ML prod, DB design, deploy, integrations
 - Open Source Contributor (2025–present): 138 merged PRs (67 public) / 43 issues / 32 externals, OWASP/CI/CD/AI security
 
 ## Education
