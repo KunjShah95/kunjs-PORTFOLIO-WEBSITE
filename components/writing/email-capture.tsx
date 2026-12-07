@@ -14,7 +14,7 @@ import { initialSubscribeState } from "@/app/writing/subscribe-state";
  * thing, because a bigger ask here would cost more signups than it collects.
  */
 const inputBase =
-  "w-full h-12 px-4 rounded-full bg-surface text-text-primary font-body-sm text-body-sm placeholder:text-text-muted border border-border-hairline focus:outline-hidden focus:border-text-primary/25 focus:ring-4 focus:ring-text-primary/5 transition-[border-color,box-shadow] duration-200 aria-invalid:border-error/60";
+  "w-full h-12 px-4 rounded-[3px] bg-surface text-text-primary font-body-sm text-body-sm placeholder:text-text-muted border border-border-hairline focus:outline-hidden focus:border-text-primary/25 focus:ring-4 focus:ring-text-primary/5 transition-[border-color,box-shadow] duration-200 aria-invalid:border-error/60";
 
 export function EmailCapture({ className }: { className?: string }) {
   const [state, formAction, pending] = useActionState(

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { ClickTracker } from "@/components/analytics/click-tracker";
 import { EngagementTracker } from "@/components/analytics/engagement-tracker";
@@ -14,27 +14,20 @@ import { ORIGIN } from "@/lib/routes";
 import { githubClaimFloorsLabel, publicMergedLabel, site, systemCounts } from "@/lib/site-data";
 import "./globals.css";
 
-/* Geist for everything readable; Geist Mono only for data (dates, numbers,
-   repo paths). Both are variable fonts, so no weight list is needed. */
-const sans = Geist({
+/* IBM Plex for everything: Sans for reading, Mono for data (dates,
+   numbers, repo paths). An engineering face, chosen over the Geist +
+   italic-serif pairing that every generated landing page now ships with. */
+const sans = IBM_Plex_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = Geist_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-mono",
-  display: "swap",
-});
-
-/* One display accent: Instrument Serif, italic only, for the few words a
-   headline leans on. Static font, so the weight and style are named. */
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-display",
   display: "swap",
 });
 
@@ -177,7 +170,7 @@ export default function RootLayout({
     // either way, but if #418 survives a fresh deploy, purge the ISR cache
     // rather than changing code here.
     <html
-      className={`${sans.variable} ${mono.variable} ${serif.variable}`}
+      className={`${sans.variable} ${mono.variable}`}
       data-scroll-behavior="smooth"
       data-theme="light"
       lang="en"

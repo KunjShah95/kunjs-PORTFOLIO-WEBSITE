@@ -30,31 +30,31 @@ export function PageIntro({
     <Reveal
       aria-labelledby={headingId}
       as="section"
-      className={cn("flex flex-col items-center text-center gap-4 md:gap-6 pt-space-xs pb-4 md:pb-8 max-w-4xl mx-auto", className)}
+      className={cn("flex flex-col items-start gap-4 md:gap-5 pt-space-xs pb-4 md:pb-8 max-w-4xl", className)}
       y={12}
     >
       {eyebrow && <p className="eyebrow text-text-muted">{eyebrow}</p>}
       <h1
-        className="font-headline-xl-mobile text-headline-xl-mobile font-semibold text-text-primary text-balance"
+        className="text-[clamp(2rem,1.3rem+2.6vw,3.25rem)] leading-[1.06] font-medium tracking-[-0.035em] text-text-primary text-balance max-w-[22ch]"
         id={headingId}
       >
         {title}
       </h1>
       {lead && (
-        <p className="font-body-lg text-body-lg text-text-secondary max-w-[60ch] text-balance">
+        <p className="font-body-lg text-body-lg text-text-secondary max-w-[60ch]">
           {lead}
         </p>
       )}
-      {children && <div className="flex items-center justify-center gap-3 flex-wrap">{children}</div>}
+      {children && <div className="flex items-center gap-3 flex-wrap">{children}</div>}
     </Reveal>
   );
 }
 
 /**
- * Titled block. The heading is centred and set large, with its meta line
- * (a count or a "view all" link) under it, then the content at full width.
+ * Titled block under a rule: the heading on the left, its meta line (a count
+ * or a "view all" link) beside it, then the content at full width.
  *
- * `layout` is kept for callers; both values render the same centred head.
+ * `layout` is kept for callers; both values render the same head.
  */
 export function PageSection({
   title,
@@ -78,9 +78,9 @@ export function PageSection({
       className={cn("flex flex-col gap-8 md:gap-12 scroll-mt-24", className)}
       id={id}
     >
-      <div className="flex min-w-0 flex-col items-center gap-3 text-center">
+      <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-text-primary pt-5">
         <h2
-          className="text-[clamp(2rem,1.3rem+2.8vw,3.5rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-text-primary text-balance"
+          className="text-[clamp(1.5rem,1.15rem+1.4vw,2.25rem)] leading-[1.12] font-medium tracking-[-0.03em] text-text-primary text-balance"
           id={headingId}
         >
           {title}

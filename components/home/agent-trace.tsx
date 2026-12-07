@@ -131,7 +131,7 @@ export function AgentTrace({ className }: { className?: string }) {
         </span>
         {!reduce && (
           <button
-            className="shrink-0 rounded-full px-2 py-1 -my-1 hover:text-text-primary transition-colors disabled:opacity-0"
+            className="shrink-0 rounded-[3px] px-2 py-1 -my-1 hover:text-text-primary transition-colors disabled:opacity-0"
             disabled={!done}
             onClick={() => {
               setShown(0);

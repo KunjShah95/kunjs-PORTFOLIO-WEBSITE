@@ -115,7 +115,17 @@
   --font-label-badge: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-label-section: var(--font-mono), ui-monospace, monospace;
   --font-label-meta: var(--font-mono), ui-monospace, monospace;
-  --font-serif: var(--font-display), ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-serif: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Shape -------------------------------------------------------------
+     Near-square everywhere. Rounded-2xl cards and pill buttons were the
+     component-library look; containers now get 6px, controls 3-4px. */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 5px;
+  --radius-2xl: 6px;
+  --radius-3xl: 6px;
 
   /* --- Typography: sizes (with per-size companions) --------------------- */
   --text-headline-xl: 36px;
@@ -618,20 +628,14 @@ main:has(#credits-title) + footer {
     box-shadow 320ms var(--ease-out),
     background-color 200ms ease,
     border-color 200ms ease;
+  /* No lift or shadow: the border darkens, nothing floats. */
   @media (hover: hover) {
     &:hover {
-      transform: translateY(-2px);
-      border-color: var(--color-outline-variant);
-      box-shadow: 0 12px 32px -12px var(--color-shadow-soft), 0 2px 6px -2px rgb(28 25 23 / 0.06);
+      border-color: var(--color-text-muted);
     }
   }
   &:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px -12px var(--color-shadow-soft);
-  }
-  &:active {
-    transform: translateY(0) scale(0.99);
-    transition-duration: 120ms;
+    border-color: var(--color-text-primary);
   }
 }
 
@@ -666,12 +670,11 @@ main:has(#credits-title) + footer {
   text-transform: uppercase;
 }
 
-/* The italic display accent a headline leans on. */
+/* Formerly an italic serif accent. Headlines now carry no decorative
+   second face: the class is kept so older markup still renders, as plain
+   text in the headline's own font. */
 @utility display-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-style: normal;
 }
 
 /* Hairline grid that fades out toward the edges. Used behind the hero

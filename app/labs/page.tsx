@@ -72,7 +72,7 @@ export default function LabsPage() {
                         </div>
                         <span
                           className={cn(
-                            "px-2 py-0.5 rounded-full font-label-badge text-label-badge shrink-0",
+                            "px-2 py-0.5 rounded-[3px] font-label-badge text-label-badge shrink-0",
                             STATUS_TONE[lab.status],
                           )}
                         >

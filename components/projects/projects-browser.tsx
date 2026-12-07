@@ -63,7 +63,7 @@ export function ProjectsBrowser() {
     <>
       <div
         aria-label="Filter projects"
-        className="relative scroll-fade flex items-center gap-1.5 lg:gap-1 overflow-x-auto py-1 -mx-5 px-5 lg:mx-0 lg:px-1 lg:w-fit lg:rounded-full lg:bg-surface-card lg:border lg:border-border-hairline no-scrollbar"
+        className="relative scroll-fade flex items-center gap-1.5 lg:gap-1 overflow-x-auto py-1 -mx-5 px-5 lg:mx-0 lg:px-1 lg:w-fit lg:rounded-[3px] lg:bg-surface-card lg:border lg:border-border-hairline no-scrollbar"
         ref={filterRef}
         role="group"
       >
@@ -77,7 +77,7 @@ export function ProjectsBrowser() {
             <button
               aria-pressed={active}
               className={cn(
-                "relative z-10 h-11 lg:h-8 px-4 lg:px-3.5 rounded-full font-label-badge text-label-badge whitespace-nowrap transition-colors duration-200 active:scale-[0.97]",
+                "relative z-10 h-11 lg:h-8 px-4 lg:px-3.5 rounded-[3px] font-label-badge text-label-badge whitespace-nowrap transition-colors duration-200 active:scale-[0.97]",
                 active
                   ? cn("text-on-primary", !hydrated && "bg-primary")
                   : "bg-surface-container md:bg-transparent text-text-secondary hover:text-text-primary",
@@ -174,7 +174,7 @@ export function ProjectsBrowser() {
 
               <div className="flex items-center gap-1 mt-auto -ml-2 flex-wrap">
                 <Link
-                  className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-full font-body-sm text-body-sm font-semibold text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                  className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-[3px] font-body-sm text-body-sm font-semibold text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                   href={`/projects/${project.slug}`}
                 >
                   Case study
@@ -182,7 +182,7 @@ export function ProjectsBrowser() {
                 </Link>
                 {project.demo && (
                   <a
-                    className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-full font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                    className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-[3px] font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                     href={project.demo}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -193,7 +193,7 @@ export function ProjectsBrowser() {
                 )}
                 {project.github && (
                   <a
-                    className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-full font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                    className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-[3px] font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                     href={project.github}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -204,7 +204,7 @@ export function ProjectsBrowser() {
                 )}
                 <button
                   aria-expanded={isOpen}
-                  className="inline-flex items-center gap-1 h-11 px-2 ml-auto rounded-full font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                  className="inline-flex items-center gap-1 h-11 px-2 ml-auto rounded-[3px] font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                   onClick={() => setExpanded(isOpen ? null : project.slug)}
                   type="button"
                 >
@@ -266,7 +266,7 @@ export function ProjectsBrowser() {
           <EmptyState
             action={
               <button
-                className="h-10 px-4 rounded-full bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary-container active:scale-[0.98] transition-all"
+                className="h-10 px-4 rounded-[3px] bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary-container active:scale-[0.98] transition-all"
                 onClick={() => setCategory("all")}
                 type="button"
               >

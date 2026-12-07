@@ -149,14 +149,14 @@ export function CtaBand({
 }
 
 /**
- * Button styles. Shape rule for the whole site: buttons and filters are
- * full pills, containers are 16px, inner elements 8 to 12px.
+ * Button styles. Shape rule for the whole site: controls are near-square
+ * (3px), flat, with no shadow or press-scale.
  */
 export const buttonStyles = {
   primary:
-    "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-primary text-on-primary font-body-sm text-body-sm font-medium whitespace-nowrap shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(0_0_0/0.2)] hover:bg-primary-container active:scale-[0.98] transition-all",
+    "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[3px] bg-primary text-on-primary font-body-sm text-body-sm font-medium whitespace-nowrap hover:bg-primary-container transition-colors",
   secondary:
-    "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-surface-card text-text-primary font-body-sm text-body-sm font-medium whitespace-nowrap border border-border-hairline shadow-[0_1px_2px_rgb(0_0_0/0.04)] hover:border-text-muted active:scale-[0.98] transition-all",
+    "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[3px] bg-transparent text-text-primary font-body-sm text-body-sm font-medium whitespace-nowrap border border-text-primary/25 hover:border-text-primary transition-colors",
   link:
     "inline-flex items-center gap-1.5 min-h-11 -my-1 py-1 font-body-sm text-body-sm font-medium text-text-primary link-dots link-dots-mid",
 } as const;
