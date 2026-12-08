@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageShell } from "@/components/shell/page-shell";
 import { DemoVideo } from "@/components/projects/demo-video";
 import { Icon } from "@/components/icon";
-import { HeroBadge } from "@/components/home/hero-badge";
+import Image from "next/image";
 import { ServicesBento } from "@/components/home/services-bento";
 import { CopyEmailRow } from "@/components/ui/copy-email";
 import { ProofLinks } from "@/components/ui/proof-links";
@@ -181,8 +181,18 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="theme-paper relative lg:col-span-5 flex justify-center pt-8 lg:pt-16">
-            <HeroBadge />
+          {/* A plain portrait: no lanyard, no card chrome. Left-aligned
+              with the copy on phones, its own column on desktop. */}
+          <div className="lg:col-span-5 flex lg:justify-end lg:pt-2">
+            <Image
+              alt={`${site.name}, AI engineer, at DevFest Baroda.`}
+              className="w-44 sm:w-56 lg:w-[300px] h-auto rounded-[6px] border border-border-hairline bg-surface-container"
+              height={300}
+              priority
+              sizes="(min-width: 1024px) 300px, (min-width: 640px) 224px, 176px"
+              src="/images/kunj-portrait.jpg"
+              width={240}
+            />
           </div>
         </section>
 
