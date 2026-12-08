@@ -794,6 +794,20 @@ main:has(#credits-title) + footer {
   letter-spacing: -0.015em;
 }
 
+/* On a phone column the one-line fit would set the quote near 11px, so
+   below 560px it wraps at a reading size instead. */
+@container (max-width: 560px) {
+  .quote-line-text {
+    font-size: 1.375rem;
+    line-height: 1.3;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .quote-line-caption {
+    font-size: 12px;
+  }
+}
+
 /* The caption, sized against the same container.
    The quote shrinks as the column narrows, so a fixed caption size would
    end up larger than the quote on a phone — the label would outrank the

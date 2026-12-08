@@ -155,7 +155,7 @@ export function HeroBadge({ className }: { className?: string }) {
             headline. */}
         <div
           aria-hidden="true"
-          className="absolute bottom-[calc(100%-6px)] left-1/2 -translate-x-1/2 w-7 h-20 lg:h-24 rounded-b-sm bg-signal shadow-[inset_-3px_0_0_rgb(0_0_0/0.12),inset_3px_0_0_rgb(255_255_255/0.18)] [mask-image:linear-gradient(to_top,#000_55%,transparent)]"
+          className="absolute bottom-[calc(100%-6px)] left-1/2 -translate-x-1/2 w-7 h-14 lg:h-24 rounded-b-sm bg-signal shadow-[inset_-3px_0_0_rgb(0_0_0/0.12),inset_3px_0_0_rgb(255_255_255/0.18)] [mask-image:linear-gradient(to_top,#000_55%,transparent)]"
         />
 
         {/* Clip */}
@@ -167,7 +167,7 @@ export function HeroBadge({ className }: { className?: string }) {
         {/* Card */}
         <div className="[perspective:900px]">
           <motion.figure
-            className="relative w-[220px] sm:w-[264px] rounded-[22px] border border-border-hairline bg-surface-card p-3 shadow-[0_1px_0_rgb(255_255_255/0.7)_inset,0_40px_80px_-30px_rgb(13_13_12/0.45),0_10px_24px_-12px_rgb(13_13_12/0.25)] [transform-style:preserve-3d]"
+            className="relative w-[188px] sm:w-[264px] rounded-[22px] border border-border-hairline bg-surface-card p-3 shadow-[0_1px_0_rgb(255_255_255/0.7)_inset,0_40px_80px_-30px_rgb(13_13_12/0.45),0_10px_24px_-12px_rgb(13_13_12/0.25)] [transform-style:preserve-3d]"
             onPointerLeave={onCardLeave}
             onPointerMove={onCardMove}
             style={{ rotateX, rotateY }}

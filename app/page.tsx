@@ -181,7 +181,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="theme-paper relative lg:col-span-5 flex justify-center pt-10 lg:pt-16">
+          <div className="theme-paper relative lg:col-span-5 flex justify-center pt-8 lg:pt-16">
             <HeroBadge />
           </div>
         </section>

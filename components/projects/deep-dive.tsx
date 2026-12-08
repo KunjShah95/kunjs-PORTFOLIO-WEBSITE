@@ -57,9 +57,29 @@ export function DeepDive({ data, github }: { data: DeepDiveData; github?: string
           <div className="flex flex-col gap-10">
             {data.results.map((table) => (
               <figure className="flex flex-col gap-3" key={table.caption}>
-                <figcaption className="font-body-md text-body-md font-medium text-text-primary">{table.caption}</figcaption>
-                {/* Wide tables scroll inside their own box on phones, never the page. */}
-                <div className="overflow-x-auto rounded-2xl border border-border-hairline">
+                <figcaption className="flex flex-col gap-1">
+                  <span className="font-body-md text-body-md font-medium text-text-primary">{table.caption}</span>
+                </figcaption>
+                {/* Phones: one ruled block per row, every column labelled, so
+                    nothing hides off the right edge of a scrolling table. */}
+                <ul className="sm:hidden border-t border-border-hairline">
+                  {table.rows.map((row) => (
+                    <li className="flex flex-col gap-2 border-b border-border-hairline py-3" key={row.join("|")}>
+                      <span className="font-body-sm text-body-sm font-medium text-text-primary">{row[0]}</span>
+                      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                        {row.slice(1).map((cell, index) => (
+                          <div className="contents" key={table.columns[index + 1]}>
+                            <dt className="font-body-sm text-body-sm text-text-muted">{table.columns[index + 1]}</dt>
+                            <dd className="font-body-sm text-body-sm text-text-secondary" data-numeric>{cell}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+                {/* Wider screens: the table, scrolling inside its own box if
+                    it still does not fit. */}
+                <div className="hidden sm:block overflow-x-auto rounded-2xl border border-border-hairline">
                   <table className="w-full min-w-[520px] border-collapse text-left font-body-sm text-body-sm">
                     <thead className="bg-surface-container">
                       <tr>
