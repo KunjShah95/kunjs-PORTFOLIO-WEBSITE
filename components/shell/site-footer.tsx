@@ -67,7 +67,7 @@ export function SiteFooter() {
           </Link>
         </div>
 
-        <nav aria-label="Site index" className="md:col-span-5 md:col-start-5">
+        <nav aria-label="Site index" className="hidden md:block md:col-span-5 md:col-start-5">
           <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-0 md:gap-y-2">
             {indexItems.map((item) => (
               <li key={item.href}>

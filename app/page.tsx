@@ -109,7 +109,7 @@ export default async function HomePage() {
             node, painted on the first frame. */}
         <section
           aria-labelledby="hero-title"
-          className="grid gap-12 lg:grid-cols-12 lg:gap-x-10 lg:items-start"
+          className="grid gap-6 lg:gap-12 lg:grid-cols-12 lg:gap-x-10 lg:items-start"
           id="about"
         >
           <div className="flex flex-col gap-7 lg:col-span-7">
@@ -183,13 +183,13 @@ export default async function HomePage() {
 
           {/* A plain portrait: no lanyard, no card chrome. Left-aligned
               with the copy on phones, its own column on desktop. */}
-          <div className="lg:col-span-5 flex lg:justify-end lg:pt-2">
+          <div className="order-first lg:order-none lg:col-span-5 flex lg:justify-end lg:pt-2">
             <Image
               alt={`${site.name}, AI engineer, at DevFest Baroda.`}
-              className="w-44 sm:w-56 lg:w-[300px] h-auto rounded-[6px] border border-border-hairline bg-surface-container"
+              className="w-24 sm:w-32 lg:w-[300px] h-auto rounded-[6px] border border-border-hairline bg-surface-container"
               height={300}
               priority
-              sizes="(min-width: 1024px) 300px, (min-width: 640px) 224px, 176px"
+              sizes="(min-width: 1024px) 300px, (min-width: 640px) 128px, 96px"
               src="/images/kunj-portrait.jpg"
               width={240}
             />
