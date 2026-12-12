@@ -302,7 +302,7 @@ export function ContactBody({ showServices = true }: { showServices?: boolean } 
                 <button
                   aria-controls="projectDetails"
                   aria-label={`${service.cta}: start an inquiry about ${service.title}`}
-                  className="group/cta inline-flex items-center gap-1 h-11 -mr-2 px-2 rounded-full font-body-sm text-body-sm font-medium text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                  className="group/cta inline-flex items-center gap-1 h-11 -mr-2 px-2 rounded-[3px] font-body-sm text-body-sm font-medium text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                   onClick={() => prefill(service.title)}
                   type="button"
                 >
@@ -367,7 +367,7 @@ export function ContactBody({ showServices = true }: { showServices?: boolean } 
                   </p>
                 </div>
                 <button
-                  className="h-10 px-4 rounded-full border border-border-hairline font-body-sm text-body-sm font-medium text-text-primary hover:border-text-muted active:scale-[0.98] transition-all"
+                  className="h-10 px-4 rounded-[3px] border border-border-hairline font-body-sm text-body-sm font-medium text-text-primary hover:border-text-muted active:scale-[0.98] transition-all"
                   onClick={reset}
                   type="button"
                 >
@@ -595,7 +595,7 @@ export function ContactBody({ showServices = true }: { showServices?: boolean } 
                   <button
                     aria-describedby="inquiry-effect"
                     aria-live="polite"
-                    className="group w-full h-12 px-5 rounded-full bg-primary text-on-primary font-body-md text-body-md font-medium flex items-center justify-center gap-2 hover:bg-primary-container active:scale-[0.99] transition-all disabled:cursor-progress disabled:opacity-80"
+                    className="group w-full h-12 px-5 rounded-[3px] bg-primary text-on-primary font-body-md text-body-md font-medium flex items-center justify-center gap-2 hover:bg-primary-container active:scale-[0.99] transition-all disabled:cursor-progress disabled:opacity-80"
                     disabled={pending}
                     type="submit"
                   >
@@ -619,7 +619,7 @@ export function ContactBody({ showServices = true }: { showServices?: boolean } 
                       open an empty chat picker. */}
                   {hasPhone && (
                     <button
-                      className="w-full h-11 px-5 rounded-full border border-border-hairline bg-surface-subtle text-text-primary font-body-sm text-body-sm font-medium flex items-center justify-center gap-2 hover:border-text-muted hover:bg-surface-card active:scale-[0.99] transition-all"
+                      className="w-full h-11 px-5 rounded-[3px] border border-border-hairline bg-surface-subtle text-text-primary font-body-sm text-body-sm font-medium flex items-center justify-center gap-2 hover:border-text-muted hover:bg-surface-card active:scale-[0.99] transition-all"
                       onClick={openWhatsApp}
                       type="button"
                     >

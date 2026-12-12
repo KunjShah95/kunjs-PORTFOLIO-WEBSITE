@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = pageMeta({
   path: "/experience",
   title: "Experience",
-  description: "Work history of Kunj Shah: Python and AI/ML intern at Ideaboat, automation intern at PHAZE_AI, and open-source contributions to OWASP, Microsoft, and Ollama.",
+  description: "Work history of Kunj Shah: full stack AI engineer intern at Ideaboat, automation intern at PHAZE_AI, and open-source contributions to OWASP, Microsoft, and Ollama.",
   keywords: ["AI engineer work experience", "AI internship India", "machine learning intern Ahmedabad", "OWASP contributor"],
 });
 

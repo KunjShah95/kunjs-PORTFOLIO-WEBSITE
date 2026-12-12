@@ -21,7 +21,7 @@ function HighlightCard({ blurb, animated }: { blurb: string; animated: boolean }
       {HIGHLIGHT_CHIPS.map((chip, i) =>
         animated ? (
           <motion.span
-            className="px-2.5 py-1 rounded-full bg-surface-subtle font-body-sm text-body-sm text-text-secondary"
+            className="px-2.5 py-1 rounded-[3px] bg-surface-subtle font-body-sm text-body-sm text-text-secondary"
             initial={{ y: 8 }}
             key={chip}
             transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.2 + i * 0.06 }}
@@ -32,7 +32,7 @@ function HighlightCard({ blurb, animated }: { blurb: string; animated: boolean }
           </motion.span>
         ) : (
           <span
-            className="px-2.5 py-1 rounded-full bg-surface-subtle font-body-sm text-body-sm text-text-secondary"
+            className="px-2.5 py-1 rounded-[3px] bg-surface-subtle font-body-sm text-body-sm text-text-secondary"
             key={chip}
           >
             {chip}

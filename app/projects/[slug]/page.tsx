@@ -241,8 +241,11 @@ export default async function ProjectCaseStudyPage(
             )}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <ProofLinks from="case-study" />
+              {/* One black button per screen: the live demo leads, so
+                  contact sits here as a quiet link (the full call to
+                  action closes the page). */}
               <Link
-                className={`${buttonStyles.primary} group`}
+                className={`${buttonStyles.link} group`}
                 data-track="Contact CTA Clicked"
                 data-track-from={project.slug}
                 href="/contact#inquiryForm"

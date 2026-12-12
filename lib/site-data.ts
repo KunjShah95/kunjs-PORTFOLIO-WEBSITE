@@ -31,10 +31,10 @@ export const site = {
   locationLong: "Ahmedabad, Gujarat, India",
   timezone: "UTC +5:30",
   website: "https://kunjshah.in",
-  hero: "I build the AI feature, then prove it works.",
+  hero: "AI engineer building agents and search that hold up in production.",
   /** One-sentence offer, used under the headline and in meta descriptions. */
   offer:
-    "I ship production agents, document search and full-stack AI apps in two to four weeks, with the tests that show where they hold and where they break — open to full-time AI roles and fixed-scope builds.",
+    "Most recently full-stack AI at Ideaboat; now open to full-time AI engineering roles and a few fixed-price builds for founders: agents, document search and full-stack AI apps, each shipped with the tests that show where they hold and where they break.",
   links: {
     github: "https://github.com/KunjShah95",
     githubAlt: "https://github.com/KunjShah01",
@@ -82,6 +82,12 @@ export const indexItems = [
     description: "Internships and open-source work history.",
   },
   {
+    href: "/freelance",
+    label: "Freelance",
+    icon: "terminal",
+    description: "Fixed-scope AI builds, with pricing and process.",
+  },
+  {
     href: "/education",
     label: "Education",
     icon: "architecture",
@@ -98,12 +104,6 @@ export const indexItems = [
     label: "Proof of work",
     icon: "commit",
     description: "14 shipped systems and 138+ merged PRs, with the links.",
-  },
-  {
-    href: "/freelance",
-    label: "Freelance",
-    icon: "rocket_launch",
-    description: "Fixed-scope AI builds: services, process, pricing and the inquiry form.",
   },
   {
     href: "/hire-ai-agent-developer",
@@ -379,9 +379,9 @@ export const projects: readonly Project[] = [
       "Redis + Celery",
     ],
     metrics: [
-      { value: "~350", label: "Commits Authored", accent: true },
-      { value: "51", label: "Tests In Touched Suites" },
-      { value: "9/9", label: "Benchmark Tasks Solved" },
+      { value: "9", label: "Step Pipeline", accent: true },
+      { value: "20+", label: "Languages Parsed" },
+      { value: "9", label: "Role Tiers" },
     ],
     body: "A repository is ingested once into a dependency graph plus an entity graph of classes, functions and API routes, and that index is reused everywhere. The autopilot classifies issues by difficulty, assigns each one to whoever currently holds the fewest active tasks, opens a PR per issue, re-parses the PR head to graph-diff it against the base, and emits a structured senior review. Because a merged PR advances the linked task and closes the originating GitHub issue, the loop closes without anyone touching a board.",
     challenges:
@@ -499,7 +499,7 @@ export const projects: readonly Project[] = [
     metrics: [
       { value: "80%", label: "Coverage Gate In CI", accent: true },
       { value: "6", label: "Provider Fallbacks" },
-      { value: "18", label: "Heuristic Fallback Rules" },
+      { value: "0", label: "Keys To Run" },
     ],
     body: "The whole architecture lifecycle in one pipeline: parse the diagram or vision input into a component graph, fan out to seven parallel scoring agents, aggregate severity-ranked findings into an overall score. From there it generates new designs from a plain-English prompt, projects p50/p95/p99 latency and cost across user tiers, traces cascade failures to estimate recovery time, and audits infrastructure-as-code against SOC 2, ISO 27001, GDPR, HIPAA and PCI DSS. A copilot answers questions against your own graph: what happens if Redis fails, can I remove Kafka.",
     challenges:
@@ -743,7 +743,8 @@ export const projects: readonly Project[] = [
     summary: "Semantic market analysis that cuts roadmap generation from 10 days to 15 seconds.",
     stack: ["Llama-3", "LangChain", "FastAPI", "React", "ChromaDB"],
     metrics: [
-      { value: "15s", label: "Roadmap Generation", accent: true },
+      { value: "15s", label: "Roadmap Gen", accent: true },
+      { value: "99.98%", label: "Time Saved" },
       { value: "0.92", label: "F1 Score" },
     ],
     body: "A semantic extraction pipeline over ChromaDB-vectorized market data, comparing supply against demand curves to surface the gaps worth closing.",
@@ -787,7 +788,25 @@ export const projects: readonly Project[] = [
   },
 ] as const;
 
-{}/* ----------------------------------------------------------------- Writing */
+export const otherBuilds = [
+  {
+    icon: "school",
+    title: "LearnAI adaptive tutor",
+    body: "Multi-provider tutoring with proficiency estimation",
+  },
+  {
+    icon: "verified_user",
+    title: "SENTINEL CLI Red-Team Runner",
+    body: "13+ analyzers, unified security audit schema",
+  },
+  {
+    icon: "speed",
+    title: "Ollama Token-Calculation Proposal",
+    body: "Issue #15639: cut wasted inference",
+  },
+] as const;
+
+/* ----------------------------------------------------------------- Writing */
 
 /* The essay archive lives in lib/essays.ts, not here.
 
@@ -814,13 +833,12 @@ export type Job = {
 export const jobs: readonly Job[] = [
   {
     company: "Ideaboat",
-    role: "Python Developer & Full Stack AI/ML Intern",
-    period: "Jul 2026 - Present",
+    role: "Full Stack AI Engineer Intern",
+    period: "Jul 2026 - Nov 2026",
     kind: "Full Stack · AI/ML",
     description:
-      "Building AI/ML features in production Python and FastAPI services with React and Node frontends, database design, deployment, and third-party integrations.",
+      "Built AI/ML features in production Python and FastAPI services with React and Node frontends, database design, deployment, and third-party integrations.",
     skills: ["Python", "FastAPI", "React", "Node.js", "PostgreSQL", "Deploy"],
-    live: true,
   },
   {
     company: "PHAZE_AI",
@@ -1387,6 +1405,7 @@ export const services = [
     problem: "Your agent says the task is done. Your database disagrees.",
     title: "Agents that check their own work",
     icon: "hub",
+    iconClass: "text-secondary",
     deliverable:
       "An agent pipeline that compares every step against your app's real state before trusting it, and hands the task to a person when its confidence drops.",
     proof: "In the published Walkcast Lab run, 3 of 4 agent success claims were false. The harness flagged all three.",
@@ -1398,6 +1417,7 @@ export const services = [
     problem: "The answer is somewhere in your documents. Nobody can find it.",
     title: "Search and RAG over your own documents",
     icon: "content_copy",
+    iconClass: "text-accent-emerald",
     deliverable:
       "Search across your files that cites a source for every answer, scored against a set of real questions so you know the recall before launch.",
     proof: "EngineerOS runs a 20-question retrieval test in CI. If recall drops below its floor, the build fails.",
@@ -1409,6 +1429,7 @@ export const services = [
     problem: "You have a prototype. You need a product people can log into.",
     title: "Full-stack AI apps, built and deployed",
     icon: "devices",
+    iconClass: "text-on-tertiary-container",
     deliverable:
       "Database, API, interface and deployment in one build, with backup model providers so one provider's outage never takes your product offline.",
     proof: `${systemCounts.shipped} systems shipped to users, including a multi-tenant CRM where a test fails the build if any query could read another customer's data.`,
@@ -1420,6 +1441,7 @@ export const services = [
     problem: "Your model bill grows every month and nobody can say why.",
     title: "LLM cost and architecture review",
     icon: "verified_user",
+    iconClass: "text-on-tertiary-container",
     deliverable:
       "A read of where the spend goes, then a router that sends easy requests to small models and saves the large ones for hard reasoning.",
     proof: "Complexity-based routing cut API spend 65% and added under 200ms per request.",
@@ -1431,6 +1453,7 @@ export const services = [
     problem: "Defect detection has to run in the field, on the device.",
     title: "Computer vision on edge hardware",
     icon: "memory",
+    iconClass: "text-primary",
     deliverable:
       "Detection models quantized to INT8 and tuned for Jetson-class hardware, so inference runs on the device in under 100ms.",
     proof: "98.7% accuracy at 4.2x manual inspection speed on real railway track footage.",
@@ -1622,7 +1645,7 @@ export const engagements = [
     audience: "Hiring managers",
     icon: "verified",
     title: "Full-time AI or full-stack role",
-    body: "Final-year B.Tech student at Indus University, interning on production AI/ML work at Ideaboat. Open to AI engineering and full-stack roles on teams that measure what they ship.",
+    body: "Final-year B.Tech student at Indus University; most recently a Full Stack AI Engineer intern at Ideaboat (Jul–Nov 2026). Open to AI engineering and full-stack roles on teams that measure what they ship.",
     proof: [
       "2 internships shipping production AI/ML features",
       `${systemCounts.built} systems built, ${systemCounts.shipped} shipped to users`,
@@ -1643,8 +1666,8 @@ export const engagements = [
       "₹25,000-60,000+: AI product or MVP engineering",
     ],
     action: "Request a pilot",
-    href: "/freelance",
-    actionLabel: "See freelance builds",
+    href: "/contact#inquiryForm",
+    actionLabel: "Scope a project",
   },
   {
     audience: "Open-source maintainers",
@@ -1686,9 +1709,9 @@ export const achievements = [
     detail: "EquityLens: across demographic groups in clinical triage",
   },
   {
-    value: "15s",
-    label: "Roadmap Generation",
-    detail: "GAP Miner: 10 days of manual analysis down to 15 seconds",
+    value: "99.98%",
+    label: "Faster Roadmaps",
+    detail: "GAP Miner: 10 days of analysis down to 15 seconds",
   },
   {
     value: "10+",
@@ -1846,12 +1869,17 @@ export const hiringFaqs = [
   {
     question: "Who is Kunj Shah?",
     answer:
-      `Kunj Shah is an AI engineer and agent builder based in Ahmedabad, India. He ships production AI systems: autonomous agents, RAG pipelines, edge computer vision, and full-stack AI apps, with ${systemCounts.shipped} shipped projects and ${githubClaimFloorsLabel()} merged pull requests in repositories he doesn't own ${publicMergedLabel()}.`,
+      `Kunj Shah is an AI engineer in Ahmedabad, India. Most recently he was a Full Stack AI Engineer intern at Ideaboat (Jul–Nov 2026), building AI/ML features in Python and FastAPI, and before that built multi-agent workflow automation at Phaze AI. He has ${systemCounts.shipped} shipped AI systems (agents, RAG search, edge computer vision, full-stack AI apps) and ${githubClaimFloorsLabel()} merged pull requests in repositories he doesn't own ${publicMergedLabel()}.`,
   },
   {
-    question: "Is Kunj Shah available for freelance AI work?",
+    question: "Is Kunj Shah open to full-time roles?",
     answer:
-      "Yes. Kunj is open to fixed-scope builds, hourly consulting, monthly retainers, and full-time AI/ML roles. Rates and engagement models are published in INR at kunjshah.in/pricing.md; email kkshah2005@gmail.com or use the contact form.",
+      "Yes. Kunj is open to full-time AI engineering roles, remote or relocating, and finishes a B.Tech in Computer Science at Indus University in 2027. His resume is at kunjshah.in/kunjshah_cv.pdf and his work history at kunjshah.in/experience.",
+  },
+  {
+    question: "Does Kunj Shah take freelance AI work?",
+    answer:
+      "Yes, a few fixed-price projects at a time: AI agents, document search (RAG) and full-stack AI apps, quoted in INR after a free 15-minute call. Hourly reviews and monthly retainers are also available. Rates are at kunjshah.in/pricing.md; email kkshah2005@gmail.com or use kunjshah.in/contact.",
   },
   {
     question: "What does Kunj Shah build?",

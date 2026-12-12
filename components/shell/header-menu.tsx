@@ -57,7 +57,7 @@ export function HeaderMenu() {
         aria-controls="site-index"
         aria-expanded={open}
         aria-label="Site index"
-        className="w-10 h-10 rounded-full bg-primary text-on-primary md:bg-surface-card md:text-text-primary md:border md:border-border-hairline flex items-center justify-center hover:bg-primary-container md:hover:bg-surface-subtle active:scale-95 transition-all"
+        className="w-10 h-10 rounded-full bg-surface-card text-text-primary border border-border-hairline flex items-center justify-center hover:bg-surface-subtle active:scale-95 transition-all"
         onClick={() => setOpen((v) => !v)}
         ref={buttonRef}
         type="button"
@@ -66,7 +66,7 @@ export function HeaderMenu() {
           className="transition-transform duration-300"
           style={{ transform: open ? "rotate(180deg)" : undefined }}
         >
-          <Icon name={open ? "expand_more" : "auto_stories"} size={18} />
+          <Icon name={open ? "expand_more" : "menu"} size={18} />
         </span>
       </button>
 

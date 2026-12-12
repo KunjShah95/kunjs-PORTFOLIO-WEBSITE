@@ -79,7 +79,7 @@ export default function HackathonsPage() {
             {["2000+ teams online", "300+ offline", "Solo", "48 hours"].map(
               (item) => (
                 <span
-                  className="px-2 py-0.5 rounded-full bg-on-primary/15 font-body-sm text-body-sm text-on-primary"
+                  className="px-2 py-0.5 rounded-[3px] bg-on-primary/15 font-body-sm text-body-sm text-on-primary"
                   key={item}
                 >
                   {item}
@@ -116,7 +116,7 @@ export default function HackathonsPage() {
                         </div>
                         <span
                           className={cn(
-                            "px-2 py-0.5 rounded-full font-label-badge text-label-badge shrink-0",
+                            "px-2 py-0.5 rounded-[3px] font-label-badge text-label-badge shrink-0",
                             isFinal
                               ? "bg-accent-emerald/15 text-accent-emerald-ink"
                               : "bg-surface-subtle text-text-secondary",

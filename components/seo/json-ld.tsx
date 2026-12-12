@@ -1,4 +1,4 @@
-import { services, site } from "@/lib/site-data";
+import { education, services, site } from "@/lib/site-data";
 import { ORIGIN } from "@/lib/routes";
 import { contentUpdatedAt } from "@/lib/freshness";
 
@@ -70,7 +70,7 @@ export function PersonSiteJsonLd() {
             email: `mailto:${site.email}`,
             ...(site.phone.trim() ? { telephone: `+${site.phone.trim()}` } : {}),
             image: `${ORIGIN}/profile.png`,
-            jobTitle: site.role,
+            jobTitle: "AI Engineer",
             description:
               "AI engineer in Ahmedabad, India building production AI systems: autonomous agents, RAG pipelines, edge computer vision, and full-stack AI applications.",
             address: {
@@ -97,7 +97,20 @@ export function PersonSiteJsonLd() {
             ],
             knowsLanguage: ["English", "Gujarati", "Hindi"],
             sameAs,
+            // Between roles: past employers are named in the description and
+            // on /experience; the only current organisation is the practice.
             worksFor: { "@id": ORGANIZATION_ID },
+            hasOccupation: {
+              "@type": "Occupation",
+              name: "AI Engineer",
+              occupationLocation: { "@type": "City", name: "Ahmedabad" },
+              skills: "AI agents, retrieval-augmented generation, LLM evaluation, Python, FastAPI, React, edge computer vision",
+            },
+            alumniOf: {
+              "@type": "CollegeOrUniversity",
+              name: education.institution,
+              url: education.url,
+            },
             founderOf: { "@id": ORGANIZATION_ID },
           },
           {
@@ -114,7 +127,7 @@ export function PersonSiteJsonLd() {
               height: 512,
               caption: `${site.name} | ${site.role}`,
             },
-            image: `${ORIGIN}/og-image.png`,
+            image: `${ORIGIN}/og-image-v3.png`,
             email: `mailto:${site.email}`,
             description:
               "AI engineering practice building production agent systems, RAG pipelines, edge computer vision, and full-stack AI applications for teams shipping real products.",
@@ -244,7 +257,8 @@ export function profilePageJsonLd({
   name: string;
   description: string;
 }) {
-  const url = `${ORIGIN}${path}`;
+  // The home page is "/" so its @id matches the Person's mainEntityOfPage.
+  const url = `${ORIGIN}${path || "/"}`;
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
@@ -444,7 +458,7 @@ export function blogPostingJsonLd({
     wordCount,
     keywords: keywords.join(", "),
     articleSection: section,
-    image: image ? [image] : [`${ORIGIN}/og-image.png`],
+    image: image ? [image] : [`${ORIGIN}/og-image-v3.png`],
     author: { "@id": PERSON_ID },
     publisher: { "@id": ORGANIZATION_ID },
     isPartOf: { "@id": BLOG_ID },

@@ -290,7 +290,7 @@ export default async function OpenSourcePage() {
             <EmptyState
               action={
                 <a
-                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border border-border-hairline bg-surface-card font-body-sm text-body-sm font-medium text-text-primary hover:border-text-muted transition-colors"
+                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[3px] border border-border-hairline bg-surface-card font-body-sm text-body-sm font-medium text-text-primary hover:border-text-muted transition-colors"
                   href={MERGED_PRS_URL}
                   rel="noopener noreferrer"
                   target="_blank"

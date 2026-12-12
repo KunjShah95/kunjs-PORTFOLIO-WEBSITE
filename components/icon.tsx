@@ -38,6 +38,7 @@ export type IconName =
   | "light_mode"
   | "lock"
   | "mail"
+  | "menu"
   | "mark_email_unread"
   | "memory"
   | "model_training"
@@ -97,6 +98,7 @@ const PATHS: Record<IconName, string> = {
   error:
     "M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7.5v5.5M12 16.2v.01",
   expand_more: "M6 9.5l6 6 6-6",
+  menu: "M4.5 7h15M4.5 12h15M4.5 17h15",
   hub: "M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M12 9V4.5M14.6 10.4 18 8.6M14.6 13.6 18 15.4",
   location_on:
     "M12 21c4-4.6 6-7.6 6-10a6 6 0 1 0-12 0c0 2.4 2 5.4 6 10zM12 13.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
