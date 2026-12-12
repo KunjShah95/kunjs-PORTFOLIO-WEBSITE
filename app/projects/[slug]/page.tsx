@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { PageShell } from "@/components/shell/page-shell";
 import { DemoVideo } from "@/components/projects/demo-video";
 import { DeepDive } from "@/components/projects/deep-dive";
+import { TracingBeam } from "@/components/projects/tracing-beam";
+import { AgentTrace } from "@/components/home/agent-trace";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/primitives/Reveal";
 import { CopyEmailRow } from "@/components/ui/copy-email";
@@ -59,6 +61,15 @@ export async function generateMetadata(
     keywords: [project.title, project.category, ...project.stack],
     ogTitle: `${project.title}: case study by ${site.name}`,
     ogDescription: project.summary,
+    // Rendered by the sibling `opengraph-image.tsx`: the project name and
+    // its key result, instead of the one generic site card every case
+    // study used to share into LinkedIn and X.
+    image: {
+      url: `${ORIGIN}/projects/${project.slug}/opengraph-image`,
+      width: 1200,
+      height: 630,
+      alt: `${project.title} by ${site.name}: ${project.metrics[0].label} ${project.metrics[0].value}`,
+    },
   });
 }
 
@@ -106,6 +117,7 @@ export default async function ProjectCaseStudyPage(
 
   return (
     <PageShell>
+      <TracingBeam />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "" },
@@ -143,6 +155,7 @@ export default async function ProjectCaseStudyPage(
           description: project.description,
           inLanguage: "en-IN",
           keywords: project.stack.join(", "),
+          ...(project.github ? { codeRepository: project.github } : {}),
           author: { "@id": `${ORIGIN}/#person` },
           isPartOf: { "@id": `${ORIGIN}/#website` },
           ...(video ? { video: { "@id": `${url}#demo-video` } } : {}),
@@ -246,6 +259,17 @@ export default async function ProjectCaseStudyPage(
         </Reveal>
 
         {project.video && <DemoVideo src={project.video} title={project.title} />}
+
+        {/* Walkcast has no recording; its lead visual is the replay artifact
+            itself — a failed run checked step by step against the app's
+            records. Bare, because the page around it already carries the
+            Walkcast Lab results link in prose. */}
+        {project.slug === "walkcast" && (
+          <div className="relative overflow-hidden rounded-2xl border border-border-hairline bg-surface-container p-3 sm:p-6">
+            <div aria-hidden="true" className="bg-grid absolute inset-0" />
+            <AgentTrace bare className="relative mx-auto max-w-[620px]" />
+          </div>
+        )}
 
         <StatStrip items={project.metrics} tone="plain" />
 

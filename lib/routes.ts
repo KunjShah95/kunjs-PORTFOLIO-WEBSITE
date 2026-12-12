@@ -23,6 +23,7 @@ export const PUBLIC_ROUTES = [
   { path: "/proof-of-work", priority: 0.95, changeFrequency: "monthly" as const },
   { path: "/ai-agent-development", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/rag-development", priority: 0.85, changeFrequency: "monthly" as const },
+  { path: "/freelance", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/contact", priority: 0.75, changeFrequency: "yearly" as const },
   { path: "/cite", priority: 0.55, changeFrequency: "yearly" as const },
   // Legal. Indexed deliberately: a client running vendor diligence looks for

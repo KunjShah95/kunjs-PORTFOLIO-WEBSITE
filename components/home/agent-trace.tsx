@@ -28,7 +28,19 @@ const steps = [
 /** Milliseconds between steps. Slow enough to read, short enough to finish. */
 const STEP_MS = 650;
 
-export function AgentTrace({ className }: { className?: string }) {
+export function AgentTrace({
+  className,
+  bare = false,
+}: {
+  className?: string;
+  /**
+   * Drops the footer row (the results link and the Replay button). For
+   * mounts inside a card that is itself a link, where interactive
+   * descendants would nest inside the anchor: the replay still animates
+   * on scroll into view, it just cannot be re-run by hand.
+   */
+  bare?: boolean;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const reduce = useReducedMotion();
@@ -49,7 +61,7 @@ export function AgentTrace({ className }: { className?: string }) {
   const done = visible >= total;
 
   return (
-    <div className={cn("relative", className)} ref={ref}>
+    <div className={cn("relative min-w-0", className)} ref={ref}>
       {/* The one glow on the page, behind the one artifact. */}
       <div
         aria-hidden="true"
@@ -118,31 +130,33 @@ export function AgentTrace({ className }: { className?: string }) {
         </div>
       </figure>
 
-      <div className="mt-3 flex items-center justify-between gap-3 px-1 font-body-sm text-[12px] leading-5 text-text-muted">
-        <span>
-          Illustrative run. In the{" "}
-          <Link
-            className="link-dots hover:text-text-primary"
-            href="/projects/walkcast"
-          >
-            published Walkcast Lab results
-          </Link>
-          , 3 of 4 agent success claims were false.
-        </span>
-        {!reduce && (
-          <button
-            className="shrink-0 rounded-full px-2 py-1 -my-1 hover:text-text-primary transition-colors disabled:opacity-0"
-            disabled={!done}
-            onClick={() => {
-              setShown(0);
-              setRun((r) => r + 1);
-            }}
-            type="button"
-          >
-            Replay
-          </button>
-        )}
-      </div>
+      {!bare && (
+        <div className="mt-3 flex items-center justify-between gap-3 px-1 font-body-sm text-[12px] leading-5 text-text-muted">
+          <span>
+            Illustrative run. In the{" "}
+            <Link
+              className="link-dots hover:text-text-primary"
+              href="/projects/walkcast"
+            >
+              published Walkcast Lab results
+            </Link>
+            , 3 of 4 agent success claims were false.
+          </span>
+          {!reduce && (
+            <button
+              className="shrink-0 rounded-full px-2 py-1 -my-1 hover:text-text-primary transition-colors disabled:opacity-0"
+              disabled={!done}
+              onClick={() => {
+                setShown(0);
+                setRun((r) => r + 1);
+              }}
+              type="button"
+            >
+              Replay
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

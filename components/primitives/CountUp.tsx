@@ -87,9 +87,15 @@ export function CountUp({ value, className }: { value: string; className?: strin
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inView, reduce]);
 
+  // Screen readers get the final value as the label and never hear the
+  // intermediate frames: the visible span is hidden from the accessibility
+  // tree while it counts, so a focused metric cannot announce "0", "4",
+  // "9" on its way to the real number.
   return (
-    <span className={className} data-numeric ref={ref}>
-      {value}
+    <span aria-label={value} className={className} data-numeric role="img">
+      <span aria-hidden="true" ref={ref}>
+        {value}
+      </span>
     </span>
   );
 }

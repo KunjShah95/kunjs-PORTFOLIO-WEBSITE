@@ -1,6 +1,25 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
+/** The small tick used beside proof lines and included items. */
+export function CheckMark() {
+  return (
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="13"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={2}
+      viewBox="0 0 16 16"
+      width="13"
+    >
+      <path d="M3 8.5l3.2 3L13 4.5" />
+    </svg>
+  );
+}
+
 /** Small secondary label. Sentence case, same family as body text. */
 export function SectionLabel({
   children,

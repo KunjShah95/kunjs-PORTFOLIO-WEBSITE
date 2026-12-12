@@ -13,6 +13,7 @@ export type IconName =
   | "architecture"
   | "arrow_forward"
   | "arrow_outward"
+  | "arrow_downward"
   | "auto_stories"
   | "badge"
   | "balance"
@@ -67,6 +68,7 @@ const PATHS: Record<IconName, string> = {
   architecture:
     "M4 4.5h16v15h-16zM4 9h16M9 9v10.5M12.5 13h5M12.5 16h5",
   arrow_forward: "M4 12h14M12.5 6l6 6-6 6",
+  arrow_downward: "M12 4v15M6 13.5l6 6 6-6",
   arrow_outward: "M7.5 16.5 16.5 7.5M9.5 7.5h7v7",
   auto_stories:
     "M4 5.5h5.5a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 0-2.5-2.5H4zM20 5.5h-5.5A2.5 2.5 0 0 0 12 8v11a2.5 2.5 0 0 1 2.5-2.5H20z",

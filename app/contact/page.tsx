@@ -10,7 +10,7 @@ import { Reveal } from "@/components/primitives/Reveal";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd, pageBreadcrumb } from "@/components/seo/json-ld";
 import { legalDocuments } from "@/lib/legal";
-import { clientFaqs, directChannels, hiringFaqs } from "@/lib/site-data";
+import { clientFaqs, directChannels, hiringFaqs, site } from "@/lib/site-data";
 import { bookingEnabled, bookingNote, bookingUrl } from "@/lib/booking";
 
 export const metadata: Metadata = pageMeta({
@@ -42,6 +42,42 @@ export default function ContactPage() {
           eyebrow="Contact"
           title="Tell me what you're building."
         />
+
+        {/* ------------------------------------------- hiring, full-time */}
+        {/* A recruiter landing here used to meet only a project form. This
+            block is the other door: the resume and a direct line, before
+            the inquiry form asks anyone for project details. */}
+        <Reveal
+          className="mx-auto w-full max-w-3xl flex flex-col gap-4 rounded-2xl border border-border-hairline bg-surface-card p-5 md:p-6 sm:flex-row sm:items-center sm:justify-between"
+          delay={0.1}
+        >
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <span className="eyebrow text-text-muted">Hiring me full-time?</span>
+            <span className="font-body-lg text-body-lg font-medium text-text-primary">
+              Open to AI engineer and full-stack roles.
+            </span>
+            <span className="font-body-sm text-body-sm text-text-secondary">
+              Remote, or relocating for senior roles. The resume has the
+              whole record on two pages.
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              className={`${buttonStyles.primary} group h-12`}
+              data-track="Resume Clicked"
+              data-track-from="contact-hiring"
+              href="/kunjshah_cv.pdf"
+              rel="noopener"
+              target="_blank"
+            >
+              <Icon name="download" size={15} />
+              View resume
+            </a>
+            <a className={buttonStyles.secondary + " h-12"} href={`mailto:${site.email}`}>
+              Email me
+            </a>
+          </div>
+        </Reveal>
 
         {/* ------------------------------------------------- the fastest path */}
         {/* Rendered only when a scheduler is configured, so the page never

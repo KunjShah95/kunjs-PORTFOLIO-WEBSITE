@@ -14,6 +14,7 @@ import {
   projects,
   services,
 } from "../lib/site-data";
+import { resolveClaims } from "../lib/github";
 
 /**
  * Claim consistency.
@@ -307,6 +308,43 @@ test("merges into private repos are never called open source", () => {
       );
     }
   }
+});
+
+/**
+ * The contradiction an outside review caught on the home page: the hero
+ * stat read the raw live total, and an unauthenticated GitHub request can
+ * only see public merges, so it rendered the public subset (74) as the
+ * total while every static surface said 138+. `resolveClaims` floors both
+ * numbers and clamps the subset to the total, which is the invariant the
+ * home page now renders through.
+ */
+test("resolveClaims floors a token-less subset instead of contradicting the floors", () => {
+  const resolved = resolveClaims({
+    mergedPullRequests: 74,
+    publicPullRequests: 74,
+    resolvedIssues: null,
+    externalRepos: 24,
+    fetchedAt: new Date().toISOString(),
+  });
+  assert.equal(resolved.mergedPullRequests, githubClaimFloors.mergedPullRequests);
+  assert.ok(resolved.publicPullRequests >= githubClaimFloors.publicMergedPullRequests);
+  assert.ok(
+    resolved.publicPullRequests <= resolved.mergedPullRequests,
+    "the public subset must never exceed the total it is a subset of",
+  );
+  assert.equal(resolved.externalRepos, githubClaimFloors.externalRepos);
+});
+
+test("resolveClaims keeps a live total that has grown past the floor", () => {
+  const resolved = resolveClaims({
+    mergedPullRequests: 150,
+    publicPullRequests: 80,
+    resolvedIssues: 50,
+    externalRepos: 35,
+    fetchedAt: new Date().toISOString(),
+  });
+  assert.equal(resolved.mergedPullRequests, 150);
+  assert.equal(resolved.publicPullRequests, 80);
 });
 
 test("case-study deep dives are well-formed", () => {

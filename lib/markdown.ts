@@ -6,6 +6,7 @@ import { resolveServicePage, servicePages, type ServicePage } from "@/lib/servic
 import { nodesToMarkdown, parseArticleHtml } from "@/lib/article-html";
 import { essayBySlug, essayCategoryLabel, essayDateLabel, essaysByDate } from "@/lib/essays";
 import {
+  clientFaqs,
   contributions,
   directChannels,
   education,
@@ -183,7 +184,7 @@ const pages: Record<string, () => Doc> = {
     title: `${site.name} | ${site.role}`,
     body: `${site.hero}\n\n${hiringFaqs[0].answer}\n\n## Selected projects\n\n${list(
       projects.slice(0, 6).map((p) => `[${p.title}](${ORIGIN}/projects/${p.slug}): ${p.summary}`),
-    )}\n\n## Services\n\n${list(services.map((s) => `**${s.title}.** ${s.problem} ${s.deliverable}`))}\n\nPricing: ${ORIGIN}/pricing.md`,
+    )}\n\n## Freelance\n\nFixed-scope builds, process and pricing: ${ORIGIN}/freelance · Pricing: ${ORIGIN}/pricing.md`,
   }),
   "/projects": () => ({
     title: "Projects",
@@ -239,6 +240,17 @@ const pages: Record<string, () => Doc> = {
   "/education": () => ({
     title: "Education",
     body: `## ${education.degree} | ${education.institution}\n\n${education.period} · ${education.year} · ${education.location}\n\nSpecialization: ${education.specialization}\n\n${education.summary}\n\nCoursework:\n\n${list(education.coursework)}`,
+  }),
+  "/freelance": () => ({
+    title: "Freelance AI builds",
+    body: [
+      `Fixed-scope AI builds by ${site.name}: agents, document search and full-stack AI apps, shipped in two to four weeks with tests. Fixed price in writing after a free 15-minute intro call.`,
+      `## Services\n\n${list(services.map((s) => `**${s.title}.** ${s.problem} ${s.deliverable} Proof: ${s.proof}`))}`,
+      `## Process\n\n${pilotSteps.map((step, i) => `${i + 1}. **${step.title}** (${step.meta}). ${step.body}`).join("\n")}`,
+      `## Prices (INR, fixed scope)\n\n${list(pricingTiers.map((t) => `${t.name}: ${t.price}. ${t.body}`))}`,
+      ...clientFaqs.map((f) => `## ${f.question}\n\n${f.answer}`),
+      `Start a project: ${ORIGIN}/freelance · Contact: ${ORIGIN}/contact · Pricing: ${ORIGIN}/pricing.md`,
+    ].join("\n\n"),
   }),
   "/contact": () => ({
     title: "Contact and hiring",

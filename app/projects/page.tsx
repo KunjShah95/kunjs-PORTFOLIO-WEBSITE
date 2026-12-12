@@ -8,9 +8,8 @@ import {
   ShippedStatus,
 } from "@/components/projects/projects-browser";
 import { CtaBand, buttonStyles } from "@/components/ui/blocks";
-import { PageIntro, PageSection } from "@/components/ui/page-intro";
-import { ArrowAffordance } from "@/components/ui/primitives";
-import { otherBuilds, projects, site, systemCounts } from "@/lib/site-data";
+import { PageIntro } from "@/components/ui/page-intro";
+import { projects, systemCounts } from "@/lib/site-data";
 import { ORIGIN } from "@/lib/routes";
 import { pageMeta } from "@/lib/seo";
 import {
@@ -71,36 +70,6 @@ export default function ProjectsPage() {
             <ProjectsBrowser />
           </div>
         </div>
-
-        {/* ------------------------------------------- other selected builds */}
-        <PageSection
-          meta={`${otherBuilds.length} repositories`}
-          title="Other builds"
-        >
-          <div className="grid gap-2 md:grid-cols-2">
-            {otherBuilds.map((build) => (
-              <a
-                className="group lift flex items-start justify-between gap-3 p-space-sm md:p-4 bg-surface-card rounded-xl border border-border-hairline"
-                href={site.links.github}
-                key={build.title}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span className="flex items-center gap-3 min-w-0">
-                  <span className="flex flex-col min-w-0">
-                    <span className="font-headline-md text-headline-md text-text-primary truncate">
-                      {build.title}
-                    </span>
-                    <span className="font-body-sm text-body-sm text-text-muted text-pretty">
-                      {build.body}
-                    </span>
-                  </span>
-                </span>
-                <ArrowAffordance icon="arrow_outward" />
-              </a>
-            ))}
-          </div>
-        </PageSection>
 
         {/* ------------------------------------------------- collaboration CTA */}
         <CtaBand

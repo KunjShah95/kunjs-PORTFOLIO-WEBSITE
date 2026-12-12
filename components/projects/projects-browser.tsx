@@ -116,18 +116,23 @@ export function ProjectsBrowser() {
               {project.video ? (
                 <DemoVideo className="mb-5" src={project.video} title={project.title} />
               ) : (
-                /* No recording: the lead metric, typeset, in the same frame a
-                   video would take, so every card in the grid has a picture. */
+                /* No recording: a typeset cover in the same frame a video
+                   would take, so every card in the grid has a picture. It
+                   carries the project's mark, not its lead metric — that
+                   number already sits in the metrics row below, and
+                   repeating it read as a placeholder where a visual went. */
                 <div className="relative mb-5 grid aspect-video place-items-center overflow-hidden rounded-xl border border-border-hairline bg-surface-container">
                   <div aria-hidden="true" className="bg-grid absolute inset-0" />
-                  <div className="relative flex flex-col items-center gap-2 px-6 text-center">
-                    <span
-                      className="text-[clamp(2.5rem,2rem+2.5vw,4rem)] leading-none font-semibold tracking-[-0.05em] text-text-primary"
-                      data-numeric
-                    >
-                      {project.metrics[0].value}
+                  <div className="relative flex flex-col items-center gap-3 px-6 text-center">
+                    <span className="grid h-14 w-14 place-items-center rounded-2xl border border-border-hairline bg-surface-card text-text-primary">
+                      <Icon name={project.icon} size={28} />
                     </span>
-                    <span className="eyebrow text-text-muted">{project.metrics[0].label}</span>
+                    <span className="eyebrow text-text-muted">
+                      {project.category} &middot; {project.status}
+                    </span>
+                    <span className="font-body-sm text-[12px] leading-5 text-text-secondary max-w-[42ch]">
+                      {project.stack.slice(0, 4).join(" · ")}
+                    </span>
                   </div>
                 </div>
               )}
@@ -142,7 +147,12 @@ export function ProjectsBrowser() {
                 </Link>
               </h2>
 
-              <dl className="grid grid-cols-3 gap-x-3 gap-y-4 my-5 py-4 border-y border-border-hairline">
+              <dl
+                className={cn(
+                  "grid gap-x-3 gap-y-4 my-5 py-4 border-y border-border-hairline",
+                  project.metrics.length === 2 ? "grid-cols-2" : "grid-cols-3",
+                )}
+              >
                 {project.metrics.map((metric) => (
                   <div className="flex flex-col-reverse gap-0.5 min-w-0" key={metric.label}>
                     {/* Labels wrap rather than truncate: at 390px a three-column

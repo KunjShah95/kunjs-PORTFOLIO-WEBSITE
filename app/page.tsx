@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/shell/page-shell";
 import { DemoVideo } from "@/components/projects/demo-video";
 import { Icon } from "@/components/icon";
-import { Reveal } from "@/components/primitives/Reveal";
 import { AgentTrace } from "@/components/home/agent-trace";
-import { HeroBadge } from "@/components/home/hero-badge";
-import { FilmStrip } from "@/components/home/film-strip";
-import { LocalClock } from "@/components/ui/local-clock";
 import { CopyEmailRow } from "@/components/ui/copy-email";
 import { ProofLinks } from "@/components/ui/proof-links";
 import {
@@ -15,35 +12,22 @@ import {
   ContributionGraphFallback,
 } from "@/components/ui/contribution-graph";
 import { buttonStyles } from "@/components/ui/blocks";
-import { QuickAnswer } from "@/components/quick-answer";
+import { SectionHead } from "@/components/ui/section-head";
 import { ArrowAffordance } from "@/components/ui/primitives";
 import {
-  clientFaqs,
-  clientProof,
   engagements,
   githubClaimFloorsLabel,
-  indexItems,
+  jobs,
   mergedContributions,
   metrics,
   publicMergedLabel,
   systemCounts,
-  pilotSteps,
-  pricingIncludes,
-  pricingTiers,
   projects,
-  services,
   site,
-  verification,
 } from "@/lib/site-data";
-import {
-  bookingEnabled,
-  bookingHref,
-  bookingLabel,
-} from "@/lib/booking";
 import { hasPhone, whatsappHref } from "@/lib/contact-links";
 import { essayDateLabel, essaysByDate } from "@/lib/essays";
-import { servicePages } from "@/lib/service-pages";
-import { getOpenSourceActivity, timeAgo } from "@/lib/github";
+import { getOpenSourceClaims, resolveClaims, timeAgo } from "@/lib/github";
 import { getContributions } from "@/lib/contributions";
 import { JsonLd, profilePageJsonLd } from "@/components/seo/json-ld";
 import { pageMeta } from "@/lib/seo";
@@ -69,8 +53,11 @@ export const metadata: Metadata = {
       "machine learning engineer Gujarat",
     ],
     ogTitle: "Kunj Shah | I build the AI feature, then prove it works",
-    ogDescription:
-      "Agents, document search and full-stack AI apps for founders and small teams, shipped in two to four weeks with the tests that prove they work.",
+    // The share card speaks to the same audience as the hero: a hiring
+    // manager first, a fixed-scope buyer second. Pitching freelance work
+    // here while the hero asks for full-time roles meant the preview a
+    // recruiter forwarded was the one pitch that was not for them.
+    ogDescription: `AI engineer in Ahmedabad. Production agents, RAG and full-stack AI apps — ${systemCounts.shipped} shipped systems, ${githubClaimFloorsLabel()} merged PRs ${publicMergedLabel()}. Open to full-time roles and fixed-scope builds.`,
   }),
   // The root `title.template` only applies to child segments, so the home
   // page would otherwise ship a title without the name in it.
@@ -81,17 +68,18 @@ export const metadata: Metadata = {
 const featured = ["walkcast", "onramp", "engineeros"] as const;
 
 export default async function HomePage() {
-  const [activity, contributions] = await Promise.all([
-    getOpenSourceActivity(12),
+  const [claims, contributions] = await Promise.all([
+    getOpenSourceClaims(),
     getContributions(),
   ]);
-  const mergedCount = activity
-    ? String(activity.mergedPullRequests)
-    : metrics[1].value;
+  // Resolved through the same floors every other surface uses. Reading the
+  // raw live total here was the bug a reviewer caught: an unauthenticated
+  // request sees only the public subset, so the hero said 74 while the FAQ,
+  // the Experience entry and the meta description all said 138+.
+  const numbers = resolveClaims(claims);
+  const mergedCount = `${numbers.mergedPullRequests}+`;
   // Beside every headline PR figure: the subset a visitor can open on GitHub.
-  const publicNote = activity
-    ? `(${activity.publicPullRequests} public)`
-    : publicMergedLabel();
+  const publicNote = `(${numbers.publicPullRequests} public)`;
 
   const [lead, ...rest] = featured.map(
     (slug) => projects.find((p) => p.slug === slug)!,
@@ -101,17 +89,6 @@ export default async function HomePage() {
   return (
     <PageShell>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: clientFaqs.map((item) => ({
-            "@type": "Question",
-            name: item.question,
-            acceptedAnswer: { "@type": "Answer", text: item.answer },
-          })),
-        }}
-      />
-      <JsonLd
         data={profilePageJsonLd({
           path: "",
           name: "Kunj Shah | AI Engineer & Agent Builder",
@@ -119,115 +96,84 @@ export default async function HomePage() {
         })}
       />
       <div className="stack-page">
-        {/* ---------------------------------------------------- scene 01 */}
-        {/* The opening scene. A full-bleed dark set: letterbox bars that open
-            like a curtain, film grain, a spotlight on the badge, and film
-            metadata in the bars. Who, what, for whom and the next step are
-            still all inside the first screen. */}
+        {/* --------------------------------------------------------- intro */}
         <section
           aria-labelledby="hero-title"
-          className="full-bleed theme-ink relative isolate overflow-hidden bg-surface text-text-primary -mt-24 md:-mt-32 lg:-mt-36 min-h-[100svh] flex items-center"
+          className="full-bleed bg-surface text-text-primary -mt-24 md:-mt-32 lg:-mt-36"
           id="about"
         >
-          {/* Set lighting: a warm pool behind the badge, edges falling off. */}
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_72%_45%,rgb(255_140_80/0.16),transparent_55%),radial-gradient(ellipse_at_center,transparent_40%,rgb(0_0_0/0.75))]" />
-          <div aria-hidden="true" className="spotlight-beam absolute -z-10 top-0 right-[4%] h-full w-[46%] hidden lg:block" />
-          <div aria-hidden="true" className="absolute inset-0 z-20 overflow-hidden pointer-events-none">
-            <div className="film-grain absolute" />
-          </div>
-
-          {/* Letterbox bars, with the local time written on the bottom one. */}
-          <div aria-hidden="true" className="letterbox-top absolute inset-x-0 top-0 z-30 bg-black" />
-          <div className="letterbox-bottom absolute inset-x-0 bottom-0 z-30 bg-black flex items-center">
-            <div className="shell-container flex items-center justify-end gap-4 eyebrow text-[#8f8d85]">
-              <LocalClock />
-            </div>
-          </div>
-
-          <div className="shell-container relative z-10 w-full grid gap-12 lg:grid-cols-12 lg:gap-x-12 lg:items-center pt-28 pb-24 md:pt-28 md:pb-24">
-            <div className="flex flex-col gap-7 lg:col-span-7">
-              <p className="eyebrow text-text-muted title-card [animation-delay:0.1s]">
-                Kunj Shah presents &middot; an applied AI engineer
-              </p>
-
-              {/* Plain text in one node, painted on the first frame (it starts
-                  blurred, never invisible): this is the LCP element. */}
-              <h1
-                className="text-[clamp(2.75rem,1.5rem+4.6vw,5rem)] leading-[0.96] font-semibold tracking-[-0.05em] text-text-primary text-balance"
-                id="hero-title"
-              >
-                <span className="title-card block [animation-delay:0.15s]">I build the AI</span>
-                <span className="title-card block [animation-delay:0.22s]">feature, then</span>
-                <span className="title-card block [animation-delay:0.3s] display-accent text-[1.08em] tracking-[-0.03em] text-signal-ink">
-                  prove it works.
-                </span>
-              </h1>
-
-              <p className="title-card [animation-delay:0.38s] font-body-lg text-body-lg text-text-secondary max-w-[52ch]">
-                I&apos;m {site.name}, an AI engineer in Ahmedabad.{" "}
-                {site.offer}
-              </p>
-
-              <div className="title-card [animation-delay:0.45s] flex flex-col gap-5">
-                <div className="flex flex-wrap items-center gap-3">
-                  <Link
-                    className={`${buttonStyles.primary} group h-12 px-6`}
-                    data-track={bookingEnabled ? "Booking CTA Clicked" : "Contact CTA Clicked"}
-                    data-track-from="hero"
-                    href={bookingHref}
+          <div className="shell-container pt-28 pb-12 md:pt-32 md:pb-14">
+            <div className="mx-auto max-w-3xl border-b border-dotted border-border-dotted pb-10 md:pb-12">
+              <div className="mb-6 flex items-center gap-3.5">
+                <Image
+                  alt=""
+                  className="pointer-events-none h-12 w-12 rounded-xl border border-border-hairline object-cover object-[54%_26%]"
+                  draggable={false}
+                  height={48}
+                  priority
+                  sizes="48px"
+                  src="/profile.png"
+                  width={48}
+                />
+                <div>
+                  <h1
+                    className="text-[1.75rem] leading-tight font-medium tracking-[-0.035em] text-text-primary"
+                    id="hero-title"
                   >
-                    {bookingLabel}
-                    <Icon
-                      className="transition-transform duration-300 group-hover:translate-x-0.5"
-                      name={bookingEnabled ? "calendar_today" : "arrow_forward"}
-                      size={16}
-                    />
+                    {site.name}
+                  </h1>
+                  <p className="hero-copy text-body-sm text-text-muted">
+                    AI engineer &amp; agent builder
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex max-w-[68ch] flex-col gap-4 text-[1.0625rem] leading-[1.65] text-text-secondary md:text-[1.125rem]">
+                <p className="hero-copy">
+                  I build production AI agents, document search and full-stack AI apps in Ahmedabad. I test where they hold up and where they break.
+                </p>
+                <p className="hero-copy">
+                  Open to full-time AI roles and focused product builds.{" "}
+                  <Link
+                    className="link-dots text-text-primary"
+                    data-track="Hero Work Clicked"
+                    data-track-from="hero"
+                    href="#work"
+                  >
+                    See my work
                   </Link>
-                  {/* Recruiters get their own first-screen action: the resume
-                      used to sit in a link row at the very bottom, so a
-                      hiring manager had to read the whole freelance pitch to
-                      find it. The reel is the next section down anyway. */}
+                  {", "}
                   <a
-                    className={`${buttonStyles.secondary} group h-12 px-6`}
+                    className="link-dots text-text-primary"
                     data-track="Resume Clicked"
                     data-track-from="hero"
                     href="/kunjshah_cv.pdf"
                     rel="noopener"
                     target="_blank"
                   >
-                    <Icon name="download" size={16} />
-                    View resume
+                    view my resume
                   </a>
-                </div>
-                <p className="flex items-start gap-2 font-body-sm text-body-sm text-text-secondary">
-                  <span aria-hidden="true" className="mt-[0.5em] h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
-                  <span>
-                    Open to full-time AI roles, remote or relocating.{" "}
-                    <Link
-                      className="link-dots font-medium text-text-primary"
-                      data-track="Hiring Path Clicked"
-                      data-track-from="hero"
-                      href="#paths"
-                    >
-                      Hiring? Start here
-                    </Link>
-                  </span>
+                  {", or "}
+                  <Link
+                    className="link-dots text-text-primary"
+                    data-track="Contact CTA Clicked"
+                    data-track-from="hero"
+                    href="/contact#inquiryForm"
+                  >
+                    get in touch
+                  </Link>
+                  {". For client work, "}
+                  <Link
+                    className="link-dots text-text-primary"
+                    data-track="Freelance Path Clicked"
+                    data-track-from="hero"
+                    href="/freelance"
+                  >
+                    see freelance builds
+                  </Link>
+                  .
                 </p>
-                <ul className="flex flex-wrap gap-x-5 gap-y-2 font-body-sm text-body-sm text-text-muted">
-                  {["Free 15-minute intro call", "Fixed price, in writing", "You own the code"].map(
-                    (line) => (
-                      <li className="flex items-center gap-1.5" key={line}>
-                        <Check />
-                        {line}
-                      </li>
-                    ),
-                  )}
-                </ul>
               </div>
-            </div>
-
-            <div className="theme-paper relative lg:col-span-5 flex justify-center pt-12 lg:pt-6">
-              <HeroBadge />
             </div>
           </div>
         </section>
@@ -277,51 +223,37 @@ export default async function HomePage() {
           </p>
         </section>
 
-        {/* -------------------------------------------------------- services */}
         {/* ------------------------------------------------------------ paths */}
         {/* Three audiences land here, and each needs a different next step: a
             hiring manager wants the resume and the evidence, a founder wants a
-            scoped pilot, a maintainer wants the pull requests. One card each,
-            straight after the numbers, so nobody has to read the others' pitch. */}
+            scoped pilot, a maintainer wants the pull requests. */}
         <section aria-labelledby="paths-title" className="flex flex-col gap-10 scroll-mt-24" id="paths">
           <SectionHead eyebrow="Pick your path" id="paths-title" title="Hiring, building, or reviewing?">
             Three reasons people end up here. Each has its own next step.
           </SectionHead>
-          <ul className="grid gap-4 lg:grid-cols-3">
-            {engagements.map((path) => {
+          <ul className="border-t border-border-hairline">
+            {engagements.map((path, index) => {
               const hiring = path.audience === "Hiring managers";
               return (
                 <li
-                  className={cn(
-                    "flex flex-col gap-5 rounded-3xl border p-6 md:p-8",
-                    hiring
-                      ? "border-text-primary bg-surface-card"
-                      : "border-border-hairline bg-surface-card",
-                  )}
+                  className="grid gap-5 border-b border-border-hairline py-7 md:grid-cols-12 md:items-center md:gap-6 md:py-8"
                   key={path.audience}
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-surface-container text-text-secondary">
-                      <Icon name={path.icon} size={20} />
-                    </span>
+                  <span aria-hidden="true" className="eyebrow text-signal-ink md:col-span-1">
+                    0{index + 1}
+                  </span>
+                  <div className="flex flex-col gap-2 md:col-span-4">
                     <span className="eyebrow text-text-muted">{path.audience}</span>
+                    <h3 className="text-[1.375rem] leading-tight font-semibold tracking-[-0.025em] text-text-primary">{path.title}</h3>
                   </div>
-                  <div className="flex flex-col gap-2">
-                    <h3 className="font-headline-md text-headline-md text-text-primary">{path.title}</h3>
+                  <div className="flex flex-col gap-3 md:col-span-4">
                     <p className="font-body-md text-body-md text-text-secondary">{path.body}</p>
+                    <p className="font-body-sm text-body-sm text-text-muted">{path.proof.join(" · ")}</p>
                   </div>
-                  <ul className="flex flex-col gap-2 border-t border-border-hairline pt-4">
-                    {path.proof.map((line) => (
-                      <li className="flex items-start gap-2 font-body-sm text-body-sm text-text-secondary" key={line}>
-                        <Check />
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-3 md:col-span-3 md:justify-end">
                     {hiring && (
                       <a
-                        className={`${buttonStyles.primary} group`}
+                        className={buttonStyles.secondary}
                         data-track="Resume Clicked"
                         data-track-from="paths-hiring"
                         href="/kunjshah_cv.pdf"
@@ -329,117 +261,23 @@ export default async function HomePage() {
                         target="_blank"
                       >
                         <Icon name="download" size={15} />
-                        View resume
+                        Resume
                       </a>
                     )}
                     <Link
-                      className={hiring ? buttonStyles.secondary : `${buttonStyles.primary} group`}
+                      className={`${hiring ? buttonStyles.link : buttonStyles.primary} group`}
                       data-track={hiring ? "Contact CTA Clicked" : path.href === "/open-source" ? "Open Source Path Clicked" : "Contact CTA Clicked"}
                       data-track-from={`paths-${path.icon}`}
                       href={path.href}
                     >
                       {path.actionLabel}
+                      <ArrowAffordance className="text-current" />
                     </Link>
                   </div>
                 </li>
               );
             })}
           </ul>
-        </section>
-
-        <section aria-labelledby="services-title" className="flex flex-col gap-10 scroll-mt-24" id="services">
-          <SectionHead
-            eyebrow="Services"
-            id="services-title"
-            title={
-              <>
-                Five problems I get{" "}
-                <span className="display-accent">hired to fix.</span>
-              </>
-            }
-          >
-            Each one starts with a situation you might recognise, and ends with
-            a shipped system you can open and check.
-          </SectionHead>
-
-          {/* Bento: the lead service across the full row with its live
-              replay, then the other four two by two. Spans always fill the row. */}
-          <div className="grid gap-3 md:grid-cols-12">
-            {services.map((service, i) => (
-              <Reveal
-                className={cn(
-                  "group relative flex flex-col gap-4 rounded-2xl border border-border-hairline bg-surface-card p-6 md:p-7 transition-colors hover:border-outline-variant",
-                  i === 0 ? "md:col-span-12 md:p-10 lg:grid lg:grid-cols-2 lg:gap-x-14 lg:items-center" : "md:col-span-6",
-                )}
-                delay={i * 0.06}
-                key={service.title}
-              >
-                <div className="flex flex-col gap-4 h-full">
-                  <span className="eyebrow text-text-muted">
-                    {String(i + 1).padStart(2, "0")} &middot; {service.pill}
-                  </span>
-                  <p className="font-body-md text-body-md text-text-muted max-w-[40ch]">
-                    {service.problem}
-                  </p>
-                  <h3
-                    className={cn(
-                      "font-semibold tracking-[-0.025em] text-text-primary text-balance",
-                      i === 0 ? "text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-[1.05] tracking-[-0.035em]" : "text-[1.25rem] leading-[1.2]",
-                    )}
-                  >
-                    {service.title}
-                  </h3>
-                  <p className="font-body-md text-body-md text-text-secondary max-w-[52ch]">
-                    {service.deliverable}
-                  </p>
-                  <p className="mt-auto pt-4 border-t border-border-hairline flex gap-2.5 font-body-sm text-body-sm text-text-primary">
-                    <span className="mt-[3px] text-signal-ink">
-                      <Check />
-                    </span>
-                    {service.proof}
-                  </p>
-                  {servicePageFor(service.pill) && (
-                    <Link
-                      className="w-fit inline-flex items-center gap-1 font-body-sm text-body-sm font-medium text-text-primary link-dots"
-                      data-track="Service Page Clicked"
-                      data-track-from="home-services"
-                      href={servicePageFor(service.pill)!}
-                    >
-                      How I build {service.pill === "RAG" ? "RAG search" : "agents"}
-                      <Icon name="arrow_forward" size={14} />
-                    </Link>
-                  )}
-                </div>
-                {i === 0 && <AgentTrace className="mt-8 lg:mt-0" />}
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        {/* ---------------------------------------------------- scene 03 */}
-        {/* Now showing: every demo reel on one strip of film. */}
-        <section
-          aria-labelledby="reel-title"
-          className="full-bleed theme-ink relative isolate overflow-hidden bg-surface py-16 md:py-24 scroll-mt-16"
-          id="reel"
-        >
-          <div aria-hidden="true" className="absolute inset-0 z-20 overflow-hidden pointer-events-none">
-            <div className="film-grain absolute" />
-          </div>
-          <div className="shell-container flex flex-col items-center gap-4 text-center mb-12">
-            <span className="eyebrow text-text-muted">Demo reels</span>
-            <h2
-              className="text-[clamp(2.5rem,1.4rem+4.4vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-text-primary text-balance"
-              id="reel-title"
-            >
-              Every build has a <span className="display-accent text-signal-ink">reel.</span>
-            </h2>
-            <p className="font-body-lg text-body-lg text-text-secondary max-w-[52ch]">
-              Screen recordings of the real products. Hover to pause the strip,
-              or click a frame to read how it was built and tested.
-            </p>
-          </div>
-          <FilmStrip />
         </section>
 
         {/* ------------------------------------------------------------ work */}
@@ -471,7 +309,14 @@ export default async function HomePage() {
               {lead.video ? (
                 <DemoVideo controls={false} src={lead.video} title={lead.title} />
               ) : (
-                <WalkcastPoster />
+                /* Walkcast has no screen recording, so its card carries the
+                   thing the recording would show: a failed run replaying
+                   against the app's own records, the false success caught
+                   at step 4. Bare, because this whole card is a link. */
+                <div className="relative bg-surface-container p-3 sm:p-5">
+                  <div aria-hidden="true" className="bg-grid absolute inset-0" />
+                  <AgentTrace bare className="relative mx-auto max-w-[560px]" />
+                </div>
               )}
             </div>
             <div className="lg:col-span-5 flex flex-col gap-5 px-2 pb-2 lg:px-4">
@@ -531,240 +376,55 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ---------------------------------------------------------- process */}
-        <section aria-labelledby="process-title" className="flex flex-col gap-10 scroll-mt-24" id="process">
+        {/* ---------------------------------------------------------- experience */}
+        {/* The recruiter's second stop, in three rows. The full timeline,
+            with highlights and stack per role, lives on /experience. */}
+        <section aria-labelledby="experience-title" className="flex flex-col gap-10 scroll-mt-24" id="experience">
           <SectionHead
-            eyebrow="Process"
-            id="process-title"
+            aside={
+              <Link className={buttonStyles.link} href="/experience">
+                Full experience
+              </Link>
+            }
+            eyebrow="Experience"
+            id="experience-title"
             title={
               <>
-                From first call to handover in{" "}
-                <span className="display-accent">two to four weeks.</span>
+                Two internships,{" "}
+                <span className="display-accent">production code.</span>
               </>
             }
           >
-            Four steps, the same on every project, so you always know what
-            happens next and what it costs.
+            Production AI/ML features at Ideaboat and PHAZE_AI, plus merged
+            open-source work reviewed by other projects&apos; maintainers.
           </SectionHead>
-          <ol className="grid gap-px overflow-hidden rounded-2xl border border-border-hairline bg-border-hairline md:grid-cols-4">
-            {pilotSteps.map((step, i) => (
-              <Reveal
-                as="li"
-                className="flex flex-col gap-3 bg-surface-card p-6"
-                delay={i * 0.06}
-                key={step.number}
-              >
-                <span className="flex items-center justify-between eyebrow text-text-muted">
-                  <span>{step.number}</span>
-                  <span>{step.meta}</span>
-                </span>
-                <h3 className="mt-6 text-[1.25rem] font-semibold tracking-[-0.02em] text-text-primary">
-                  {step.title}
-                </h3>
-                <p className="font-body-md text-body-md text-text-secondary">{step.body}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </section>
-
-        {/* ---------------------------------------------------- before you pay */}
-        {/* The testimonial substitute. Nobody can show a logo wall for private
-            client work, so this section sells the proof that does exist: work
-            a buyer can open, run and check before paying. Each card admits
-            where its evidence stops, which is what makes the set credible. */}
-        <section aria-labelledby="check-title" className="flex flex-col gap-10 scroll-mt-24" id="check">
-          <SectionHead
-            eyebrow="Before you pay"
-            id="check-title"
-            title={
-              <>
-                Check the work{" "}
-                <span className="display-accent">before you pay for any of it.</span>
-              </>
-            }
-          >
-            {clientProof.length > 0
-              ? "A client says it better than I would. Below their words, the claims you can check yourself: source, tests and review history."
-              : "No client logos here: most of that work is private. What is public is the work itself, and every claim below links to the thing that could disprove it."}
-          </SectionHead>
-
-          {/* A named client who agreed to be quoted outranks any number of
-              self-reported dashboards, so it leads the section. Every card
-              carries a link to the shipped work, because a quote nobody can
-              trace is just another claim. */}
-          {clientProof.length > 0 && (
-            <div className={cn("grid gap-3", clientProof.length > 1 && "md:grid-cols-2")}>
-              {clientProof.map((proof) => (
-                <Reveal
-                  as="figure"
-                  className="flex flex-col gap-5 rounded-3xl border border-border-hairline bg-surface-card p-6 md:p-10"
-                  key={proof.name}
-                >
-                  <blockquote className="font-body-lg text-body-lg leading-relaxed text-text-primary">
-                    &ldquo;{proof.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-border-hairline pt-4">
-                    <span className="flex flex-col gap-0.5">
-                      <span className="font-body-md text-body-md font-medium text-text-primary">
-                        {proof.name}
-                      </span>
-                      <span className="font-body-sm text-body-sm text-text-muted">{proof.role}</span>
-                    </span>
-                    {proof.href && (
-                      <a
-                        className={buttonStyles.link}
-                        data-track="Client Work Clicked"
-                        data-track-from={proof.name}
-                        href={proof.href}
-                        rel="noopener noreferrer"
-                        target="_blank"
-                      >
-                        See the site
-                        <Icon name="arrow_outward" size={14} />
-                      </a>
-                    )}
-                  </figcaption>
-                </Reveal>
-              ))}
-            </div>
-          )}
-
-          <div className="grid gap-3 md:grid-cols-3">
-            {verification.map((item, i) => (
-              <Reveal
-                as="div"
-                className="flex flex-col gap-4 rounded-2xl border border-border-hairline bg-surface-card p-6 md:p-7"
-                delay={i * 0.06}
-                key={item.claim}
-              >
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-surface-container text-text-secondary">
-                  <Icon name={item.icon} size={20} />
-                </span>
-                <h3 className="text-[1.25rem] leading-tight font-semibold tracking-[-0.02em] text-text-primary">
-                  {item.claim}
-                </h3>
-                <p className="font-body-md text-body-md text-text-secondary">{item.detail}</p>
+          <ul className="border-t border-border-hairline">
+            {jobs.map((job) => (
+              <li className="border-b border-border-hairline" key={job.company}>
                 <Link
-                  className={cn(buttonStyles.link, "mt-auto")}
-                  data-track="Verification Link Clicked"
-                  data-track-from={item.claim}
-                  href={item.href}
+                  className="group grid gap-1 py-5 md:grid-cols-12 md:items-baseline md:gap-6"
+                  href="/experience"
                 >
-                  {item.linkLabel}
-                  <Icon name="arrow_forward" size={14} />
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-4 rounded-2xl border border-border-hairline bg-surface-card px-6 py-5 md:flex-row md:items-center md:justify-between">
-            <p className="font-body-md text-body-md text-text-secondary max-w-[62ch]">
-              <span className="font-medium text-text-primary">
-                Want to talk to someone I&apos;ve worked with?
-              </span>{" "}
-              {clientProof.length > 0
-                ? "Want to hear it from a client directly? Ask on the intro call and I'll connect you."
-                : "Ask on the intro call and I'll connect you with a past collaborator, with their permission."}
-            </p>
-            <Link
-              className={cn(buttonStyles.secondary, "shrink-0")}
-              data-track="Reference CTA Clicked"
-              data-track-from="home-check"
-              href={bookingHref}
-            >
-              {bookingEnabled ? "Book the call" : "Ask for a reference"}
-            </Link>
-          </div>
-        </section>
-
-        {/* ---------------------------------------------------------- pricing */}
-        <section aria-labelledby="pricing-title" className="flex flex-col gap-10 scroll-mt-24" id="pricing">
-          <SectionHead
-            eyebrow="Pricing"
-            id="pricing-title"
-            title={
-              <>
-                You know the price{" "}
-                <span className="display-accent">before we start.</span>
-              </>
-            }
-          >
-            Starting ranges for a first project, quoted and invoiced in INR.
-            You get an exact, fixed quote in writing after the intro call, and
-            paying from abroad is a Wise transfer into the INR invoice.
-          </SectionHead>
-
-          <QuickAnswer
-            source={[
-              { label: "/pricing.md", href: "/pricing.md" },
-              { label: "/llms.txt", href: "/llms.txt" },
-            ]}
-          >
-            <strong>Fixed-scope AI projects from ₹25,000</strong> (2 to 4 weeks),{" "}
-            <strong>₹1,500/hour</strong>, retainers <strong>₹30,000-75,000/month</strong>.
-          </QuickAnswer>
-
-          <div className="grid gap-3 md:grid-cols-3">
-            {pricingTiers.map((tier) => (
-              <div
-                className={cn(
-                  "flex flex-col gap-4 rounded-2xl border p-6 md:p-7",
-                  tier.featured
-                    ? "theme-ink bg-surface text-text-primary border-border-hairline"
-                    : "bg-surface-card border-border-hairline",
-                )}
-                key={tier.name}
-              >
-                <span className="flex items-center justify-between gap-2">
-                  <span className="font-body-md text-body-md font-medium text-text-primary">{tier.name}</span>
-                  {tier.featured && (
-                    <span className="eyebrow rounded-full bg-signal px-2 py-0.5 text-[#0d0d0c]">
-                      Full build
+                  <span className="md:col-span-4">
+                    <span className="flex items-center gap-2 font-body-lg text-body-lg font-medium text-text-primary">
+                      {job.live && (
+                        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
+                      )}
+                      {job.company}
                     </span>
-                  )}
-                </span>
-                <span
-                  className="text-[2rem] leading-none font-semibold tracking-[-0.04em] text-text-primary"
-                  data-numeric
-                >
-                  {tier.price}
-                </span>
-                <p className="font-body-md text-body-md text-text-secondary">{tier.body}</p>
-                <Link
-                  className={cn(
-                    tier.featured ? buttonStyles.primary : buttonStyles.secondary,
-                    "mt-auto self-start",
-                  )}
-                  data-track="Pricing CTA Clicked"
-                  data-track-from={tier.name}
-                  href={bookingHref}
-                >
-                  {bookingEnabled ? "Book the intro call" : "Get a fixed quote"}
-                </Link>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-t border-border-hairline pt-6">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 font-body-sm text-body-sm text-text-secondary">
-              {pricingIncludes.map((line) => (
-                <li className="flex items-center gap-1.5" key={line}>
-                  <span className="text-signal-ink">
-                    <Check />
+                    <span className="block font-body-sm text-body-sm text-text-secondary">{job.role}</span>
                   </span>
-                  {line}
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-col gap-1 md:items-end">
-              <p className="font-body-sm text-body-sm text-text-muted">
-                Reviews and debugging ₹1,500/hour &middot; Retainers ₹30,000–75,000/month
-              </p>
-              <p className="font-body-sm text-body-sm text-text-muted">
-                Every amount in INR &middot; UPI, bank transfer or Wise
-              </p>
-            </div>
-          </div>
+                  <span className="eyebrow text-text-muted md:col-span-3">{job.period}</span>
+                  <span className="font-body-sm text-body-sm text-text-secondary text-pretty md:col-span-4">
+                    {job.description}
+                  </span>
+                  <span className="hidden md:flex md:col-span-1 justify-end">
+                    <ArrowAffordance />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* ------------------------------------------------------ open source */}
@@ -834,33 +494,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* -------------------------------------------------------------- faq */}
-        <section aria-labelledby="faq-title" className="grid gap-10 lg:grid-cols-12 scroll-mt-24" id="faq">
-          <div className="lg:col-span-4">
-            <SectionHead align="start" eyebrow="FAQ" id="faq-title" title="Fair questions.">
-              The things clients ask before sending the first message.
-            </SectionHead>
-          </div>
-          <div className="lg:col-span-8 border-t border-border-hairline">
-            {clientFaqs.map((faq) => (
-              <details className="group border-b border-border-hairline" key={faq.question}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-body-lg text-body-lg font-medium text-text-primary [&::-webkit-details-marker]:hidden">
-                  {faq.question}
-                  <span
-                    aria-hidden="true"
-                    className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-border-hairline text-text-muted transition-transform duration-300 group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="pb-6 pr-12 font-body-md text-body-md text-text-secondary max-w-[64ch]">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </section>
-
         {/* ---------------------------------------------------------- writing */}
         <section aria-labelledby="writing-title" className="flex flex-col gap-6 scroll-mt-24" id="writing">
           <div className="flex items-baseline justify-between gap-4">
@@ -896,101 +529,47 @@ export default async function HomePage() {
           </ul>
         </section>
 
-        {/* ---------------------------------------------------------- explore */}
-        {/* Nine in ten visitors arrive here, and most used to leave from here:
-            the deeper sections were only reachable from the header or the
-            footer index. This lays the whole site out once, with a line on
-            what each section proves, right before the closing ask. */}
-        <section aria-labelledby="explore-title" className="flex flex-col gap-6 scroll-mt-24" id="explore">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="eyebrow text-text-muted" id="explore-title">
-              Explore the rest
-            </h2>
-            <Link className={buttonStyles.link} href="/about">
-              Who I am
-            </Link>
-          </div>
-          <ul className="grid gap-px overflow-hidden rounded-2xl border border-border-hairline bg-border-hairline grid-cols-2 lg:grid-cols-4">
-            {indexItems
-              // Home is here, Contact is the closing ask below, and Projects
-              // and Writing already have full sections on this page.
-              .filter((item) => !["/", "/contact", "/projects", "/writing"].includes(item.href))
-              .map((item) => (
-                <li className="flex bg-surface" key={item.href}>
-                  <Link
-                    className="group flex flex-1 items-center sm:items-start gap-3 sm:gap-4 p-4 sm:p-5 md:p-6 hover:bg-surface-card transition-colors"
-                    data-track="Explore Section Clicked"
-                    data-track-from={item.href}
-                    href={item.href}
-                  >
-                    <span className="grid h-9 w-9 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-xl bg-surface-container text-text-secondary transition-colors group-hover:text-text-primary">
-                      <Icon name={item.icon} size={20} />
-                    </span>
-                    <span className="flex min-w-0 flex-col gap-1">
-                      <span className="font-body-md sm:font-body-lg text-body-md sm:text-body-lg font-medium text-text-primary transition-transform duration-300 group-hover:translate-x-1">
-                        {item.label}
-                      </span>
-                      <span className="hidden sm:block font-body-sm text-body-sm text-text-secondary">
-                        {item.description}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </section>
-
-        {/* ------------------------------------------------------- credits */}
-        {/* The ending runs as end credits: who made it, then the ask. */}
+        {/* ------------------------------------------------------------ CTA */}
         <section
-          aria-labelledby="credits-title"
-          className="full-bleed theme-ink relative isolate overflow-hidden bg-surface -mb-28 md:-mb-20"
+          aria-labelledby="contact-title"
+          className="full-bleed border-t border-border-hairline bg-surface -mb-28 md:-mb-20"
         >
-          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_100%,rgb(255_110_50/0.22),transparent_60%)]" />
-          <div aria-hidden="true" className="absolute inset-0 z-20 overflow-hidden pointer-events-none">
-            <div className="film-grain absolute" />
-          </div>
-          <div aria-hidden="true" className="h-[clamp(44px,7vh,72px)] bg-black" />
-          <div className="shell-container flex flex-col items-center gap-14 py-24 md:py-32 text-center">
-            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 max-w-3xl w-full">
-              {[
-                ["Written, built and tested by", site.name],
-                ["Filmed on location in", site.locationLong],
-                ["Merged upstream at", "OWASP · Microsoft"],
-                ["Shot on", "LangGraph · FastAPI · Next.js · PostgreSQL"],
-              ].map(([role, name]) => (
-                <div className="flex flex-col gap-1.5" key={role}>
-                  <dt className="eyebrow text-text-muted">{role}</dt>
-                  <dd className="font-body-lg text-body-lg text-text-primary">{name}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="flex flex-col items-center gap-6 max-w-3xl">
-              <span className="eyebrow text-signal-ink">Coming next</span>
+          <div className="shell-container grid gap-10 py-20 md:grid-cols-12 md:items-end md:py-28">
+            <div className="flex flex-col items-start gap-5 md:col-span-7">
+              <span className="eyebrow text-text-muted">Have a problem worth solving?</span>
               <h2
-                className="text-[clamp(2.5rem,1.4rem+4.4vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-text-primary text-balance"
-                id="credits-title"
+                className="max-w-[12ch] text-[clamp(2.5rem,1.4rem+4.4vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-text-primary text-balance"
+                id="contact-title"
               >
-                Your AI feature, the one that{" "}
-                <span className="display-accent text-signal-ink">actually works.</span>
+                Let&apos;s make AI useful.
               </h2>
-              <p className="font-body-lg text-body-lg text-text-secondary max-w-[52ch]">
-                {bookingEnabled
-                  ? "Pick a 15-minute slot and tell me what you're building. No form first, and no charge for the call."
-                  : "Send two or three sentences about it. I reply within one working day, and the first 15-minute call is free."}
+              <p className="max-w-[48ch] font-body-lg text-body-lg text-text-secondary">
+                I&apos;m open to full-time roles and focused product builds. Send a little context and I&apos;ll reply within one working day.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <Link
+            </div>
+            <div className="flex flex-col items-start gap-4 md:col-span-5 md:items-end">
+              <div className="flex flex-wrap items-center gap-3">
+                <a
                   className={`${buttonStyles.primary} h-12 px-6 group`}
-                  data-track={bookingEnabled ? "Booking CTA Clicked" : "Contact CTA Clicked"}
+                  data-track="Resume Clicked"
                   data-track-from="home-cta"
-                  href={bookingHref}
+                  href="/kunjshah_cv.pdf"
+                  rel="noopener"
+                  target="_blank"
                 >
-                  {bookingLabel}
+                  <Icon name="download" size={16} />
+                  View resume
+                </a>
+                <Link
+                  className={`${buttonStyles.secondary} h-12 px-6 group`}
+                  data-track="Freelance Path Clicked"
+                  data-track-from="home-cta"
+                  href="/freelance"
+                >
+                  Freelance builds
                   <Icon
                     className="transition-transform duration-300 group-hover:translate-x-0.5"
-                    name={bookingEnabled ? "calendar_today" : "arrow_forward"}
+                    name="arrow_forward"
                     size={16}
                   />
                 </Link>
@@ -1008,8 +587,8 @@ export default async function HomePage() {
                 )}
                 <CopyEmailRow className="w-full sm:w-auto" />
               </div>
-              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-text-muted">
-                Hiring full-time instead?
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body-sm text-body-sm text-text-muted">
+                Prefer to check the code first?
                 <ProofLinks from="home-cta" githubHint={`${mergedCount} merged PRs`} />
               </div>
             </div>
@@ -1017,91 +596,5 @@ export default async function HomePage() {
         </section>
       </div>
     </PageShell>
-  );
-}
-
-/**
- * Section opener, centred: mono eyebrow, a heading that makes a claim, and
- * one line that says what the section is about. The "view all" link sits
- * under the line, so the head reads as one centred unit.
- */
-function SectionHead({
-  eyebrow,
-  title,
-  id,
-  aside,
-  align = "center",
-  children,
-}: {
-  eyebrow: string;
-  title: React.ReactNode;
-  id: string;
-  aside?: React.ReactNode;
-  align?: "center" | "start";
-  children?: React.ReactNode;
-}) {
-  const center = align === "center";
-  return (
-    <div
-      className={cn(
-        "flex flex-col gap-4",
-        center ? "items-center text-center mx-auto max-w-4xl" : "items-start max-w-3xl",
-      )}
-    >
-      <span className="eyebrow text-text-muted">{eyebrow}</span>
-      <h2
-        className="text-[clamp(2.5rem,1.4rem+4.4vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.05em] text-text-primary text-balance"
-        id={id}
-      >
-        {title}
-      </h2>
-      {children && (
-        <p className="font-body-lg text-body-lg text-text-secondary max-w-[56ch] text-balance">
-          {children}
-        </p>
-      )}
-      {aside && <div className="pt-1">{aside}</div>}
-    </div>
-  );
-}
-
-/** The dedicated page for a service, when it has one. */
-function servicePageFor(pill: string): string | undefined {
-  return servicePages.find((page) => page.pill === pill)?.path;
-}
-
-function Check() {
-  return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      height="13"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={2}
-      viewBox="0 0 16 16"
-      width="13"
-    >
-      <path d="M3 8.5l3.2 3L13 4.5" />
-    </svg>
-  );
-}
-
-/** Walkcast has no demo recording; its card gets a typeset stand-in. */
-function WalkcastPoster() {
-  return (
-    <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-surface-container">
-      <div aria-hidden="true" className="bg-grid absolute inset-0" />
-      <div className="relative flex flex-col items-center gap-3 text-center px-6">
-        <span className="eyebrow text-text-muted">walkcast lab &middot; replay gate</span>
-        <span className="text-[clamp(2.5rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.05em] text-text-primary" data-numeric>
-          5/5
-        </span>
-        <span className="font-body-sm text-body-sm text-text-secondary max-w-[30ch]">
-          injected faults reproduced, and the fixed agent passed every replay
-        </span>
-      </div>
-    </div>
   );
 }

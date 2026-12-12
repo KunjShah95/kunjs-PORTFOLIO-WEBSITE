@@ -153,13 +153,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // `data-theme` is seeded light so server HTML is self-consistent; the
-    // inline script below upgrades it to the stored/system preference before
-    // the first paint, so there is no flash.
+    // `data-theme` is seeded dark — the first-visit default — so server
+    // HTML is self-consistent; the inline script below applies a stored
+    // light choice before the first paint, so there is no flash either way.
     //
     // `suppressHydrationWarning` covers that script. It mutates <html> during
     // parsing, so by the time React hydrates, the DOM attribute holds the
-    // visitor's real theme while the RSC payload still says "light" — a
+    // visitor's real theme while the RSC payload still says "dark" — a
     // disagreement on the root element, which React reports as error #418
     // ("the server rendered HTML didn't match the client"). The flag tells
     // React to keep the DOM and discard its own output here, so the pre-paint
@@ -174,7 +174,7 @@ export default function RootLayout({
     <html
       className={`${sans.variable} ${mono.variable} ${serif.variable}`}
       data-scroll-behavior="smooth"
-      data-theme="light"
+      data-theme="dark"
       lang="en"
       suppressHydrationWarning
     >

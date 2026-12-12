@@ -217,6 +217,21 @@ export function ContributionGraph({
         />
       </dl>
 
+      {/* The summary a screen-reader user gets first. The day-by-day grid
+          below used to expose all 365 cells as images; now the numbers
+          above are the accessible version, arrow-key focus still moves
+          cell to cell for sighted keyboard users, and the live region at
+          the bottom announces each focused day. */}
+      <p className="sr-only">
+        {formatCount(contributions.total)} contributions in the last year,
+        on {plural(stats.active, "active day")}. Longest streak{" "}
+        {plural(stats.longest, "day")}
+        {stats.best
+          ? `; best day ${formatCount(stats.best.count)} contributions on ${formatDay(stats.best.date)}`
+          : ""}
+        .
+      </p>
+
       {/* ------------------------------------------------------- the grid */}
       <div className="relative rounded-2xl border border-border-hairline bg-surface-card p-4 sm:p-6">
         <div className="flex gap-3">
@@ -265,7 +280,6 @@ export function ContributionGraph({
                   week.map((cell, di) =>
                     cell ? (
                       <span
-                        aria-label={`${plural(cell.count, "contribution")} on ${formatDay(cell.date)}`}
                         className={cn(
                           "contrib-cell",
                           active === cell.index && "is-active",
@@ -282,7 +296,6 @@ export function ContributionGraph({
                         ref={(el) => {
                           cellRefs.current[cell.index] = el;
                         }}
-                        role="img"
                         style={
                           {
                             "--col": wi,

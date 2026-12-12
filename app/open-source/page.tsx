@@ -134,10 +134,14 @@ export default async function OpenSourcePage() {
       ]
     : impactMetrics;
 
-  /** Merges in repositories a visitor cannot open. Counted, never linked. */
-  const privateMerges = activity
-    ? Math.max(0, activity.mergedPullRequests - activity.publicPullRequests)
-    : 0;
+  /** Merges in repositories a visitor cannot open. Counted, never linked.
+   *  Derived from the resolved numbers, not the raw live ones, so the note
+   *  agrees with the stat strip above it even when the live request could
+   *  only see the public subset. */
+  const privateMerges = Math.max(
+    0,
+    numbers.mergedPullRequests - numbers.publicPullRequests,
+  );
 
   /** True when the private rows are actually in the list, so no note is due. */
   const showingPrivate = mergedRecent.some((pr) => pr.visibility === "private");
@@ -270,7 +274,7 @@ export default async function OpenSourcePage() {
               rel="noopener noreferrer"
               target="_blank"
             >
-              All {activity?.mergedPullRequests ?? "merged"} merged pull requests on GitHub
+              All {numbers.mergedPullRequests} merged pull requests on GitHub
               <Icon className="transition-transform group-hover:translate-x-0.5" name="arrow_forward" size={13} />
             </a>
             {privateMerges > 0 && !showingPrivate ? (

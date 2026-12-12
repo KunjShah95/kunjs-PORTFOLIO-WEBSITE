@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { Icon } from "@/components/icon";
 
 export type Theme = "light" | "dark";
@@ -15,7 +14,7 @@ const STORAGE_KEY = "theme";
  * exists to prevent. Dependency-free and wrapped in try/catch so a
  * storage-blocked browser still ends up with a theme.
  */
-export const themeScript = `(function(){try{var t=localStorage.getItem('${STORAGE_KEY}');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
+export const themeScript = `(function(){try{var t=localStorage.getItem('${STORAGE_KEY}');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
 
 /**
  * Light / dark switch.
@@ -28,29 +27,12 @@ export const themeScript = `(function(){try{var t=localStorage.getItem('${STORAG
  */
 export function ThemeToggle({ className }: { className?: string }) {
   /**
-   * Follow the OS for as long as the visitor has not chosen explicitly. This
-   * only writes to the DOM — there is no state to keep in sync, so a mid-session
-   * OS change repaints correctly without re-rendering React.
+   * Dark-first default: with no stored choice the pre-paint script has
+   * already applied dark, whatever the OS prefers, and light remains the
+   * toggle's other state. Deliberately no OS listener — following the OS
+   * would quietly undo the default the first time someone flipped their
+   * system theme mid-session.
    */
-  useEffect(() => {
-    let stored: string | null = null;
-    try {
-      stored = localStorage.getItem(STORAGE_KEY);
-    } catch {
-      // Storage blocked; the OS listener below is still worth having.
-    }
-    if (stored === "light" || stored === "dark") return;
-
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    function onChange(event: MediaQueryListEvent) {
-      document.documentElement.setAttribute(
-        "data-theme",
-        event.matches ? "dark" : "light",
-      );
-    }
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
 
   function toggle() {
     const root = document.documentElement;

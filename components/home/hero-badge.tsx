@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import {
   animate,
   motion,
+  useInView,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
@@ -37,6 +38,7 @@ import { site } from "@/lib/site-data";
  */
 export function HeroBadge({ className }: { className?: string }) {
   const reduce = useReducedMotion();
+  const rootRef = useRef<HTMLDivElement>(null);
 
   /* ---- 1. pendulum ------------------------------------------------- */
   const sway = useMotionValue(0);
@@ -47,8 +49,14 @@ export function HeroBadge({ className }: { className?: string }) {
   // site. Instead it starts where it hangs and gets a small nudge, a quick
   // underdamped settle, then the idle sway. No jump, because a velocity
   // impulse starts from the painted position.
+  //
+  // The sway only runs while the card is near the viewport. The idle loop
+  // is an infinite requestAnimationFrame spring; left running below the
+  // fold on a phone it burns main-thread time nobody can see (Lighthouse
+  // mobile measured seconds of unattributable work from it).
+  const inView = useInView(rootRef, { margin: "120px 0px" });
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || !inView) return;
     let idle: { stop: () => void } | undefined;
     const settle = animate(sway, 0, {
       type: "spring",
@@ -68,7 +76,7 @@ export function HeroBadge({ className }: { className?: string }) {
       settle.stop();
       idle?.stop();
     };
-  }, [reduce, sway]);
+  }, [reduce, sway, inView]);
 
   /* ---- 2. tilt + glare ----------------------------------------------- */
   const tiltX = useMotionValue(0);
@@ -135,7 +143,7 @@ export function HeroBadge({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("relative flex flex-col items-center", className)}>
+    <div className={cn("relative flex flex-col items-center", className)} ref={rootRef}>
       <motion.div
         className="relative flex flex-col items-center cursor-grab active:cursor-grabbing touch-none select-none"
         onLostPointerCapture={release}
@@ -192,11 +200,11 @@ export function HeroBadge({ className }: { className?: string }) {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[14px] bg-surface-container">
               <Image
                 alt={`${site.name} at DevFest Baroda, wearing a conference lanyard.`}
-                className="object-cover object-[50%_30%] scale-[1.9] origin-[50%_32%] pointer-events-none"
+                className="object-cover object-[54%_26%] scale-[2.4] origin-[54%_26%] pointer-events-none"
                 draggable={false}
                 fill
                 priority
-                sizes="280px"
+                sizes="(max-width: 640px) 224px, 256px"
                 src="/profile.png"
               />
               <span className="absolute bottom-2 left-2 rounded-full bg-[#0d0d0c]/70 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#f2f1ec] backdrop-blur-sm">
@@ -217,10 +225,10 @@ export function HeroBadge({ className }: { className?: string }) {
               <span className="flex flex-col gap-1">
                 <span className="flex items-center gap-1.5 font-body-sm text-[12px] text-text-primary">
                   <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inset-0 rounded-full bg-accent-emerald opacity-60 animate-ping" />
-                    <span className="relative h-1.5 w-1.5 rounded-full bg-accent-emerald" />
+                    <span className="absolute inset-0 rounded-full bg-signal opacity-60 animate-ping" />
+                    <span className="relative h-1.5 w-1.5 rounded-full bg-signal" />
                   </span>
-                  Booking projects
+                  Open to full-time roles
                 </span>
                 <span className="eyebrow text-text-muted">{site.location}</span>
               </span>

@@ -1,37 +1,21 @@
 import Link from "next/link";
 import { Signature } from "@/components/shell/signature";
-import { LocalClock } from "@/components/ui/local-clock";
 import { legalDocuments } from "@/lib/legal";
-import { hasPhone, telHref, whatsappHref } from "@/lib/contact-links";
 import { indexItems, site } from "@/lib/site-data";
 
 /**
- * Every public profile, each marked `rel="me"` so search engines and identity
- * checkers (Mastodon, IndieAuth, Google's entity resolution) can confirm the
- * accounts belong to the person this site is about. The same list feeds the
- * JSON-LD `sameAs`, so the visible links and the structured data agree.
- *
- * Lattice is linked from every page because it is the other site to be
- * indexed: a sitewide link from here is the cheapest path a crawler has to it.
+ * The profiles a footer visitor actually wants, marked `rel="me"` so search
+ * engines and identity checkers can confirm the accounts belong to the
+ * person this site is about. This used to list thirteen links (two GitHubs,
+ * call and WhatsApp among them); the long tail still lives on /contact,
+ * where someone went looking for it, and in the JSON-LD `sameAs`.
  */
 const social: readonly { label: string; href: string; me?: boolean }[] = [
   { label: "GitHub", href: site.links.github, me: true },
-  { label: "GitHub (alt)", href: site.links.githubAlt, me: true },
   { label: "LinkedIn", href: site.links.linkedin, me: true },
   { label: "X", href: site.links.x, me: true },
-  { label: "Hugging Face", href: site.links.huggingface, me: true },
-  { label: "Peerlist", href: site.links.peerlist, me: true },
-  { label: "Medium", href: site.links.medium, me: true },
-  { label: "Product Hunt", href: site.links.producthunt, me: true },
-  { label: "Lattice", href: site.links.lattice },
   { label: "Resume", href: "/kunjshah_cv.pdf" },
   { label: "Email", href: `mailto:${site.email}` },
-  ...(hasPhone
-    ? [
-        { label: "Call", href: telHref! },
-        { label: "WhatsApp", href: whatsappHref! },
-      ]
-    : []),
 ];
 
 /**
@@ -63,7 +47,7 @@ export function SiteFooter() {
             data-track-from="footer"
             href="/contact#inquiryForm"
           >
-            Start a project
+            Get in touch
           </Link>
         </div>
 
@@ -139,7 +123,6 @@ export function SiteFooter() {
           </ul>
           </nav>
         </div>
-        <LocalClock />
       </div>
     </footer>
   );

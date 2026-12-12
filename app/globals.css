@@ -21,22 +21,22 @@
   /* --- Color: surfaces -------------------------------------------------- */
   --color-surface-tint: #635d5c;
   --color-text-secondary: #4a4944;
-  --color-on-tertiary-container: #e76600;
+  --color-on-tertiary-container: #6d28d9;
   --color-on-surface: #0d0d0c;
   --color-accent-emerald: #10b981;
   /* Emerald for small text on light surfaces: #10b981 is only 2.5:1 there. */
   --color-accent-emerald-ink: #047857;
-  --color-tertiary: #230900;
+  --color-tertiary: #2e1065;
   --color-on-secondary-fixed-variant: #004395;
   --color-outline: #7f7572;
   --color-on-primary-fixed: #1e1b1a;
-  --color-on-tertiary-fixed: #341100;
+  --color-on-tertiary-fixed: #2e1065;
   --color-on-surface-variant: #4a4944;
   --color-on-secondary: #ffffff;
   --color-surface-bright: #fbfaf7;
   --color-text-muted: #6b6a63; /* 4.6–5.4:1 on every light surface (was #a8a29e, 2.4:1) */
   --color-surface-canvas: #f6f5f1;
-  --color-tertiary-container: #441900;
+  --color-tertiary-container: #ede9fe;
   --color-on-error: #ffffff;
   --color-on-primary-container: #928c8a;
   --color-on-secondary-container: #fefcff;
@@ -50,15 +50,15 @@
   --color-primary-container: #2a2a27;
   --color-surface-variant: #e6e3dc;
   --color-secondary-fixed-dim: #adc6ff;
-  --color-on-tertiary-fixed-variant: #783200;
-  --color-tertiary-fixed-dim: #ffb690;
+  --color-on-tertiary-fixed-variant: #5b21b6;
+  --color-tertiary-fixed-dim: #c4b5fd;
   --color-surface: #f6f5f1;
   --color-secondary-container: #2170e4;
   --color-border-hairline: #e2dfd8;
   --color-surface-container: #eceae4;
   --color-surface-container-lowest: #ffffff;
   --color-primary-fixed-dim: #cdc5c3;
-  --color-tertiary-fixed: #ffd9c7;
+  --color-tertiary-fixed: #ddd6fe;
   --color-inverse-primary: #cdc5c3;
   --color-secondary: #0058be;
   --color-error: #ba1a1a;
@@ -86,17 +86,17 @@
   /* The one saturated colour on the site. Used for the things that carry
      meaning (a check that passed, a failure caught, the live dot), never
      for decoration. `-ink` keeps 4.5:1 for small text on paper. */
-  --color-signal: #ff5a1f;
-  --color-signal-ink: #c2410c;
+  --color-signal: #7c3aed;
+  --color-signal-ink: #6d28d9;
 
   /* --- Color: contribution calendar ------------------------------------- */
-  /* Warm ramp on the tertiary hue, so the grid reads as part of the palette
+  /* Violet ramp on the one accent, so the grid reads as part of the palette
      rather than a pasted-in GitHub widget. Overridden wholesale in dark. */
-  --color-contrib-0: #e8e5de;
-  --color-contrib-1: #ffd5c2;
-  --color-contrib-2: #ff9f73;
-  --color-contrib-3: #ff5a1f;
-  --color-contrib-4: #8a2a06;
+  --color-contrib-0: #e9e7f2;
+  --color-contrib-1: #ddd6fe;
+  --color-contrib-2: #a78bfa;
+  --color-contrib-3: #8b5cf6;
+  --color-contrib-4: #5b21b6;
 
   /* --- Color: shadow ----------------------------------------------------- */
   /* Tokenised so elevation reads correctly in both themes — a fixed warm
@@ -204,8 +204,9 @@
   --text-body-sm: 0.8125rem;
   --text-body-sm--line-height: 1.55;
 
-  /* Vertical rhythm: space between page sections and inside them. */
-  --space-section: clamp(4rem, 2.8rem + 5vw, 8rem);
+  /* Vertical rhythm: space between page sections and inside them. One
+     token, so section gaps cannot drift apart down a long page. */
+  --space-section: clamp(3.5rem, 2.6rem + 4vw, 6rem);
   --space-block: clamp(1.25rem, 1rem + 1vw, 2rem);
 
   /* A phone in landscape is short (390-430px tall) rather than narrow, so the
@@ -282,8 +283,8 @@
   --color-accent-emerald-ink: #34d399;
   --color-emerald-600: #10b981;
 
-  --color-signal: #ff6a33;
-  --color-signal-ink: #ff8a5c;
+  --color-signal: #a78bfa;
+  --color-signal-ink: #c4b5fd;
 
   /* --- error -------------------------------------------------------------- */
   --color-error: #ffb4ab;
@@ -301,14 +302,14 @@
   --color-on-secondary-fixed: #d8e2ff;
   --color-on-secondary-fixed-variant: #adc6ff;
 
-  --color-tertiary: #ffb690;
-  --color-on-tertiary: #5a1b00;
-  --color-tertiary-container: #7a2f00;
-  --color-on-tertiary-container: #ffdbca;
-  --color-tertiary-fixed: #7a2f00;
-  --color-tertiary-fixed-dim: #5c2200;
-  --color-on-tertiary-fixed: #ffdbca;
-  --color-on-tertiary-fixed-variant: #ffb690;
+  --color-tertiary: #c4b5fd;
+  --color-on-tertiary: #2e1065;
+  --color-tertiary-container: #4c1d95;
+  --color-on-tertiary-container: #ede9fe;
+  --color-tertiary-fixed: #4c1d95;
+  --color-tertiary-fixed-dim: #6d28d9;
+  --color-on-tertiary-fixed: #ede9fe;
+  --color-on-tertiary-fixed-variant: #c4b5fd;
 
   /* --- inverse ------------------------------------------------------------ */
   --color-inverse-surface: #f4eee8;
@@ -316,11 +317,11 @@
   --color-inverse-on-surface: #342f2b;
 
   /* --- contribution calendar: reversed ramp, brightest = most ------------ */
-  --color-contrib-0: #1c1c1a;
-  --color-contrib-1: #4a1e0c;
-  --color-contrib-2: #93360f;
-  --color-contrib-3: #e3561c;
-  --color-contrib-4: #ff9f73;
+  --color-contrib-0: #1d1b26;
+  --color-contrib-1: #3b2a63;
+  --color-contrib-2: #6d28d9;
+  --color-contrib-3: #8b5cf6;
+  --color-contrib-4: #c4b5fd;
 
   /* --- elevation ---------------------------------------------------------- */
   --color-shadow: rgb(0 0 0 / 0.55);
@@ -352,6 +353,14 @@ p.text-center,
   text-align-last: center;
 }
 
+/* The home intro follows the left-aligned, editorial copy rhythm. */
+p.hero-copy {
+  text-align: left;
+  text-align-last: auto;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
 /* An ink scope: the dark palette applied to one panel on a light page.
    Every token-driven child (buttons, the copy-email row, links) re-themes
    itself inside it, so the closing panel needs no per-caller overrides. */
@@ -371,7 +380,8 @@ p.text-center,
   --color-primary: #f2f1ec;
   --color-on-primary: #0d0d0c;
   --color-primary-container: #ffffff;
-  --color-signal-ink: #ff8a5c;
+  --color-signal: #a78bfa;
+  --color-signal-ink: #c4b5fd;
   --grid-line: rgb(242 241 236 / 0.07);
   color-scheme: dark;
 }
@@ -393,7 +403,8 @@ p.text-center,
   --color-outline-variant: #cbc7bd;
   --color-primary: #0d0d0c;
   --color-on-primary: #ffffff;
-  --color-signal-ink: #c2410c;
+  --color-signal: #7c3aed;
+  --color-signal-ink: #6d28d9;
   color-scheme: light;
 }
 
@@ -413,23 +424,17 @@ p.text-center,
   margin-left: calc(50% - 50vw);
 }
 
-/* Film grain: SVG turbulence, stepped around so it shimmers like stock. */
+/* Film grain: SVG turbulence, static. It used to shimmer via a stepped
+   transform on a box oversized to a -50% inset, which Lighthouse flags as
+   the home page's entire layout-shift score (the box moves every frame)
+   and which repainted a full-screen blend layer several times a second.
+   A still grain reads the same at a glance and costs nothing. */
 @utility film-grain {
   pointer-events: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   opacity: 0.09;
   mix-blend-mode: overlay;
-  inset: -50%;
-  animation: grain 0.9s steps(6) infinite;
-}
-
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
+  inset: 0;
 }
 
 /* Letterbox bars: closed like a curtain on load, then open to a thin
@@ -456,10 +461,11 @@ p.text-center,
   animation: title-card 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 @keyframes title-card {
+  /* Transform and filter only: animating letter-spacing reflows the text
+     every frame, which Lighthouse counts as layout shift on the headline. */
   from {
     filter: blur(6px);
     transform: translateY(10px);
-    letter-spacing: 0.02em;
   }
 }
 
@@ -475,28 +481,6 @@ p.text-center,
   30% { opacity: 0.6; }
   38% { opacity: 0.15; }
   55% { opacity: 1; }
-}
-
-/* Home ends on the dark credits scene; the footer follows it directly,
-   with no strip of page colour in between. */
-main:has(#credits-title) + footer {
-  margin-top: 0;
-}
-
-/* Film strip: sprocket holes along both edges, frames sliding past. */
-@utility sprockets {
-  height: 14px;
-  background-image: repeating-linear-gradient(90deg, transparent 0 10px, rgb(242 241 236 / 0.85) 10px 22px, transparent 22px 34px);
-  mask-image: linear-gradient(to bottom, transparent 3px, #000 3px, #000 11px, transparent 11px);
-}
-@utility reel {
-  animation: reel 60s linear infinite;
-  &:hover {
-    animation-play-state: paused;
-  }
-}
-@keyframes reel {
-  to { transform: translateX(-50%); }
 }
 
 /* ==========================================================================
@@ -693,6 +677,53 @@ main:has(#credits-title) + footer {
     linear-gradient(to bottom, var(--grid-line, rgb(13 13 12 / 0.06)) 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Dot field that fades toward the edges. The hero's quiet backdrop: one
+   pattern, one accent of light, nothing else moving behind the headline. */
+@utility dot-grid {
+  background-image: radial-gradient(circle, rgb(242 241 236 / 0.16) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 25%, transparent 75%);
+}
+
+/* A slow rotating gradient border. Reserved for the single primary action
+   on the home page (the hero's "See my work"); every other button on the
+   site stays flat, so the motion keeps its meaning. The ring is masked to
+   its own padding box, leaving the button fill untouched. */
+@property --mb-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@utility moving-border {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1.5px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+      from var(--mb-angle),
+      transparent 0deg,
+      var(--color-signal) 60deg,
+      transparent 130deg,
+      transparent 180deg,
+      var(--color-signal) 240deg,
+      transparent 310deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: mb-spin 3.5s linear infinite;
+    pointer-events: none;
+  }
+}
+@keyframes mb-spin {
+  to { --mb-angle: 360deg; }
 }
 
 /* Text link whose underline draws in from the left on hover. */

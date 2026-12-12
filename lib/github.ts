@@ -101,6 +101,8 @@ export type OpenSourceActivity = {
  */
 export type OpenSourceClaims = {
   mergedPullRequests: number;
+  /** How many of `mergedPullRequests` are in public repositories. */
+  publicPullRequests: number;
   /** `null` when the issue search failed; callers fall back to the floor. */
   resolvedIssues: number | null;
   externalRepos: number;
@@ -110,6 +112,8 @@ export type OpenSourceClaims = {
 /** Concrete counts, guaranteed present. */
 export type ClaimNumbers = {
   mergedPullRequests: number;
+  /** Public subset of `mergedPullRequests`; never exceeds it. */
+  publicPullRequests: number;
   resolvedIssues: number;
   externalRepos: number;
 };
@@ -358,6 +362,7 @@ export async function getOpenSourceClaims(): Promise<OpenSourceClaims | null> {
 
   return {
     mergedPullRequests: activity.mergedPullRequests,
+    publicPullRequests: activity.publicPullRequests,
     resolvedIssues,
     externalRepos: activity.mergedRepos,
     fetchedAt: activity.fetchedAt,
@@ -373,11 +378,25 @@ export async function getOpenSourceClaims(): Promise<OpenSourceClaims | null> {
  * under-report what the site already knows to be true.
  */
 export function resolveClaims(claims: OpenSourceClaims | null): ClaimNumbers {
-  return {
-    mergedPullRequests: Math.max(
-      claims?.mergedPullRequests ?? 0,
-      githubClaimFloors.mergedPullRequests,
+  const mergedPullRequests = Math.max(
+    claims?.mergedPullRequests ?? 0,
+    githubClaimFloors.mergedPullRequests,
+  );
+  // The public figure is floored the same way, then clamped to the total: a
+  // token-less request reports the public subset as if it were the total
+  // (74 public merges, 0 private), which is exactly the pair of numbers that
+  // used to contradict each other on the home page. The subset can never
+  // exceed the total it is a subset of.
+  const publicPullRequests = Math.min(
+    mergedPullRequests,
+    Math.max(
+      claims?.publicPullRequests ?? 0,
+      githubClaimFloors.publicMergedPullRequests,
     ),
+  );
+  return {
+    mergedPullRequests,
+    publicPullRequests,
     resolvedIssues: Math.max(
       claims?.resolvedIssues ?? 0,
       githubClaimFloors.resolvedIssues,

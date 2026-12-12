@@ -16,8 +16,8 @@ import { site } from "@/lib/site-data";
 /** Primary desktop destinations. Everything else lives in the index menu. */
 const desktopNav = [
   { href: "/projects", label: "Work" },
-  { href: "/#services", label: "Services" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/experience", label: "Experience" },
+  { href: "/freelance", label: "Freelance" },
   { href: "/writing", label: "Writing" },
   { href: "/about", label: "About" },
 ] as const;
@@ -55,8 +55,6 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed top-0 inset-x-0 z-50 pt-safe transition-[background-color,box-shadow] duration-300",
-        // Home opens on a dark set; the bar plays in the same key there.
-        pathname === "/" && "theme-ink text-text-primary",
         scrolled
           ? "bg-surface/80 backdrop-blur-xl shadow-[0_1px_0_0_var(--color-border-hairline)]"
           : "bg-surface/0",
@@ -135,14 +133,19 @@ export function SiteHeader() {
             data-track-from="header"
             href="/contact#inquiryForm"
           >
-            Start a project
+            Get in touch
             <Icon
               className="transition-transform duration-300 group-hover:translate-x-0.5"
               name="arrow_forward"
               size={15}
             />
           </Link>
-          <HeaderMenu />
+          {/* The index menu duplicates the inline nav once it is visible, so
+              it only renders below `lg`: phones and tablets reach every
+              section from here, desktops from the pill nav. */}
+          <div className="lg:hidden">
+            <HeaderMenu />
+          </div>
           <ThemeToggle />
         </div>
       </div>

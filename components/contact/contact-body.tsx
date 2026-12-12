@@ -83,7 +83,7 @@ const inputBase =
  * runs the spam guards, and emails the message via Resend. The local `validate`
  * pass below is only a fast pre-check — the server re-validates regardless.
  */
-export function ContactBody() {
+export function ContactBody({ showServices = true }: { showServices?: boolean } = {}) {
   const reduce = useReducedMotion();
   const detailsRef = useRef<HTMLTextAreaElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -270,7 +270,11 @@ export function ContactBody() {
       {/* ----------------------------------------------------------- services */}
       {/* On a phone the form comes first: the catalogue is reference material
           for someone who already wants to write, and the services below can
-          still prefill the textarea. Desktop keeps them side by side. */}
+          still prefill the textarea. Desktop keeps them side by side.
+          The freelance page hides it: there the services bento above the
+          form already is the catalogue, and repeating it would bury the
+          form under its own menu. */}
+      {showServices && (
       <div className="flex flex-col gap-5 lg:col-span-6 order-last lg:order-first">
         <h2 className="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-text-primary">What I can build for you</h2>
         <div className="flex flex-col gap-3">
@@ -310,12 +314,19 @@ export function ContactBody() {
           ))}
         </div>
       </div>
+      )}
 
       {/* ---------------------------------------------------- project inquiry */}
       {/* The anchor target for every "get in touch" link on the site. The
           scroll offset comes from `scroll-padding-top` on <html>, so the
           form lands directly under the fixed header. */}
-      <div className="flex flex-col gap-5 lg:col-span-6 lg:sticky lg:top-28 order-first lg:order-last" id="inquiryForm">
+      <div
+        className={cn(
+          "flex flex-col gap-5 lg:sticky lg:top-28 order-first lg:order-last",
+          showServices ? "lg:col-span-6" : "lg:col-span-8 lg:col-start-3",
+        )}
+        id="inquiryForm"
+      >
         <h2 className="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.04em] text-text-primary" id="inquiry-title">
           Tell me about the project
         </h2>
