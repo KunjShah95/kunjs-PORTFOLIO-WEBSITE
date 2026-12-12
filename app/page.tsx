@@ -11,6 +11,7 @@ import {
   ContributionGraphFallback,
 } from "@/components/ui/contribution-graph";
 import { buttonStyles } from "@/components/ui/blocks";
+import { ProofStrip } from "@/components/home/proof-strip";
 import { ArrowAffordance } from "@/components/ui/primitives";
 import {
   education,
@@ -173,37 +174,14 @@ export default async function HomePage() {
         </section>
 
         {/* ----------------------------------------------------------- proof */}
-        <section aria-label="Track record">
-          <dl className="grid grid-cols-2 md:grid-cols-4 border-y border-border-hairline">
-            {[
-              { value: String(systemCounts.built), label: `systems built, ${systemCounts.shipped} shipped`, href: "/projects" },
-              { value: mergedCount, label: `PRs merged ${publicNote}`, href: "/open-source" },
-              { value: "2", label: "AI teams worked in", href: "/experience" },
-              { value: "4", label: "hackathon finals", href: "/hackathons" },
-            ].map((item, i) => (
-              <Link
-                className={cn(
-                  "group flex flex-col-reverse gap-1 py-5 pr-4 md:py-6 transition-colors",
-                  i % 2 === 1 && "pl-4 border-l border-border-hairline",
-                  i < 2 && "border-b md:border-b-0 border-border-hairline",
-                  i === 2 && "md:pl-4 md:border-l md:border-border-hairline",
-                )}
-                href={item.href}
-                key={item.label}
-              >
-                <dt className="font-body-sm text-body-sm text-text-muted group-hover:text-text-primary transition-colors">
-                  {item.label}
-                </dt>
-                <dd
-                  className="font-label-meta text-[clamp(1.5rem,1.2rem+1vw,2rem)] leading-none text-text-primary"
-                  data-numeric
-                >
-                  {item.value}
-                </dd>
-              </Link>
-            ))}
-          </dl>
-        </section>
+        <ProofStrip
+          items={[
+            { value: systemCounts.built, label: `systems built, ${systemCounts.shipped} shipped`, href: "/projects" },
+            { value: Number(mergedCount), label: `PRs merged ${publicNote}`, href: "/open-source" },
+            { value: 2, label: "AI teams worked in", href: "/experience" },
+            { value: 4, label: "hackathon finals", href: "/hackathons" },
+          ]}
+        />
 
         {/* ------------------------------------------------------ experience */}
         <Section
@@ -434,7 +412,12 @@ function Section({
       </div>
       <div className="lg:col-span-9 flex flex-col gap-10">
         <h2
-          className="text-[clamp(1.5rem,1.15rem+1.4vw,2.25rem)] leading-[1.12] font-medium tracking-[-0.03em] text-text-primary text-balance max-w-[26ch]"
+          className={cn(
+            "font-medium text-text-primary text-balance max-w-[26ch]",
+            id === "experience"
+              ? "text-[clamp(2rem,1.5rem+2.1vw,3rem)] leading-[1.08] tracking-[-0.035em]"
+              : "text-[clamp(1.5rem,1.15rem+1.4vw,2.25rem)] leading-[1.12] tracking-[-0.03em]",
+          )}
           id={`${id}-title`}
         >
           {title}
