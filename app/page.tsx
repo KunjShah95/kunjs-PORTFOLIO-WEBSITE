@@ -405,7 +405,14 @@ function Section({
       id={id}
     >
       <div className="lg:col-span-3 flex items-baseline justify-between gap-4 lg:flex-col lg:justify-start lg:gap-3">
-        <span className="font-label-meta text-[12px] text-text-muted">
+        <span
+          className={cn(
+            "font-label-meta text-text-muted",
+            id === "experience"
+              ? "text-[14px] leading-5 md:text-base"
+              : "text-[12px]",
+          )}
+        >
           {n} &nbsp;{label}
         </span>
         {aside}
