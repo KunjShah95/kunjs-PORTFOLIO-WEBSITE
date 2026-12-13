@@ -84,7 +84,6 @@ export default async function HomePage() {
   const others = projects
     .filter((p) => !(featured as readonly string[]).includes(p.slug))
     .slice(0, 6);
-  const [lastJob] = jobs;
   const upstream = mergedContributions.filter((c) => c.caseStudy).slice(0, 2);
 
   return (
