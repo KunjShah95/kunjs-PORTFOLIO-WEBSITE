@@ -30,6 +30,7 @@ const sameAs = [
   site.links.githubAlt,
   site.links.linkedin,
   site.links.x,
+  site.links.instagram,
   site.links.huggingface,
   site.links.peerlist,
   site.links.medium,
@@ -424,6 +425,7 @@ export function blogPostingJsonLd({
   title,
   description,
   datePublished,
+  dateModified,
   image,
   wordCount,
   keywords,
@@ -434,6 +436,7 @@ export function blogPostingJsonLd({
   title: string;
   description: string;
   datePublished: string;
+  dateModified?: string;
   image?: string | null;
   wordCount: number;
   keywords: string[];
@@ -452,7 +455,7 @@ export function blogPostingJsonLd({
     alternativeHeadline: title,
     description,
     datePublished,
-    dateModified: datePublished,
+    dateModified: dateModified ?? datePublished,
     inLanguage: "en",
     isAccessibleForFree: true,
     wordCount,

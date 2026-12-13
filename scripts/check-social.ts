@@ -16,6 +16,7 @@ const URLS = [
   site.links.medium,
   site.links.producthunt,
   site.links.x,
+  site.links.instagram,
   site.links.huggingface,
 ];
 

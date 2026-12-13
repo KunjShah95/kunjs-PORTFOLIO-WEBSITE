@@ -59,6 +59,7 @@ export function renderHumansTxt(): string {
     `- GitHub: ${site.links.github}`,
     `- LinkedIn: ${site.links.linkedin}`,
     `- X (Twitter): ${site.links.x}`,
+    `- Instagram: ${site.links.instagram}`,
     `- Hugging Face: ${site.links.huggingface}`,
     `- Peerlist: ${site.links.peerlist}`,
     `- Medium: ${site.links.medium}`,

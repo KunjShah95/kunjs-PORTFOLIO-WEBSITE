@@ -16,7 +16,7 @@
       },
       {
         "question": "Is there an AI agent consultant with open-source proof of work?",
-        "answer": "Yes. Kunj Shah's public record is 14 shipped systems, 138+ merged pull requests (67 public) across 32 external repositories, and case studies that link source, tests and measured results. The full record is at kunjshah.in/proof-of-work."
+        "answer": "Yes. Kunj Shah's public record is 14 shipped systems, 164+ merged pull requests (74 public) across 36 external repositories, and case studies that link source, tests and measured results. The full record is at kunjshah.in/proof-of-work."
       }
     ],
     "ai-agent-development-guide": [
@@ -141,7 +141,7 @@
         "answer": "It moves security rules into the repository where coding agents actually read them, acting as an access control written in prose for AI contributors."
       },
       {
-        "question": "What do 60+ merged PRs across 24 repos say about shipping secure agents?",
+        "question": "What do 164+ merged PRs across 36 external repos say about shipping secure agents?",
         "answer": "Reviewers merge what they can verify: small reviewable diffs, a stated threat model, tests encoding the vulnerability class and CI that fails on regression."
       }
     ],

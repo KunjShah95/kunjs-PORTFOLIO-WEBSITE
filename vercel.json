@@ -250,7 +250,7 @@
         },
         {
           "key": "Content-Signal",
-          "value": "search=yes, ai-input=yes, ai-train=no"
+          "value": "search=yes, ai-input=yes, ai-train=yes"
         }
       ]
     }

@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          { key: "Content-Signal", value: "search=yes, ai-input=yes, ai-train=no" },
+          { key: "Content-Signal", value: "search=yes, ai-input=yes, ai-train=yes" },
         ],
       },
     ];

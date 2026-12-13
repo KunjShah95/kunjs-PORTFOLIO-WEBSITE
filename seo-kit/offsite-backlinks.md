@@ -18,7 +18,7 @@ GitHub profile Website field to `https://kunjshah.in` if it is not already set.
 I build the AI feature, then prove it works. Based in Ahmedabad, India.
 
 - 14 shipped AI systems, each with a case study that links source, tests and measured results
-- 138+ merged pull requests (67 public) across 32 external repositories
+- 164+ merged pull requests (74 public) across 36 external repositories
 - Agents, RAG search, full-stack AI apps and edge computer vision
 
 **Hire me for a project:** https://kunjshah.in/hire-ai-agent-developer
@@ -28,7 +28,7 @@ I build the AI feature, then prove it works. Based in Ahmedabad, India.
 
 ## 2. Repository README footer
 
-There are 67 **public merged pull requests**, not 67 public repositories. Only
+There are 67 **public merged pull requests**, not 74 public repositories. Only
 edit repositories you own, and only where the link is relevant. Run
 `scripts/publish-github-backlinks.ps1` to see the eligible set; without `-Apply`
 it is a dry run. The current target is the profile README plus the 16 repos the
@@ -40,7 +40,7 @@ the link.
 ```markdown
 ---
 Built by [Kunj Shah](https://kunjshah.in), AI engineer in Ahmedabad.
-[See the shipped-project portfolio and 138+ merged PRs (67 public)](https://kunjshah.in/proof-of-work).
+[See the shipped-project portfolio and 164+ merged PRs (74 public)](https://kunjshah.in/proof-of-work).
 Available for [fixed-scope AI agent projects](https://kunjshah.in/hire-ai-agent-developer).
 ```
 
@@ -58,7 +58,7 @@ Suggested post text:
 > I wrote up the vetting pass I would run on any AI agent developer, including
 > my own record: definition of done, an eval that can fail, source and tests,
 > a limitations section, and merged PRs in repositories you do not own.
-> The case study uses 14 shipped systems and 138+ merged PRs (67 public), and
+> The case study uses 14 shipped systems and 164+ merged PRs (74 public), and
 > says plainly what that proof does not show.
 > https://kunjshah.in/writing/how-to-vet-an-ai-agent-developer-before-hiring
 

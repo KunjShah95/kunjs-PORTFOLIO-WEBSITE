@@ -14,6 +14,7 @@ const social: readonly { label: string; href: string; me?: boolean }[] = [
   { label: "GitHub", href: site.links.github, me: true },
   { label: "LinkedIn", href: site.links.linkedin, me: true },
   { label: "X", href: site.links.x, me: true },
+  { label: "Instagram", href: site.links.instagram, me: true },
   { label: "Resume", href: "/kunjshah_cv.pdf" },
   { label: "Email", href: `mailto:${site.email}` },
 ];

@@ -40,6 +40,7 @@ export const site = {
     githubAlt: "https://github.com/KunjShah01",
     linkedin: "https://www.linkedin.com/in/kunjshah05",
     x: "https://x.com/kunjshah_dev",
+    instagram: "https://www.instagram.com/kunjshah_05",
     huggingface: "https://huggingface.co/kunjshah01",
     peerlist: "https://peerlist.io/kunjshah",
     medium: "https://medium.com/@kkshah2005",
@@ -103,7 +104,7 @@ export const indexItems = [
     href: "/proof-of-work",
     label: "Proof of work",
     icon: "commit",
-    description: "14 shipped systems and 138+ merged PRs, with the links.",
+    description: "14 shipped systems and 164+ merged PRs, with the links.",
   },
   {
     href: "/hire-ai-agent-developer",
@@ -188,19 +189,19 @@ export const homeSubnav = [
  * these floors ever disagree.
  */
 export const githubClaimFloors = {
-  mergedPullRequests: 138,
-  publicMergedPullRequests: 67,
-  resolvedIssues: 43,
-  externalRepos: 32,
+  mergedPullRequests: 164,
+  publicMergedPullRequests: 74,
+  resolvedIssues: 55,
+  externalRepos: 36,
 } as const;
 
-/** `138+`: the merged-PR floor, phrased so it can never overstate. */
+/** `164+`: the merged-PR floor, phrased so it can never overstate. */
 export function githubClaimFloorsLabel(): string {
   return `${githubClaimFloors.mergedPullRequests}+`;
 }
 
 /**
- * `(67 public)`. Most merges are into private client repositories, so a
+ * `(74 public)`. Most merges are into private client repositories, so a
  * reader who checks GitHub sees the public subset only. Every headline PR
  * figure carries this beside it, so the number a reviewer can verify is the
  * one the site states, rather than a gap they have to explain to themselves.
@@ -1827,6 +1828,12 @@ export const directChannels = [
     href: site.links.github,
   },
   { icon: "tag", label: "X (Twitter)", handle: "@kunjshah_dev", href: site.links.x },
+  {
+    icon: "alternate_email",
+    label: "Instagram",
+    handle: "@kunjshah_05",
+    href: site.links.instagram,
+  },
   {
     icon: "badge",
     label: "LinkedIn",

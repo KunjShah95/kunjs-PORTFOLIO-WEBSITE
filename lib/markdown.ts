@@ -283,9 +283,21 @@ export function renderMarkdown(path: string): string | null {
     // The full text, not a summary: an agent asking for an essay should get
     // the essay.
     const body = nodesToMarkdown(parseArticleHtml(entry.body));
+    const metaParts = [
+      essayDateLabel(entry.date),
+      ...(entry.updated && entry.updated !== entry.date ? [`Updated ${essayDateLabel(entry.updated)}`] : []),
+      essayCategoryLabel(entry.category),
+      `${entry.readMinutes} min read`,
+    ];
     return frame(clean, {
       title: entry.title,
-      body: `${essayDateLabel(entry.date)} · ${essayCategoryLabel(entry.category)} · ${entry.readMinutes} min read\n\n${entry.excerpt}\n\n${body}\n\n${entry.mediumUrl ? `Original: ${entry.mediumUrl}` : "Originally published on this site."}`,
+      body: [
+        metaParts.join(" · "),
+        entry.excerpt,
+        ...(entry.quickAnswer ? [`## Quick answer\n\n${entry.quickAnswer}`] : []),
+        body,
+        entry.mediumUrl ? `Original: ${entry.mediumUrl}` : "Originally published on this site.",
+      ].join("\n\n"),
     });
   }
   const page = pages[clean];

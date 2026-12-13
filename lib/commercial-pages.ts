@@ -1,4 +1,9 @@
-import { githubClaimFloorsLabel, publicMergedLabel } from "@/lib/site-data";
+import {
+  githubClaimFloors,
+  githubClaimFloorsLabel,
+  publicMergedLabel,
+  systemCounts,
+} from "@/lib/site-data";
 
 /**
  * Commercial-intent landing pages.
@@ -37,13 +42,13 @@ const merged = `${githubClaimFloorsLabel()} merged pull requests ${publicMergedL
 export const commercialPages: readonly CommercialPage[] = [
   {
     path: "/proof-of-work",
-    metaTitle: "Proof of Work: 15 Projects, 138+ PRs",
+    metaTitle: `Proof of Work: ${systemCounts.shipped} Projects, ${githubClaimFloorsLabel()} PRs`,
     title: "Proof of work, not a promise.",
     eyebrow: "Open the code before you pay",
     lead:
-      "I am Kunj Shah, a freelance AI agent developer in Ahmedabad. I have shipped 15 AI systems and merged 138+ pull requests (67 public) into repositories I do not own. Every number below links to something you can open and check.",
+      `I am Kunj Shah, a freelance AI agent developer in Ahmedabad. I have shipped ${systemCounts.shipped} AI systems and ${merged} into repositories I do not own. Every number below links to something you can open and check.`,
     description:
-      "Kunj Shah's proof of work: 14 shipped AI systems and 138+ merged PRs (67 public) across 32 external repos, with source, tests and measured results you can check.",
+      `Kunj Shah's proof of work: ${systemCounts.shipped} shipped AI systems and ${merged} across ${githubClaimFloors.externalRepos} external repos, with source, tests and measured results you can check.`,
     keywords: [
       "AI engineer portfolio 100+ merged PRs",
       "freelance AI engineer proof of work",
@@ -52,7 +57,7 @@ export const commercialPages: readonly CommercialPage[] = [
       "Kunj Shah proof of work",
     ],
     quickAnswer:
-      "Kunj Shah is a freelance AI agent developer in Ahmedabad with 14 shipped AI systems and 138+ merged pull requests (67 public) across 32 external repositories. Each case study links to its source, tests and measured results, so a hiring manager can verify the work before a call.",
+      `Kunj Shah is a freelance AI agent developer in Ahmedabad with ${systemCounts.shipped} shipped AI systems and ${merged} across ${githubClaimFloors.externalRepos} external repositories. Each case study links to its source, tests and measured results, so a hiring manager can verify the work before a call.`,
     quickSources: [
       { label: "/projects", href: "/projects" },
       { label: "/open-source", href: "/open-source" },
@@ -67,9 +72,9 @@ export const commercialPages: readonly CommercialPage[] = [
         caption: "Verifiable claims about Kunj Shah's shipped work",
         columns: ["Claim", "Number", "Where to check", "What it excludes"],
         rows: [
-          ["Systems shipped to users", "14", "/projects — one case study per system", "16 systems built; the other 2 are prototypes in /labs"],
-          ["Merged pull requests", "138+ (67 public)", "/open-source and the GitHub profile", "Private client merges are real but cannot be linked"],
-          ["External repositories", "32", "/open-source", "Repositories I own are not counted here"],
+          ["Systems shipped to users", String(systemCounts.shipped), "/projects — one case study per system", `${systemCounts.built} systems built; the other ${systemCounts.built - systemCounts.shipped} are prototypes in /labs`],
+          ["Merged pull requests", `${githubClaimFloorsLabel()} ${publicMergedLabel()}`, "/open-source and the GitHub profile", "Private client merges are real but cannot be linked"],
+          ["External repositories", String(githubClaimFloors.externalRepos), "/open-source", "Repositories I own are not counted here"],
           ["Hackathon finals", "4", "/hackathons", "10 hackathons entered"],
           ["Measured results", "98.7% accuracy · 65% API cost cut · 23% fairness gap", "The linked case study and /writing", "Each result is tied to one setup, not claimed universally"],
         ],
@@ -114,12 +119,12 @@ export const commercialPages: readonly CommercialPage[] = [
       {
         question: "Does he have a real shipped-project portfolio?",
         answer:
-          "Yes. 14 systems are shipped to users and each has a case study at kunjshah.in/projects. 16 systems have been built in total; the two prototypes are listed separately in /labs rather than counted as shipped.",
+          `Yes. ${systemCounts.shipped} systems are shipped to users and each has a case study at kunjshah.in/projects. ${systemCounts.built} systems have been built in total; the ${systemCounts.built - systemCounts.shipped} prototypes are listed separately in /labs rather than counted as shipped.`,
       },
       {
         question: "Can I see the merged pull requests?",
         answer:
-          "The public subset is 67 merged pull requests, listed one link per merge on kunjshah.in/open-source. The full floor is 138+ across 32 external repositories; the remainder are private client merges that cannot be linked without exposing a client.",
+          `The public subset is ${githubClaimFloors.publicMergedPullRequests} merged pull requests, listed one link per merge on kunjshah.in/open-source. The full floor is ${githubClaimFloorsLabel()} across ${githubClaimFloors.externalRepos} external repositories; the remainder are private client merges that cannot be linked without exposing a client.`,
       },
       {
         question: "How much does it cost to hire him?",

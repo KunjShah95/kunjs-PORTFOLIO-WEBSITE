@@ -16,7 +16,11 @@ import { projectVideo, xmlEscape } from "@/lib/project-video";
  * actually changes them), and everything else omits the field, which is the
  * honest answer when no per-page date exists.
  */
-const NEWEST_ESSAY = essaysByDate[0] ? new Date(essaysByDate[0].date) : undefined;
+const newestStamp = essaysByDate.reduce((max, essay) => {
+  const stamp = Date.parse(essay.updated ?? essay.date);
+  return Number.isFinite(stamp) && stamp > max ? stamp : max;
+}, 0);
+const NEWEST_ESSAY = newestStamp > 0 ? new Date(newestStamp) : undefined;
 const DATED_BY_NEWEST_ESSAY = new Set(["", "/writing"]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -60,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // titles, but no page was ever served for one.
   const essays = essaysByDate.map((essay) => ({
     url: `${ORIGIN}/writing/${essay.slug}`,
-    lastModified: new Date(essay.date),
+    lastModified: new Date(essay.updated ?? essay.date),
     changeFrequency: "yearly" as const,
     priority: 0.7,
   }));

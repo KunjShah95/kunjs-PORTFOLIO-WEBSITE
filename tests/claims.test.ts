@@ -337,14 +337,14 @@ test("resolveClaims floors a token-less subset instead of contradicting the floo
 
 test("resolveClaims keeps a live total that has grown past the floor", () => {
   const resolved = resolveClaims({
-    mergedPullRequests: 150,
-    publicPullRequests: 80,
-    resolvedIssues: 50,
-    externalRepos: 35,
+    mergedPullRequests: githubClaimFloors.mergedPullRequests + 36,
+    publicPullRequests: githubClaimFloors.publicMergedPullRequests + 16,
+    resolvedIssues: githubClaimFloors.resolvedIssues + 5,
+    externalRepos: githubClaimFloors.externalRepos + 4,
     fetchedAt: new Date().toISOString(),
   });
-  assert.equal(resolved.mergedPullRequests, 150);
-  assert.equal(resolved.publicPullRequests, 80);
+  assert.equal(resolved.mergedPullRequests, githubClaimFloors.mergedPullRequests + 36);
+  assert.equal(resolved.publicPullRequests, githubClaimFloors.publicMergedPullRequests + 16);
 });
 
 test("case-study deep dives are well-formed", () => {

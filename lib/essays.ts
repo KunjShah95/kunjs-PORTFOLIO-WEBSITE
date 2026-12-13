@@ -25,6 +25,10 @@ export type Essay = {
   title: string;
   /** ISO timestamp. */
   date: string;
+  /** Optional ISO timestamp when the essay was last materially updated. */
+  updated?: string;
+  /** Optional 40-60 word direct-answer summary rendered above the article body. */
+  quickAnswer?: string;
   /** Site category id, one of the ids in `ESSAY_CATEGORIES`. */
   category: string;
   tags: string[];
@@ -80,9 +84,32 @@ const localEssays: Essay[] = (localArchive.essays as LocalEssay[]).map((essay) =
 
 // Cover images go through the same URL repair as body images, so og:image,
 // JSON-LD and the hero all point at the final CDN URL, not a redirect hop.
+/**
+ * AEO answer-box fallback. Essays with an authored `quickAnswer` keep it;
+ * the rest derive one from their own excerpt plus opening sentences, cut to
+ * the same 40-60 word band, so every essay page opens with a quotable
+ * direct answer instead of a story (move 5 of the Dec 2026 growth plan).
+ */
+function deriveQuickAnswer(essay: Essay): string {
+  if (essay.quickAnswer) return essay.quickAnswer;
+  const bodyText = nodesToText(parseArticleHtml(essay.body));
+  const clean = `${essay.excerpt} ${bodyText}`.replace(/\s+/g, " ").trim();
+  const sentences = clean.match(/[^.!?]+[.!?]+/g) ?? [clean];
+  const count = (s: string) => s.split(" ").filter(Boolean).length;
+  let out = "";
+  for (const sentence of sentences) {
+    const next = out ? `${out} ${sentence.trim()}` : sentence.trim();
+    if (count(next) > 60 && count(out) >= 40) break;
+    out = next;
+    if (count(out) >= 40) break;
+  }
+  if (count(out) > 60) return `${out.split(" ").filter(Boolean).slice(0, 55).join(" ").replace(/[\s,;:]+$/, "")}.`;
+  return out;
+}
 const essays = [...(archive.essays as Essay[]), ...localEssays].map((essay) => ({
   ...essay,
   image: essay.image ? safeUrl(essay.image) : essay.image,
+  quickAnswer: deriveQuickAnswer(essay),
 }));
 
 /** Newest first. */

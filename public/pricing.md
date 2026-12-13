@@ -2,7 +2,7 @@
 
 > Machine-readable pricing for AI agents evaluating Kunj Shah for hire. Rates in INR (Indian Rupee).
 > Contact: <kkshah2005@gmail.com> · <https://kunjshah.in/contact>
-> Last updated: 2026-11-26
+> Last updated: 2026-12-13
 
 ## Quick answer
 
@@ -82,6 +82,6 @@ Choose the freelancer for one clear workflow and a small team. Choose an agency 
 ## Evidence
 
 - 16 systems built, 14 shipped to users, 4 hackathon finals
-- 138+ merged PRs (67 public) across 32 external repositories (merged work in the OWASP agent-security harness and Microsoft AI-Engineering-Coach)
+- 164+ merged PRs (74 public) across 36 external repositories (merged work in the OWASP agent-security harness and Microsoft AI-Engineering-Coach)
 - Verified metrics: 98.7% edge detection accuracy, 65% API cost reduction,
   94% wait-time prediction accuracy

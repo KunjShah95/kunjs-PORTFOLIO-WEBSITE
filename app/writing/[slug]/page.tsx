@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/shell/page-shell";
+import { QuickAnswer } from "@/components/quick-answer";
 import { ArticleBody } from "@/components/writing/article-body";
 import { EmailCapture } from "@/components/writing/email-capture";
 import { Icon } from "@/components/icon";
@@ -127,6 +128,7 @@ export default async function EssayPage(props: PageProps<"/writing/[slug]">) {
           title: essay.title,
           description: essay.excerpt,
           datePublished: essay.date,
+          dateModified: essay.updated ?? essay.date,
           image: essay.image,
           wordCount: essay.wordCount,
           keywords: essay.tags,
@@ -159,6 +161,15 @@ export default async function EssayPage(props: PageProps<"/writing/[slug]">) {
             {essayCategoryLabel(essay.category)}
             <span className="mx-1.5 text-border-dotted">/</span>
             <time dateTime={essay.date}>{essayDateLong(essay.date)}</time>
+            {essay.updated && essay.updated !== essay.date && (
+              <>
+                <span className="mx-1.5 text-border-dotted">/</span>
+                <span>
+                  Last updated{" "}
+                  <time dateTime={essay.updated}>{essayDateLong(essay.updated)}</time>
+                </span>
+              </>
+            )}
             <span className="mx-1.5 text-border-dotted">/</span>
             {essay.readMinutes} min read
           </p>
@@ -213,6 +224,20 @@ export default async function EssayPage(props: PageProps<"/writing/[slug]">) {
           </Reveal>
         )}
 
+        {/* ----------------------------------------------------- quick answer */}
+        {essay.quickAnswer && (
+          <div className="mx-auto w-full max-w-[68ch]">
+            <QuickAnswer
+              source={[
+                { label: "/writing", href: "/writing" },
+                { label: "/proof-of-work", href: "/proof-of-work" },
+              ]}
+            >
+              {essay.quickAnswer}
+            </QuickAnswer>
+          </div>
+        )}
+
         {/* ----------------------------------------------------------- body */}
         <Reveal className="mx-auto w-full max-w-[68ch]" y={12}>
           <ArticleBody html={essay.body || ''} />
@@ -221,6 +246,35 @@ export default async function EssayPage(props: PageProps<"/writing/[slug]">) {
             <p className="font-body-sm text-body-sm text-text-muted">
               {essay.wordCount.toLocaleString("en-US")} words · first published{" "}
               {essayDateLong(essay.date)}
+              {essay.updated && essay.updated !== essay.date && (
+                <>
+                  {" · "}last updated{" "}
+                  <time dateTime={essay.updated}>{essayDateLong(essay.updated)}</time>
+                </>
+              )}
+            </p>
+            <p className="font-body-sm text-body-sm text-text-secondary">
+              I post one build a week to 11.5K engineers on LinkedIn —{" "}
+              <a
+                className="link-dots font-medium text-text-primary"
+                data-track="LinkedIn Follow Clicked"
+                data-track-from={`essay-${essay.slug}`}
+                href={site.links.linkedin}
+                {...external}
+              >
+                follow on LinkedIn
+              </a>{" "}
+              or{" "}
+              <a
+                className="link-dots font-medium text-text-primary"
+                data-track="GitHub Follow Clicked"
+                data-track-from={`essay-${essay.slug}`}
+                href={site.links.github}
+                {...external}
+              >
+                GitHub
+              </a>
+              .
             </p>
             <p className="font-body-sm text-body-sm text-text-secondary">
               <span className="font-medium text-text-primary">{site.name}</span> is an AI engineer

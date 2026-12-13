@@ -15,6 +15,7 @@ import { ProofStrip } from "@/components/home/proof-strip";
 import { ArrowAffordance } from "@/components/ui/primitives";
 import {
   education,
+  githubClaimFloors,
   githubClaimFloorsLabel,
   jobs,
   mergedContributions,
@@ -66,6 +67,9 @@ export default async function HomePage() {
     getOpenSourceActivity(12),
     getContributions(),
   ]);
+  const mergedCountValue = activity
+    ? activity.mergedPullRequests
+    : githubClaimFloors.mergedPullRequests;
   const mergedCount = activity
     ? String(activity.mergedPullRequests)
     : metrics[1].value;
@@ -177,7 +181,7 @@ export default async function HomePage() {
         <ProofStrip
           items={[
             { value: systemCounts.built, label: `systems built, ${systemCounts.shipped} shipped`, href: "/projects" },
-            { value: Number(mergedCount), label: `PRs merged ${publicNote}`, href: "/open-source" },
+            { value: mergedCountValue, label: `PRs merged ${publicNote}`, href: "/open-source" },
             { value: 2, label: "AI teams worked in", href: "/experience" },
             { value: 4, label: "hackathon finals", href: "/hackathons" },
           ]}

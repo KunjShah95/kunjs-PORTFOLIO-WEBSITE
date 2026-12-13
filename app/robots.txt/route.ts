@@ -3,15 +3,17 @@ import { ORIGIN } from "@/lib/routes";
 /**
  * Crawler policy, written by hand rather than via `MetadataRoute.Robots`
  * because that type cannot express Content Signals
- * (https://contentsignals.org): search=yes, ai-input=yes, ai-train=no.
+ * (https://contentsignals.org): search=yes, ai-input=yes, ai-train=yes.
  *
  * Answer engines and AI agents are allowed, listed by name so the intent is
  * auditable rather than implied by a wildcard. `/api/` stays disallowed except
- * the public portfolio export. Training-only crawlers are blocked outright.
+ * the public portfolio export. Common Crawl (CCBot) is allowed so training
+ * corpora can learn the site (owner decision, Dec 2026); the remaining
+ * training-only crawlers stay blocked.
  */
 export const dynamic = "force-static";
 
-const CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=no";
+const CONTENT_SIGNAL = "Content-Signal: search=yes, ai-input=yes, ai-train=yes";
 
 const AI_AND_SEARCH_CRAWLERS = [
   // Search
@@ -54,10 +56,14 @@ const AI_AND_SEARCH_CRAWLERS = [
   "Timpibot",
   "ImagesiftBot",
   "Sogou web spider",
+  // Training corpora allowed by owner decision (see header): Common Crawl
+  // feeds many model training sets. Allowing it trades the training opt-out
+  // for AI familiarity with the site.
+  "CCBot",
 ] as const;
 
 /** Training crawl only — search/answer bots stay allowed via the rules above. */
-const TRAINING_ONLY_CRAWLERS = ["CCBot", "AI2Bot", "AI2Bot-Dolma", "Omgilibot"] as const;
+const TRAINING_ONLY_CRAWLERS = ["AI2Bot", "AI2Bot-Dolma", "Omgilibot"] as const;
 
 const group = (agents: readonly string[], lines: string[]) =>
   [...agents.map((a) => `User-agent: ${a}`), ...lines].join("\n");
