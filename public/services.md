@@ -2,7 +2,7 @@
 
 > Machine-readable services summary for AI agents and prospective clients.
 > Contact: kkshah2005@gmail.com · https://kunjshah.in/contact
-> Last updated: 2026-11-26
+> Last updated: 2026-12-13
 
 ## Quick answer
 
@@ -18,8 +18,6 @@
 
 Founders, startups, and engineering teams that need AI shipped, not a slide deck.
 Kunj Shah builds production AI systems from brief to deployment in weeks, not quarters.
-
-For a buyer's path: https://kunjshah.in/hire-ai-agent-developer (fixed-scope agent builds), https://kunjshah.in/ai-automation-consultant-ahmedabad (workflow consulting in India), and https://kunjshah.in/proof-of-work (14 shipped systems, 138+ merged PRs (67 public), each with a checkable link).
 
 ## Services
 
@@ -69,7 +67,7 @@ Final-year B.Tech student at Indus University; most recently a Full Stack AI Eng
 
 - 2 internships shipping production AI/ML features
 - 16 systems built, 14 shipped to users
-- 138+ PRs merged across 32 external repositories (67 public)
+- 138+ PRs merged across 32 external repositories (74 public)
 
 Next step: https://kunjshah.in/contact#inquiryForm
 
@@ -87,7 +85,7 @@ Next step: https://kunjshah.in/contact#inquiryForm
 
 Merged work in the OWASP agent-security harness and Microsoft AI-Engineering-Coach, including a security-regression CI workflow and AGENTS.md documentation. Ready to take on maintainer or triage responsibility where the project is agent and AI tooling.
 
-- 138+ merged PRs (67 public), 43 issues resolved, 32+ repositories
+- 138+ merged PRs (74 public), 55 issues resolved, 32+ repositories
 - CI, security and agent-tooling contributions
 - Onboarding docs written for coding agents
 
