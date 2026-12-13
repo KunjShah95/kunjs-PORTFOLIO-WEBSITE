@@ -189,8 +189,8 @@ export const homeSubnav = [
  */
 export const githubClaimFloors = {
   mergedPullRequests: 138,
-  publicMergedPullRequests: 67,
-  resolvedIssues: 43,
+  publicMergedPullRequests: 74,
+  resolvedIssues: 55,
   externalRepos: 32,
 } as const;
 
@@ -200,7 +200,7 @@ export function githubClaimFloorsLabel(): string {
 }
 
 /**
- * `(67 public)`. Most merges are into private client repositories, so a
+ * `(74 public)`. Most merges are into private client repositories, so a
  * reader who checks GitHub sees the public subset only. Every headline PR
  * figure carries this beside it, so the number a reviewer can verify is the
  * one the site states, rather than a gap they have to explain to themselves.
