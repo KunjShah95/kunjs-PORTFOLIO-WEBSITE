@@ -29,7 +29,12 @@ $targets = @(
   "ai-railway",
   "gapminer",
   "UPI-FRAUD-DETECTION-SYSTEM",
-  "TOKENIZER-FROM-SCRATCH"
+  "TOKENIZER-FROM-SCRATCH",
+  "agentsandbox",
+  "geomapping",
+  "neuron-os",
+  "gif",
+  "awesome-ai-infrastructure"
 )
 
 $marker = "https://kunjshah.in/proof-of-work"
