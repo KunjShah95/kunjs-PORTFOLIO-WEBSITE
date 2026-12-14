@@ -1840,7 +1840,6 @@ export const directChannels = [
     handle: "peerlist.io/kunjshah",
     href: site.links.peerlist,
   },
-  { icon: "edit_note", label: "Medium", handle: "@kkshah2005", href: site.links.medium },
   {
     icon: "rocket_launch",
     label: "Product Hunt",

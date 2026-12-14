@@ -190,18 +190,7 @@ export default async function EssayPage(props: PageProps<"/writing/[slug]">) {
               essay is its own canonical copy and says so instead. */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {essay.mediumUrl && (
-              <a
-                className={`${buttonStyles.secondary} group`}
-                href={essay.mediumUrl}
-                {...external}
-              >
-                Read the original on Medium
-                <Icon
-                  className="transition-transform duration-300 group-hover:translate-x-0.5"
-                  name="arrow_outward"
-                  size={15}
-                />
-              </a>
+              <span className="font-body-sm text-body-sm text-text-muted">First published on Medium</span>
             )}
             {essay.tags.slice(0, 4).map((tag) => (
               <Tag key={tag}>{tag}</Tag>
