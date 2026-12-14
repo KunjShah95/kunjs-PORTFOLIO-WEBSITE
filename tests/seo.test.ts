@@ -59,3 +59,14 @@ test("pageMeta fits title and description but keeps the full social headline", (
   assert.ok((meta.description ?? "").length <= DESCRIPTION_MAX + 2);
   assert.equal(meta.openGraph?.title, title);
 });
+
+test("no essay <title> is cut with an ellipsis", async () => {
+  const { essaysByDate, essaySearchTitle } = await import("../lib/essays");
+  for (const essay of essaysByDate) {
+    const t = essaySearchTitle(essay);
+    const fitted = fitTitle(t);
+    const shown = typeof fitted === "string" ? `${fitted} | Kunj Shah` : fitted.absolute;
+    assert.ok(!shown.endsWith("…"), `${essay.slug}: ${shown}`);
+    assert.ok(shown.length <= TITLE_MAX, `${essay.slug}: ${shown.length}`);
+  }
+});
