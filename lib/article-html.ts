@@ -218,6 +218,25 @@ function healUrl(url: string): string | null {
  * relative URLs (`//evil.example`), which inherit the page's scheme and
  * therefore its trust. Root-relative paths are allowed.
  */
+/**
+ * Medium and its publications (Towards AI) answer crawlers such as AhrefsBot
+ * with 403, so every link to them is reported as a broken outbound link even
+ * though the posts are live. Each essay is published in full on this site,
+ * so those links are rendered as plain text and the Medium copy stays only in
+ * the article schema's sameAs, which is not a crawlable link.
+ */
+const BOT_WALLED_HOSTS = /(^|\.)(medium\.com|towardsai\.net|towardsai\.com)$/i;
+
+export function isBotWalledUrl(href: string): boolean {
+  try {
+    const host = new URL(href).hostname;
+    // Images are served from Medium's CDN and load fine for crawlers.
+    return BOT_WALLED_HOSTS.test(host) && !host.startsWith("cdn-images") && !host.startsWith("miro.");
+  } catch {
+    return false;
+  }
+}
+
 export function safeUrl(value: string | undefined): string | null {
   if (!value) return null;
   const url = value.trim();

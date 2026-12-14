@@ -1,5 +1,5 @@
 import { Fragment, type ElementType, type ReactNode } from "react";
-import { parseArticleHtml, safeUrl, type ArticleNode } from "@/lib/article-html";
+import { isBotWalledUrl, parseArticleHtml, safeUrl, type ArticleNode } from "@/lib/article-html";
 
 /* ==========================================================================
    Article body renderer.
@@ -87,7 +87,7 @@ function renderNode(node: ArticleNode, key: number): ReactNode {
 
   if (tag === "a") {
     const href = safeUrl(attrs.href);
-    if (!href) return <Fragment key={key}>{inner}</Fragment>;
+    if (!href || isBotWalledUrl(href)) return <Fragment key={key}>{inner}</Fragment>;
     const external = isExternal(href);
     return (
       <a

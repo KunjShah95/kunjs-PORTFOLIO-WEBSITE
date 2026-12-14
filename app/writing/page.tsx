@@ -4,11 +4,9 @@ import { PageShell } from "@/components/shell/page-shell";
 import { Icon } from "@/components/icon";
 import { FadeImage } from "@/components/primitives/FadeImage";
 import { Reveal } from "@/components/primitives/Reveal";
-import { buttonStyles } from "@/components/ui/blocks";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageIntro } from "@/components/ui/page-intro";
 import { JsonLd, blogJsonLd, pageBreadcrumb } from "@/components/seo/json-ld";
-import { site } from "@/lib/site-data";
 import {
   ESSAY_CATEGORIES,
   essayCategoryLabel,
@@ -34,7 +32,6 @@ export const metadata: Metadata = pageMeta({
   ],
 });
 
-const external = { rel: "noopener noreferrer", target: "_blank" } as const;
 
 export default function WritingPage() {
   const essays = essaysByDate;
@@ -62,24 +59,10 @@ export default function WritingPage() {
           lead="Essays on agents, retrieval, evaluation and edge ML. Written by me, published in full here."
           eyebrow="Writing"
           title="Notes from building AI systems."
-        >
-          <a className={`${buttonStyles.secondary} group`} href={site.links.medium} {...external}>
-            Also on Medium
-            <Icon
-              className="transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px"
-              name="arrow_outward"
-              size={15}
-            />
-          </a>
-        </PageIntro>
+        />
 
         {!featured ? (
           <EmptyState
-            action={
-              <a className={buttonStyles.primary} href={site.links.medium} {...external}>
-                Read on Medium
-              </a>
-            }
             body="The archive is empty right now. Every essay is still on Medium."
             icon="edit_note"
             title="No essays to show."
@@ -159,18 +142,6 @@ export default function WritingPage() {
                   <EssayRow essay={essay} key={essay.slug} />
                 ))}
               </ul>
-              <a
-                className="group self-start mt-8 -my-2 py-3 inline-flex items-center gap-1.5 font-body-sm text-body-sm font-medium text-text-primary"
-                href={site.links.medium}
-                {...external}
-              >
-                <span className="link-draw">The full archive on Medium</span>
-                <Icon
-                  className="transition-transform duration-300 group-hover:translate-x-0.5"
-                  name="arrow_outward"
-                  size={15}
-                />
-              </a>
             </Reveal>
           </div>
         )}
@@ -206,17 +177,7 @@ function EssayRow({ essay }: { essay: Essay }) {
           <span className="flex flex-wrap items-center gap-2 font-body-sm text-body-sm text-text-muted">
             <span>{essayCategoryLabel(essay.category)}</span>
             <span className="text-border-dotted">·</span>
-            {essay.mediumUrl ? (
-              <a
-                className="link-dots hover:text-text-primary"
-                href={essay.mediumUrl}
-                {...external}
-              >
-                Original on Medium
-              </a>
-            ) : (
-              <span>First published on this site</span>
-            )}
+            <span>{essay.mediumUrl ? "First published on Medium" : "First published on this site"}</span>
           </span>
         </span>
         {essay.image && (

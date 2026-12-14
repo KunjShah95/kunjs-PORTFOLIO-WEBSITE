@@ -53,7 +53,6 @@ const profiles = [
   { icon: "terminal", label: "GitHub", href: site.links.github },
   { icon: "terminal", label: "GitHub (alt)", href: site.links.githubAlt },
   { icon: "hub", label: "Hugging Face", href: site.links.huggingface },
-  { icon: "edit_note", label: "Medium", href: site.links.medium },
 ] as const;
 
 /** Merged contributions with a long-form write-up, in curated order. */
