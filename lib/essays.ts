@@ -119,6 +119,35 @@ export function essayBySlug(slug: string): Essay | undefined {
   return essays.find((essay) => essay.slug === slug);
 }
 
+/**
+ * Hand-written search titles for essays whose headline does not fit the
+ * 60-character SERP budget at a natural break. Without these, fitTitle falls
+ * back to a word cut with an ellipsis, and Google rewrites a cut title, which
+ * Ahrefs reports as "Page and SERP titles do not match". Each one is a whole
+ * title that still says what the essay is about. The <h1>, og:title and the
+ * article schema keep the full headline.
+ */
+const SEARCH_TITLES: Record<string, string> = {
+  "how-to-hire-an-ai-engineer": "How to Hire an AI Engineer: A Checklist for Founders",
+  "model-routing-65-percent-cheaper": "Model Routing: Cut LLM API Spend 65% Without Losing Quality",
+  "my-owasp-journey": "My OWASP Journey: 60+ Merged PRs on Shipping Secure Agents",
+  "repo-to-pr-9-step-pipeline": "The 9-Step Pipeline That Turns a Repo Into a Reviewed PR",
+  "the-boy-who-built-machines-while-looking-for-a-place-to-belong":
+    "The Boy Who Built Machines While Looking for Belonging",
+  "the-difference-between-completing-tasks-and-solving-problems":
+    "Shallow vs Deep Agents: Completing Tasks vs Solving Problems",
+  "yolov8-vs-tensorrt": "YOLOv8 vs TensorRT: Trained Model to Sub-100ms on the Edge",
+  "i-looked-at-112-ai-tools-so-you-dont-have-to-here-s-what":
+    "112 AI Tools Reviewed: What Actually Breaks in Production",
+  "the-internet-was-built-for-humans-ai-agents-are-breaking-that":
+    "The Web Was Built for Humans. AI Agents Are Breaking It.",
+};
+
+/** The title used for <title>: the search title when one is set, else the headline. */
+export function essaySearchTitle(essay: Pick<Essay, "slug" | "title">): string {
+  return SEARCH_TITLES[essay.slug] ?? essay.title;
+}
+
 /** Canonical URL of an essay page on this site. */
 export function essayUrl(essay: Pick<Essay, "slug">): string {
   return `${ORIGIN}/writing/${essay.slug}`;

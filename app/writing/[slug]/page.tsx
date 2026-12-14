@@ -23,6 +23,7 @@ import {
   essayDateLong,
   essayPaa,
   essaysByDate,
+  essaySearchTitle,
 } from "@/lib/essays";
 
 /* ==========================================================================
@@ -62,7 +63,7 @@ export async function generateMetadata(
 
   return pageMeta({
     path: `/writing/${essay.slug}`,
-    title: essay.title,
+    title: essaySearchTitle(essay),
     description: essay.excerpt,
     keywords: [...essay.tags, essayCategoryLabel(essay.category), "AI engineering", "essay"],
     ogTitle: essay.title,
