@@ -447,7 +447,10 @@ export function blogPostingJsonLd({
   const url = `${ORIGIN}/writing/${slug}`;
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    // BlogPosting is a schema.org subtype of Article. Some auditors (Ahrefs
+    // Site Audit: "Article page missing Article schema") only match the literal
+    // `Article` type, so both are declared.
+    "@type": ["BlogPosting", "Article"],
     "@id": `${url}#blogposting`,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${url}#webpage` },
