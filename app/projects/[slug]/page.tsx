@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/shell/page-shell";
 import { DemoVideo } from "@/components/projects/demo-video";
@@ -261,7 +262,11 @@ export default async function ProjectCaseStudyPage(
           </div>
         </Reveal>
 
-        {project.video && <DemoVideo src={project.video} title={project.title} />}
+        {project.video && (
+          <ViewTransition default="none" name={`project-media-${project.slug}`} share="morph">
+            <DemoVideo src={project.video} title={project.title} />
+          </ViewTransition>
+        )}
 
         {/* Walkcast has no recording; its lead visual is the replay artifact
             itself — a failed run checked step by step against the app's

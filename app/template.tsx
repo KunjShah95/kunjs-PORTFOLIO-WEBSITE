@@ -12,7 +12,7 @@ let hasMounted = false;
 
 /**
  * Re-mounts on every navigation, so each route settles in with the same
- * short fade-and-rise. Kept deliberately small: it should read as continuity,
+ * short fade. Kept deliberately small: it should read as continuity,
  * not as a transition.
  *
  * Only client-side navigations animate. The first page of a visit renders
@@ -37,8 +37,8 @@ export default function Template({ children }: { children: ReactNode }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.55, ease: EASE_OUT }}
     >
       {children}

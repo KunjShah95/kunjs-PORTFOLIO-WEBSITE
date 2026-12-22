@@ -3,7 +3,6 @@ import Link from "next/link";
 import { PageShell } from "@/components/shell/page-shell";
 import { DemoVideo } from "@/components/projects/demo-video";
 import { Icon } from "@/components/icon";
-import Image from "next/image";
 import { CopyEmailRow } from "@/components/ui/copy-email";
 import { ProofLinks } from "@/components/ui/proof-links";
 import {
@@ -12,6 +11,9 @@ import {
 } from "@/components/ui/contribution-graph";
 import { buttonStyles } from "@/components/ui/blocks";
 import { ProofStrip } from "@/components/home/proof-strip";
+import { Hero } from "@/components/home/hero";
+import { StackExplorer } from "@/components/home/stack-explorer";
+import { ViewTransition } from "react";
 import { ArrowAffordance } from "@/components/ui/primitives";
 import {
   education,
@@ -97,84 +99,7 @@ export default async function HomePage() {
       />
       <div className="stack-page">
         {/* ------------------------------------------------------------ hero */}
-        <section
-          aria-labelledby="hero-title"
-          className="border-b border-dotted border-border-dotted pb-10 md:pb-12"
-          id="about"
-        >
-          <div className="mx-auto max-w-3xl">
-            <div className="mb-6 flex items-center gap-3.5">
-              <Image
-                alt=""
-                className="pointer-events-none h-12 w-12 rounded-xl border border-border-hairline object-cover object-[54%_26%]"
-                draggable={false}
-                height={48}
-                priority
-                sizes="48px"
-                src="/images/kunj-portrait.jpg"
-                width={48}
-              />
-              <div>
-                <h1
-                  className="text-[1.75rem] leading-tight font-medium tracking-[-0.035em] text-text-primary"
-                  id="hero-title"
-                >
-                  {site.name}
-                </h1>
-                <p className="text-body-sm text-text-muted">
-                  AI engineer &amp; agent builder
-                </p>
-              </div>
-            </div>
-
-            <div className="flex max-w-[68ch] flex-col gap-4 text-[1.0625rem] leading-[1.65] text-text-secondary md:text-[1.125rem]">
-              <p>
-                I build production AI agents, document search and full-stack AI apps in Ahmedabad. I test where they hold up and where they break.
-              </p>
-              <p>
-                Open to full-time AI roles and focused product builds.{" "}
-                <Link
-                  className="link-dots text-text-primary"
-                  data-track="Hero Work Clicked"
-                  data-track-from="hero"
-                  href="#work"
-                >
-                  See my work
-                </Link>
-                {", "}
-                <a
-                  className="link-dots text-text-primary"
-                  data-track="Resume Clicked"
-                  data-track-from="hero"
-                  href="/kunjshah_cv.pdf"
-                  rel="noopener"
-                  target="_blank"
-                >
-                  view my resume
-                </a>
-                {", or "}
-                <Link
-                  className="link-dots text-text-primary"
-                  data-track="Contact CTA Clicked"
-                  data-track-from="hero"
-                  href="/contact#inquiryForm"
-                >
-                  get in touch
-                </Link>
-                {". For client work, "}
-                <Link
-                  className="link-dots text-text-primary"
-                  data-track="Freelance Path Clicked"
-                  data-track-from="hero"
-                  href="/freelance"
-                >
-                  see freelance builds
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-        </section>
+        <Hero />
 
         {/* ----------------------------------------------------------- proof */}
         <ProofStrip
@@ -195,7 +120,6 @@ export default async function HomePage() {
           }
           id="experience"
           label="Experience"
-          n="01"
           title="Experience: where I work, and what I ship there."
         >
           <ol className="border-t border-border-hairline">
@@ -237,23 +161,24 @@ export default async function HomePage() {
           }
           id="work"
           label="Selected work"
-          n="02"
           title="Three builds, each shipped with its tests and its limits."
         >
           <ol className="flex flex-col">
-            {[lead, ...rest].map((project, i) => (
+            {[lead, ...rest].map((project) => (
               <li className="border-t border-border-hairline first:border-t-0 first:pt-0 pt-8 pb-10" key={project.slug}>
                 <Link className="group grid gap-6 md:grid-cols-9 md:gap-x-8" href={`/projects/${project.slug}`}>
-                  <div className="md:col-span-5 self-start overflow-hidden rounded-[4px] border border-border-hairline">
+                  <div className="md:col-span-5 self-start overflow-hidden rounded-[4px] border border-border-hairline transition-colors duration-300 group-hover:border-text-muted">
                     {project.video ? (
-                      <DemoVideo controls={false} src={project.video} title={project.title} />
+                      <ViewTransition default="none" name={`project-media-${project.slug}`} share="morph">
+                        <DemoVideo className="transition-transform duration-700 group-hover:scale-[1.02]" controls={false} src={project.video} title={project.title} />
+                      </ViewTransition>
                     ) : (
                       <WalkcastPoster />
                     )}
                   </div>
                   <div className="md:col-span-4 flex flex-col gap-3">
                     <span className="font-label-meta text-[12px] text-text-muted">
-                      {String(i + 1).padStart(2, "0")} &middot; {project.category} &middot; {project.status}
+                      {project.category} &middot; {project.status}
                     </span>
                     <h3 className="text-[1.5rem] leading-tight font-medium tracking-[-0.025em] text-text-primary group-hover:underline decoration-1 underline-offset-4">
                       {project.title}
@@ -297,6 +222,11 @@ export default async function HomePage() {
           </div>
         </Section>
 
+        {/* ----------------------------------------------------------- stack */}
+        <Section id="stack" label="Stack" title="Projects by tool">
+          <StackExplorer />
+        </Section>
+
         {/* ------------------------------------------------------ open source */}
         <Section
           aside={
@@ -306,7 +236,6 @@ export default async function HomePage() {
           }
           id="activity"
           label="Open source"
-          n="03"
           title={`${mergedCount} pull requests merged into code I don't own.`}
         >
           <p className="-mt-4 font-body-lg text-body-lg text-text-secondary max-w-[60ch]">
@@ -350,7 +279,7 @@ export default async function HomePage() {
         </Section>
 
         {/* ---------------------------------------------------------- contact */}
-        <Section id="contact" label="Contact" n="08" title="Hiring, or have something to build?">
+        <Section id="contact" label="Contact" title="Hiring, or have something to build?">
           <p className="-mt-4 font-body-lg text-body-lg text-text-secondary max-w-[56ch]">
             Email is best. Send two or three sentences about the role or the
             project and I reply within one working day.
@@ -382,19 +311,17 @@ export default async function HomePage() {
 }
 
 /**
- * A numbered, ruled section: the number and label sit in a narrow left
+ * A ruled section: the label sits in a narrow left
  * column, the heading and content in the wide right one. Reads like a
  * document's sections rather than a stack of marketing blocks.
  */
 function Section({
-  n,
   label,
   id,
   title,
   aside,
   children,
 }: {
-  n: string;
   label: string;
   id: string;
   title: string;
@@ -416,7 +343,7 @@ function Section({
               : "text-[12px]",
           )}
         >
-          {n} &nbsp;{label}
+          {label}
         </span>
         {aside}
       </div>
@@ -446,6 +373,12 @@ function WalkcastPoster() {
         <span className="font-label-meta text-[12px] text-text-muted">walkcast lab &middot; replay gate</span>
         <span className="font-label-meta text-[clamp(2.25rem,1.8rem+2.4vw,3.75rem)] leading-none text-text-primary" data-numeric>
           5/5
+        </span>
+        {/* One square per injected fault, filling in turn. */}
+        <span aria-hidden="true" className="flex gap-1.5 py-1">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span className="replay-pip" key={i} style={{ animationDelay: `${i * 0.35}s` }} />
+          ))}
         </span>
         <span className="font-body-sm text-body-sm text-text-secondary max-w-[30ch]">
           injected faults reproduced, and the fixed agent passed every replay

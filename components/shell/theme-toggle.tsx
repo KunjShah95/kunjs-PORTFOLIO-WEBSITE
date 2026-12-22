@@ -34,11 +34,27 @@ export function ThemeToggle({ className }: { className?: string }) {
    * system theme mid-session.
    */
 
-  function toggle() {
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
     const next: Theme =
       root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
+    const apply = () => root.setAttribute("data-theme", next);
+
+    // Where supported, the new theme grows out of the button as a circle.
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      apply();
+    } else {
+      const box = event.currentTarget.getBoundingClientRect();
+      root.style.setProperty("--wipe-x", `${box.left + box.width / 2}px`);
+      root.style.setProperty("--wipe-y", `${box.top + box.height / 2}px`);
+      root.classList.add("theme-wipe");
+      document
+        .startViewTransition(apply)
+        .finished.finally(() => root.classList.remove("theme-wipe"));
+    }
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {

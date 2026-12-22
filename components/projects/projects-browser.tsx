@@ -1,6 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  ViewTransition,
+} from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion-client";
 import { ActiveItemPill } from "@/components/primitives/ActiveItemPill";
@@ -114,7 +120,9 @@ export function ProjectsBrowser() {
               transition={{ duration: 0.35, ease: EASE_OUT }}
             >
               {project.video ? (
-                <DemoVideo className="mb-5" src={project.video} title={project.title} />
+                <ViewTransition default="none" name={`project-media-${project.slug}`} share="morph">
+                  <DemoVideo className="mb-5" src={project.video} title={project.title} />
+                </ViewTransition>
               ) : (
                 /* No recording: a typeset cover in the same frame a video
                    would take, so every card in the grid has a picture. It
