@@ -39,7 +39,6 @@ export default function ContactPage() {
         <div className="flex flex-col gap-8 md:gap-10">
         <PageIntro
           lead="Two or three sentences is enough: what the product does, where it breaks, and when you need it. I reply within one working day, and the 15-minute intro call is free."
-          eyebrow="Contact"
           title="Tell me what you're building."
         />
 

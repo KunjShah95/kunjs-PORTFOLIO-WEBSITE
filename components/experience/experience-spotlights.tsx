@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "@/lib/motion-client";
+import { motion } from "@/lib/motion-client";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/primitives/Reveal";
 import { StatStrip } from "@/components/ui/blocks";
 import { SectionLabel } from "@/components/ui/primitives";
 import { EASE_OUT, inView } from "@/lib/motion";
+import { useHydratedReducedMotion } from "@/lib/use-reduced-motion";
 
 type Metric = { value: string; label: string };
 
@@ -89,7 +90,7 @@ export function OpenSourceImpact({
 }: {
   items: readonly Metric[];
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
 
   return (
     <div className="flex flex-col gap-space-sm">
@@ -142,7 +143,7 @@ export function HackathonSpotlight({
   total: number;
   blurb: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
 
   return (
     <div className="flex flex-col gap-space-sm">

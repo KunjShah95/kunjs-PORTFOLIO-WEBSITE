@@ -371,7 +371,6 @@ summary + p {
   --color-on-primary: #0d0d0c;
   --color-primary-container: #ffffff;
   --color-signal-ink: #ff8a5c;
-  --grid-line: rgb(242 241 236 / 0.07);
   color-scheme: dark;
 }
 
@@ -661,13 +660,12 @@ main:has(#credits-title) + footer {
   }
 }
 
-/* Mono metadata label. One style for every eyebrow, date and count. */
+/* Small label for a field or a row. Sentence case in the body face: mono is
+   kept for code, dates and figures. */
 @utility eyebrow {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  line-height: 16px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 /* Formerly an italic serif accent. Headlines now carry no decorative
@@ -675,16 +673,6 @@ main:has(#credits-title) + footer {
    text in the headline's own font. */
 @utility display-accent {
   font-style: normal;
-}
-
-/* Hairline grid that fades out toward the edges. Used behind the hero
-   artifact and inside the closing panel, nowhere else. */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, var(--grid-line, rgb(13 13 12 / 0.06)) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line, rgb(13 13 12 / 0.06)) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 
 /* Text link whose underline draws in from the left on hover. */
@@ -1075,16 +1063,8 @@ main:has(#credits-title) + footer {
    Each effect answers something: a filter, a theme switch, a navigation.
    ========================================================================== */
 
-.replay-pip {
-  width: 14px;
-  height: 14px;
-  border-radius: 2px;
-  background: var(--color-accent-emerald);
-  animation: replay-pip 1.6s ease-out both;
-}
-@keyframes replay-pip {
-  from { background: var(--color-signal); scale: 0.85; }
-  to { background: var(--color-accent-emerald); scale: 1; }
+.replay-cell {
+  animation: stack-in 0.4s var(--ease-out) backwards;
 }
 
 .stack-item {

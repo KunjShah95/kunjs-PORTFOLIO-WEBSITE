@@ -113,18 +113,10 @@ export function CtaBand({
       aria-labelledby={headingId}
       as="section"
       className={cn(
-        "theme-ink relative isolate overflow-hidden rounded-3xl bg-surface text-text-primary border border-border-hairline px-6 py-12 md:px-14 md:py-20",
+        "theme-ink rounded-3xl bg-surface text-text-primary border border-border-hairline px-6 py-12 md:px-14 md:py-20",
         className,
       )}
     >
-      <div
-        aria-hidden="true"
-        className="bg-grid absolute inset-0 -z-10"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -z-10 -top-40 left-1/2 -translate-x-1/2 h-80 w-[36rem] rounded-full bg-signal/25 blur-[120px]"
-      />
       <div className="flex flex-col items-start gap-6 max-w-3xl">
         <h2
           className="text-[clamp(2rem,1.3rem+2.8vw,3.5rem)] leading-[1.02] tracking-[-0.04em] font-semibold text-balance"

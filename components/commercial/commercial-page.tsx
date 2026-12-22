@@ -182,7 +182,7 @@ export function CommercialPageView({ page }: { page: CommercialPage }) {
           }}
         />
 
-        <PageIntro eyebrow={page.eyebrow} lead={page.lead} title={page.title}>
+        <PageIntro lead={page.lead} title={page.title}>
           <Link
             className={buttonStyles.primary}
             data-track="Contact CTA Clicked"

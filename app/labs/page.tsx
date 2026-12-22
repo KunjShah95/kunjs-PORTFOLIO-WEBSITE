@@ -43,7 +43,6 @@ export default function LabsPage() {
           })}
         />
         <PageIntro
-          eyebrow="Labs"
           title="Things I built to understand them."
           lead="A vector database from scratch, GPT-2 from first principles, a tokenizer in pure Python. None of these are products. They are how I learn what the libraries hide."
         >

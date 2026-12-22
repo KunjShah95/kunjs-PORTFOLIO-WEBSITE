@@ -39,7 +39,6 @@ export function FreelanceServices() {
   return (
     <section aria-labelledby="services-title" className="flex flex-col gap-10 scroll-mt-24" id="services">
       <SectionHead
-        eyebrow="Services"
         id="services-title"
         title={
           <>
@@ -66,7 +65,7 @@ export function FreelanceServices() {
           >
             <div className="flex flex-col gap-4 h-full">
               <span className="eyebrow text-text-muted">
-                {String(i + 1).padStart(2, "0")} &middot; {service.pill}
+                {service.pill}
               </span>
               <p className="font-body-md text-body-md text-text-muted max-w-[40ch]">
                 {service.problem}
@@ -112,7 +111,6 @@ export function FreelanceProcess() {
   return (
     <section aria-labelledby="process-title" className="flex flex-col gap-10 scroll-mt-24" id="process">
       <SectionHead
-        eyebrow="Process"
         id="process-title"
         title={
           <>
@@ -157,7 +155,6 @@ export function FreelanceProof() {
   return (
     <section aria-labelledby="check-title" className="flex flex-col gap-10 scroll-mt-24" id="check">
       <SectionHead
-        eyebrow="Before you pay"
         id="check-title"
         title={
           <>
@@ -220,9 +217,6 @@ export function FreelanceProof() {
             delay={i * 0.06}
             key={item.claim}
           >
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-surface-container text-text-secondary">
-              <Icon name={item.icon} size={20} />
-            </span>
             <h3 className="text-[1.25rem] leading-tight font-semibold tracking-[-0.02em] text-text-primary">
               {item.claim}
             </h3>
@@ -266,7 +260,6 @@ export function FreelancePricing() {
   return (
     <section aria-labelledby="pricing-title" className="flex flex-col gap-10 scroll-mt-24" id="pricing">
       <SectionHead
-        eyebrow="Pricing"
         id="pricing-title"
         title={
           <>
@@ -304,7 +297,7 @@ export function FreelancePricing() {
             <span className="flex items-center justify-between gap-2">
               <span className="font-body-md text-body-md font-medium text-text-primary">{tier.name}</span>
               {tier.featured && (
-                <span className="eyebrow rounded-full bg-signal px-2 py-0.5 text-[#0d0d0c]">
+                <span className="eyebrow rounded-[3px] bg-signal px-2 py-0.5 text-[#0d0d0c]">
                   Full build
                 </span>
               )}
@@ -359,7 +352,7 @@ export function FreelanceFaq() {
   return (
     <section aria-labelledby="faq-title" className="grid gap-10 lg:grid-cols-12 scroll-mt-24" id="faq">
       <div className="lg:col-span-4">
-        <SectionHead align="start" eyebrow="FAQ" id="faq-title" title="Fair questions.">
+        <SectionHead id="faq-title" title="Fair questions.">
           The things clients ask before sending the first message.
         </SectionHead>
       </div>

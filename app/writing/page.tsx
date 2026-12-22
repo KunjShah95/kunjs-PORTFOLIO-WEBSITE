@@ -60,7 +60,6 @@ export default function WritingPage() {
 
         <PageIntro
           lead="Essays on agents, retrieval, evaluation and edge ML. Written by me, published in full here."
-          eyebrow="Writing"
           title="Notes from building AI systems."
         >
           <a className={`${buttonStyles.secondary} group`} href={site.links.medium} {...external}>

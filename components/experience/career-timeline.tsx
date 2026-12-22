@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, type PointerEvent as ReactPointerEvent } from "react";
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "@/lib/motion-client";
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "@/lib/motion-client";
 import { Icon, type IconName } from "@/components/icon";
 import { StatusDot, Tag } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
+import { useHydratedReducedMotion } from "@/lib/use-reduced-motion";
 import { EASE_OUT } from "@/lib/motion";
 import type { Job } from "@/lib/site-data";
 import { roleAnchor } from "@/lib/site-data";
@@ -171,43 +172,10 @@ function TimelineNode({ job, animated }: { job: Job; animated: boolean }) {
       {glyph}
       {job.live ? (
         <span className="absolute -right-0.5 -top-0.5">
-          <StatusDot className="bg-accent-emerald" ping />
+          <StatusDot className="bg-accent-emerald" />
         </span>
       ) : null}
     </motion.span>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*                              cursor spotlight                              */
-/* -------------------------------------------------------------------------- */
-
-/**
- * A faint emerald wash that tracks the pointer inside a card. Opt-in on hover
- * only — on touch there is no pointer to track, so the layer is skipped rather
- * than left sitting at the default position.
- */
-function Spotlight({ animated }: { animated: boolean }) {
-  const x = useMotionValue(-400);
-  const y = useMotionValue(-400);
-  const background = useMotionTemplate`radial-gradient(220px circle at ${x}px ${y}px, var(--color-accent-emerald), transparent 68%)`;
-
-  const track = (event: ReactPointerEvent<HTMLElement>) => {
-    if (!animated || event.pointerType !== "mouse") return;
-    const box = event.currentTarget.getBoundingClientRect();
-    x.set(event.clientX - box.left);
-    y.set(event.clientY - box.top);
-  };
-
-  if (!animated) return null;
-
-  return (
-    <motion.span
-      aria-hidden
-      className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-[0.07] focus-within:opacity-[0.07]"
-      onPointerMove={track}
-      style={{ background }}
-    />
   );
 }
 
@@ -261,17 +229,14 @@ function JobCard({ job, animated }: { job: Job; animated: boolean }) {
       className={cn(
         "group relative overflow-hidden rounded-xl border border-border-hairline bg-surface-card p-5 md:p-6",
         "transition-colors duration-500 hover:border-outline-variant",
-        job.live && "border-l-2 border-l-accent-emerald/70",
       )}
       {...enter(0.05)}
     >
-      <Spotlight animated={animated} />
-
       <div className="relative flex flex-wrap items-center justify-between gap-2">
         <Tag tone="subtle">{job.kind}</Tag>
         {job.live ? (
           <span className="inline-flex items-center gap-1.5 font-label-meta text-label-meta uppercase tracking-wide text-accent-emerald-ink">
-            <StatusDot className="bg-accent-emerald" ping />
+            <StatusDot className="bg-accent-emerald" />
             Active
           </span>
         ) : null}
@@ -350,7 +315,7 @@ function JobEntry({
 /* -------------------------------------------------------------------------- */
 
 export function CareerTimeline({ jobs }: { jobs: readonly Job[] }) {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const animated = !reduce;
   const active = jobs.filter((j) => j.live).length;
 

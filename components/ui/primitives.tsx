@@ -154,21 +154,15 @@ export function MicroBadge({
 }
 
 /**
- * Status dot. Only for real state (availability, live data). Static by
- * default; `ping` adds a soft halo for the one live indicator on a page.
+ * Status dot. Only for real state (availability, live data).
  */
 export function StatusDot({
   className,
-  ping = false,
 }: {
   className?: string;
-  ping?: boolean;
 }) {
   return (
     <span aria-hidden="true" className="relative inline-flex w-1.5 h-1.5 shrink-0">
-      {ping && (
-        <span className={cn("absolute inset-0 rounded-full opacity-50 animate-ping", className)} />
-      )}
       <span className={cn("relative w-1.5 h-1.5 rounded-full", className)} />
     </span>
   );

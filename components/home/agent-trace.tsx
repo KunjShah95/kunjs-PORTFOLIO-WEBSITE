@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "@/lib/motion-client";
+import { useInView } from "@/lib/motion-client";
 import { cn } from "@/lib/cn";
+import { useHydratedReducedMotion } from "@/lib/use-reduced-motion";
 
 /**
  * The hero artifact: a replay of an agent run being checked step by step
@@ -43,7 +44,7 @@ export function AgentTrace({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   // steps.length + 1: the verdict row appears after the last step.
   const total = steps.length + 1;
   const [shown, setShown] = useState(0);
@@ -62,11 +63,6 @@ export function AgentTrace({
 
   return (
     <div className={cn("relative min-w-0", className)} ref={ref}>
-      {/* The one glow on the page, behind the one artifact. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 -inset-y-10 -z-10 rounded-full bg-signal/15 blur-[90px]"
-      />
       <figure className="relative overflow-hidden rounded-2xl border border-border-hairline bg-surface-card shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_24px_60px_-28px_var(--color-shadow)]">
         <figcaption className="flex items-center justify-between gap-3 border-b border-border-hairline px-4 py-3">
           <span className="eyebrow text-text-muted whitespace-nowrap">Agent run, checked</span>
@@ -75,7 +71,7 @@ export function AgentTrace({
               aria-hidden="true"
               className={cn(
                 "h-1.5 w-1.5 rounded-full",
-                done ? "bg-signal" : "bg-accent-emerald animate-pulse",
+                done ? "bg-signal" : "bg-accent-emerald",
               )}
             />
             {done ? "1 failure caught" : "replaying"}

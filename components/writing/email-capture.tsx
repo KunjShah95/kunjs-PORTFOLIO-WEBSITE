@@ -45,7 +45,6 @@ export function EmailCapture({ className }: { className?: string }) {
     >
       <div className="grid gap-6 md:grid-cols-12 md:items-center">
         <div className="md:col-span-6 flex flex-col gap-2">
-          <span className="eyebrow text-text-muted">Field notes</span>
           <h2
             className="text-[1.625rem] md:text-[1.875rem] leading-tight font-semibold tracking-[-0.03em] text-text-primary"
             id={headingId}

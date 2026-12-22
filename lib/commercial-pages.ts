@@ -25,7 +25,6 @@ export type CommercialPage = {
   path: string;
   metaTitle: string;
   title: string;
-  eyebrow: string;
   lead: string;
   description: string;
   keywords: string[];
@@ -44,7 +43,6 @@ export const commercialPages: readonly CommercialPage[] = [
     path: "/proof-of-work",
     metaTitle: `Proof of Work: ${systemCounts.shipped} Projects, ${githubClaimFloorsLabel()} PRs`,
     title: "Proof of work, not a promise.",
-    eyebrow: "Open the code before you pay",
     lead:
       `I am Kunj Shah, a freelance AI agent developer in Ahmedabad. I have shipped ${systemCounts.shipped} AI systems and ${merged} into repositories I do not own. Every number below links to something you can open and check.`,
     description:
@@ -140,7 +138,6 @@ export const commercialPages: readonly CommercialPage[] = [
     path: "/hire-ai-agent-developer",
     metaTitle: "Hire an AI Agent Developer",
     title: "Hire an AI agent developer who shows the tests.",
-    eyebrow: "For founders and teams ready to commission work",
     lead:
       "You are not looking for a candidate profile. You need an agent that works against your own systems, with a scope, a price and code you can inspect. I build that in two to four weeks and hand it over in your repository.",
     description:
@@ -240,7 +237,6 @@ export const commercialPages: readonly CommercialPage[] = [
     path: "/ai-automation-consultant-ahmedabad",
     metaTitle: "AI Automation Consultant Ahmedabad",
     title: "AI automation consultant in Ahmedabad for startups.",
-    eyebrow: "Ahmedabad · Gujarat · India · remote",
     lead:
       "I audit a workflow that is eating your team's time, then build the narrowest agent or search system that removes it. Fixed INR scope, a two-to-four-week pilot, and the code in your repository when it ships.",
     description:

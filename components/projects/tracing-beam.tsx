@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring } from "@/lib/motion-client";
+import { motion, useScroll, useSpring } from "@/lib/motion-client";
+import { useHydratedReducedMotion } from "@/lib/use-reduced-motion";
 
 /**
  * The reading rail for long case studies: a hairline track down the left
@@ -12,7 +13,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "@/lib/motion-cli
  * Reduced motion gets the bare track with no fill animation.
  */
 export function TracingBeam() {
-  const reduce = useReducedMotion();
+  const reduce = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleY = useSpring(scrollYProgress, {
     stiffness: 120,

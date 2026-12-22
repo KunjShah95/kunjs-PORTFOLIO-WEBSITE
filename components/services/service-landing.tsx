@@ -58,7 +58,7 @@ export function ServiceLanding({ page }: { page: ResolvedServicePage }) {
         />
         <JsonLd data={faqPageJsonLd(page.faqs)} />
 
-        <PageIntro eyebrow={`Service · ${service.pill}`} lead={service.deliverable} title={service.problem}>
+        <PageIntro lead={service.deliverable} title={service.problem}>
           <Link
             className={buttonStyles.primary}
             data-track="Contact CTA Clicked"

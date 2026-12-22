@@ -9,14 +9,11 @@ import { cn } from "@/lib/cn";
  * message instead of two competing columns.
  */
 export function PageIntro({
-  eyebrow,
   title,
   lead,
   children,
   className,
 }: {
-  /** Mono label above the title: what kind of page this is. */
-  eyebrow?: ReactNode;
   title: ReactNode;
   lead?: ReactNode;
   /** Optional slot under the lead, e.g. a count or a source link. */
@@ -33,7 +30,6 @@ export function PageIntro({
       className={cn("flex flex-col items-start gap-4 md:gap-5 pt-space-xs pb-4 md:pb-8 max-w-4xl", className)}
       y={12}
     >
-      {eyebrow && <p className="eyebrow text-text-muted">{eyebrow}</p>}
       <h1
         className="text-[clamp(2rem,1.3rem+2.6vw,3.25rem)] leading-[1.06] font-medium tracking-[-0.035em] text-text-primary text-balance max-w-[22ch]"
         id={headingId}

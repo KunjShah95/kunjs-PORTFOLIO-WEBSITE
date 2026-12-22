@@ -53,7 +53,6 @@ export default function FreelancePage() {
         <JsonLd data={pageBreadcrumb("Freelance", "/freelance")} />
         <JsonLd data={faqPageJsonLd([...clientFaqs])} />
         <PageIntro
-          eyebrow="Freelance"
           title="AI builds, fixed price, in writing."
           lead="Agents, document search and full-stack AI apps for founders and small teams — scoped on a free 15-minute call, quoted exactly, and shipped in two to four weeks with the tests that prove they work."
         />

@@ -79,7 +79,6 @@ export default function ManifestoPage() {
           }}
         />
         <PageIntro
-          eyebrow="Manifesto"
           title="Three rules every system I ship follows."
           lead="Each rule is listed with the shipped systems that hold it up, so you can check that I follow it."
         />

@@ -96,7 +96,6 @@ export default function AboutPage() {
           })}
         />
         <PageIntro
-          eyebrow="About"
           title="I build the half of an AI product that has to keep working."
           lead="I'm Kunj Shah, 22, a final-year Computer Science student in Ahmedabad. I write the code that runs after the demo: agents with a check on every step, search that cites its sources, and pipelines you can still debug six months later."
         >
@@ -126,7 +125,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-space-md text-text-secondary font-body-lg text-body-lg w-full">
+          <div className="flex flex-col gap-space-md text-text-secondary font-body-lg text-body-lg max-w-[60ch]">
             <p>
               Most AI features fail quietly. The agent reports success, the
               search returns something plausible, and nobody notices until a

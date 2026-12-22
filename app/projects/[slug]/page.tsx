@@ -274,7 +274,6 @@ export default async function ProjectCaseStudyPage(
             Walkcast Lab results link in prose. */}
         {project.slug === "walkcast" && (
           <div className="relative overflow-hidden rounded-2xl border border-border-hairline bg-surface-container p-3 sm:p-6">
-            <div aria-hidden="true" className="bg-grid absolute inset-0" />
             <AgentTrace bare className="relative mx-auto max-w-[620px]" />
           </div>
         )}
@@ -284,7 +283,7 @@ export default async function ProjectCaseStudyPage(
         {/* ------------------------------------------------------ narrative */}
         {sections.map((section) => (
           <PageSection key={section.title} title={section.title}>
-            <p className="font-body-lg text-body-lg text-text-secondary max-w-[68ch]">
+            <p className="font-body-lg text-body-lg text-text-secondary max-w-[58ch]">
               {section.body}
             </p>
           </PageSection>

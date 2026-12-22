@@ -193,7 +193,7 @@ export default function RootLayout({
       </head>
       <body className="bg-surface text-text-primary font-body-md text-body-md antialiased overflow-x-clip">
         <a
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-3 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-on-primary"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] rounded-lg focus:px-3 focus:py-2 focus:bg-primary focus:text-on-primary"
           href="#main"
         >
           Skip to content

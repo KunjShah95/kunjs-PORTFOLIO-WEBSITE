@@ -40,7 +40,6 @@ export default function HackathonsPage() {
           })}
         />
         <PageIntro
-          eyebrow="Hackathons"
           title="Ten hackathons, four finals."
           lead="48-hour builds against a deadline. The fastest way I know to find out whether an idea works."
         >

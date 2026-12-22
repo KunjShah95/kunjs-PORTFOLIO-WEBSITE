@@ -11,6 +11,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion-client";
 import { ActiveItemPill } from "@/components/primitives/ActiveItemPill";
 import { Icon } from "@/components/icon";
+import { ReplayMatrix } from "@/components/home/replay-matrix";
 import { DemoVideo } from "@/components/projects/demo-video";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Tag } from "@/components/ui/primitives";
@@ -100,12 +101,12 @@ export function ProjectsBrowser() {
             </button>
           );
         })}
-        <ActiveItemPill className="rounded-full bg-primary" containerRef={filterRef} targetHref={category} />
+        <ActiveItemPill className="rounded-[3px] bg-primary" containerRef={filterRef} targetHref={category} />
       </div>
 
       <motion.section
         aria-label="Project list"
-        className="grid grid-cols-[minmax(0,1fr)] gap-3 md:gap-4 lg:grid-cols-2 pt-space-lg"
+        className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-16 lg:grid-cols-2 pt-space-lg"
       >
         <AnimatePresence initial={false}>
         {visible.map((project) => {
@@ -113,7 +114,7 @@ export function ProjectsBrowser() {
           return (
             <motion.article
               animate={{ opacity: 1, scale: 1 }}
-              className="flex flex-col h-full bg-surface-card rounded-2xl p-6 md:p-7 border border-border-hairline hover:border-outline-variant transition-colors duration-300"
+              className="flex flex-col h-full"
               exit={{ opacity: 0, scale: 0.97 }}
               initial={reduce ? false : { opacity: 0, scale: 0.97 }}
               key={project.slug}
@@ -123,21 +124,19 @@ export function ProjectsBrowser() {
                 <ViewTransition default="none" name={`project-media-${project.slug}`} share="morph">
                   <DemoVideo className="mb-5" src={project.video} title={project.title} />
                 </ViewTransition>
+              ) : project.slug === "walkcast" ? (
+                <div className="mb-5 grid aspect-[8/5] content-center overflow-hidden rounded-[4px] bg-surface-container max-sm:aspect-auto">
+                  <ReplayMatrix />
+                </div>
               ) : (
                 /* No recording: a typeset cover in the same frame a video
                    would take, so every card in the grid has a picture. It
                    carries the project's mark, not its lead metric — that
                    number already sits in the metrics row below, and
                    repeating it read as a placeholder where a visual went. */
-                <div className="relative mb-5 grid aspect-video place-items-center overflow-hidden rounded-xl border border-border-hairline bg-surface-container">
-                  <div aria-hidden="true" className="bg-grid absolute inset-0" />
+                <div className="relative mb-5 grid aspect-[8/5] place-items-center overflow-hidden rounded-xl bg-surface-container">
                   <div className="relative flex flex-col items-center gap-3 px-6 text-center">
-                    <span className="grid h-14 w-14 place-items-center rounded-2xl border border-border-hairline bg-surface-card text-text-primary">
-                      <Icon name={project.icon} size={28} />
-                    </span>
-                    <span className="eyebrow text-text-muted">
-                      {project.category} &middot; {project.status}
-                    </span>
+                    <Icon className="text-text-primary" name={project.icon} size={32} />
                     <span className="font-body-sm text-[12px] leading-5 text-text-secondary max-w-[42ch]">
                       {project.stack.slice(0, 4).join(" · ")}
                     </span>
@@ -162,7 +161,7 @@ export function ProjectsBrowser() {
                 )}
               >
                 {project.metrics.map((metric) => (
-                  <div className="flex flex-col-reverse gap-0.5 min-w-0" key={metric.label}>
+                  <div className="flex flex-col-reverse justify-end gap-0.5 min-w-0" key={metric.label}>
                     {/* Labels wrap rather than truncate: at 390px a three-column
                         row leaves ~100px per cell, and a clipped label like
                         "Tenant Isolati…" says less than the full phrase. */}

@@ -176,7 +176,6 @@ export default async function OpenSourcePage() {
           })}
         />
         <PageIntro
-          eyebrow="Open source"
           title="Code other engineers chose to merge."
           lead="Pull requests merged into codebases I don't own, mostly the agent and inference tooling I use every day."
         >
@@ -203,7 +202,6 @@ export default async function OpenSourcePage() {
               <span className="flex flex-col gap-1 sm:items-end">
                 <span className="inline-flex items-center gap-1.5 text-accent-emerald-ink">
                   <span className="relative flex w-1.5 h-1.5 shrink-0">
-                    <span className="absolute inset-0 rounded-full bg-accent-emerald animate-ping opacity-60" />
                     <span className="relative w-1.5 h-1.5 rounded-full bg-accent-emerald" />
                   </span>
                   Live from GitHub

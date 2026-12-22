@@ -60,7 +60,6 @@ export default function ProjectsPage() {
         <div className="flex flex-col gap-8 md:gap-12">
           <PageIntro
             lead="Agents, search, edge vision and full-stack AI products. Most case studies state how the system was tested and what it still gets wrong."
-            eyebrow="Work"
             title="Shipped, measured, and public."
           >
             <ShippedStatus />

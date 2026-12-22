@@ -93,7 +93,6 @@ export default function AiDeveloperAhmedabadPage() {
         />
 
         <PageIntro
-          eyebrow={`${site.locationLong} · ${site.timezone}`}
           lead="I'm Kunj Shah, an AI engineer in Ahmedabad. I build AI agents, search over your own documents, full-stack AI apps and computer vision that runs on the device, for founders and small teams here and anywhere a repository can be shared."
           title={
             <>

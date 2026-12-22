@@ -49,7 +49,6 @@ export default function ExperiencePage() {
           })}
         />
         <PageIntro
-          eyebrow="Experience"
           title="Two internships and a public commit history."
           lead={`Production AI/ML work at Ideaboat and PHAZE_AI, alongside ${githubClaimFloorsLabel()} pull requests merged into codebases I don't own.`}
         >

@@ -35,7 +35,6 @@ export default function EducationPage() {
           })}
         />
         <PageIntro
-          eyebrow="Education"
           title="B.Tech Computer Science, final year."
           lead="Indus University, Ahmedabad, 2023 to 2027. Specialising in AI/ML integration and automation, with coursework in deep learning, computer vision, NLP and distributed systems."
         />

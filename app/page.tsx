@@ -12,9 +12,9 @@ import {
 import { buttonStyles } from "@/components/ui/blocks";
 import { ProofStrip } from "@/components/home/proof-strip";
 import { Hero } from "@/components/home/hero";
+import { ReplayMatrix } from "@/components/home/replay-matrix";
 import { StackExplorer } from "@/components/home/stack-explorer";
 import { ViewTransition } from "react";
-import { ArrowAffordance } from "@/components/ui/primitives";
 import {
   education,
   githubClaimFloors,
@@ -28,6 +28,7 @@ import {
   site,
 } from "@/lib/site-data";
 import { getOpenSourceActivity, timeAgo } from "@/lib/github";
+import { essayDateLabel, essaysByDate } from "@/lib/essays";
 import { getContributions } from "@/lib/contributions";
 import { JsonLd, profilePageJsonLd } from "@/components/seo/json-ld";
 import { pageMeta } from "@/lib/seo";
@@ -135,7 +136,7 @@ export default async function HomePage() {
                     <span className="text-text-muted font-normal"> &middot; {job.role}</span>
                   </h3>
                   <p className="font-body-md text-body-md text-text-secondary max-w-[64ch]">{job.description}</p>
-                  <p className="font-label-meta text-[12px] text-text-muted">{job.skills.join(" · ")}</p>
+                  <p className="font-body-sm text-body-sm text-text-muted">{job.skills.join(", ")}</p>
                 </div>
               </li>
             ))}
@@ -163,38 +164,29 @@ export default async function HomePage() {
           label="Selected work"
           title="Three builds, each shipped with its tests and its limits."
         >
-          <ol className="flex flex-col">
-            {[lead, ...rest].map((project) => (
-              <li className="border-t border-border-hairline first:border-t-0 first:pt-0 pt-8 pb-10" key={project.slug}>
-                <Link className="group grid gap-6 md:grid-cols-9 md:gap-x-8" href={`/projects/${project.slug}`}>
-                  <div className="md:col-span-5 self-start overflow-hidden rounded-[4px] border border-border-hairline transition-colors duration-300 group-hover:border-text-muted">
+          {/* The lead build takes the full column with its result as the
+              picture; the other two sit side by side under it. */}
+          <ol className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+            {[lead, ...rest].map((project, i) => (
+              <li className={cn("min-w-0", i === 0 && "md:col-span-2")} key={project.slug}>
+                <Link className="group flex flex-col gap-5" href={`/projects/${project.slug}`}>
+                  <div className="overflow-hidden rounded-[4px]">
                     {project.video ? (
                       <ViewTransition default="none" name={`project-media-${project.slug}`} share="morph">
-                        <DemoVideo className="transition-transform duration-700 group-hover:scale-[1.02]" controls={false} src={project.video} title={project.title} />
+                        <DemoVideo className="rounded-[4px] transition-transform duration-700 group-hover:scale-[1.02]" controls={false} src={project.video} title={project.title} />
                       </ViewTransition>
                     ) : (
-                      <WalkcastPoster />
+                      <ReplayMatrix />
                     )}
                   </div>
-                  <div className="md:col-span-4 flex flex-col gap-3">
-                    <span className="font-label-meta text-[12px] text-text-muted">
-                      {project.category} &middot; {project.status}
-                    </span>
+                  <div className={cn("grid gap-3", i === 0 && "md:grid-cols-2 md:gap-x-8")}>
                     <h3 className="text-[1.5rem] leading-tight font-medium tracking-[-0.025em] text-text-primary group-hover:underline decoration-1 underline-offset-4">
                       {project.title}
                     </h3>
-                    <p className="font-body-md text-body-md text-text-secondary">{project.summary}</p>
-                    <dl className="mt-2 flex flex-col border-t border-border-hairline">
-                      {project.metrics.slice(0, 3).map((m) => (
-                        <div className="flex items-baseline justify-between gap-4 py-2 border-b border-border-hairline" key={m.label}>
-                          <dt className="font-body-sm text-body-sm text-text-muted">{m.label}</dt>
-                          <dd className="font-label-meta text-[13px] text-text-primary" data-numeric>{m.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <span className="inline-flex items-center gap-1.5 pt-1 font-body-sm text-body-sm font-medium text-text-primary">
-                      Read the case study <ArrowAffordance className="text-text-primary" />
-                    </span>
+                    <div className="flex flex-col gap-3">
+                      <p className="font-body-md text-body-md text-text-secondary max-w-[60ch]">{project.summary}</p>
+                      <p className="font-body-sm text-body-sm text-text-muted">{project.stack.slice(0, 4).join(", ")}</p>
+                    </div>
                   </div>
                 </Link>
               </li>
@@ -202,7 +194,7 @@ export default async function HomePage() {
           </ol>
 
           <div>
-            <p className="eyebrow text-text-muted pb-3">Also built</p>
+            <h3 className="pb-3 font-body-lg text-body-lg font-medium text-text-primary">More projects</h3>
             <ul className="border-t border-border-hairline">
               {others.map((project) => (
                 <li className="border-b border-border-hairline" key={project.slug}>
@@ -214,7 +206,7 @@ export default async function HomePage() {
                       {project.title}
                     </span>
                     <span className="md:col-span-5 font-body-sm text-body-sm text-text-secondary">{project.summary}</span>
-                    <span className="md:col-span-2 md:text-right font-label-meta text-[12px] text-text-muted">{project.status}</span>
+                    <span className="md:col-span-2 md:text-right font-body-sm text-[13px] text-text-muted">{project.status}</span>
                   </Link>
                 </li>
               ))}
@@ -278,6 +270,36 @@ export default async function HomePage() {
           )}
         </Section>
 
+        {/* ---------------------------------------------------------- writing */}
+        <Section
+          aside={
+            <Link className={buttonStyles.link} href="/writing">
+              All {essaysByDate.length} essays
+            </Link>
+          }
+          id="writing"
+          label="Writing"
+          title="Notes from building AI systems."
+        >
+          <ul className="border-t border-border-hairline">
+            {essaysByDate.slice(0, 3).map((essay) => (
+              <li className="border-b border-border-hairline" key={essay.slug}>
+                <Link className="group grid gap-1.5 py-5 md:grid-cols-9 md:gap-x-8" href={`/writing/${essay.slug}`}>
+                  <time className="md:col-span-2 font-label-meta text-[12px] text-text-muted pt-1" dateTime={essay.date}>
+                    {essayDateLabel(essay.date)}
+                  </time>
+                  <span className="md:col-span-7 flex flex-col gap-1.5">
+                    <span className="font-body-lg text-body-lg font-medium text-text-primary text-pretty group-hover:underline decoration-1 underline-offset-4">
+                      {essay.title}
+                    </span>
+                    <span className="font-body-sm text-body-sm text-text-muted">{essay.readMinutes} min read</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         {/* ---------------------------------------------------------- contact */}
         <Section id="contact" label="Contact" title="Hiring, or have something to build?">
           <p className="-mt-4 font-body-lg text-body-lg text-text-secondary max-w-[56ch]">
@@ -337,10 +359,8 @@ function Section({
       <div className="lg:col-span-3 flex items-baseline justify-between gap-4 lg:flex-col lg:justify-start lg:gap-3">
         <span
           className={cn(
-            "font-label-meta text-text-muted",
-            id === "experience"
-              ? "text-[14px] leading-5 md:text-base"
-              : "text-[12px]",
+            "font-body-md text-text-muted",
+            id === "experience" ? "text-base" : "text-[14px] leading-5",
           )}
         >
           {label}
@@ -362,28 +382,5 @@ function Section({
         {children}
       </div>
     </section>
-  );
-}
-
-/** Walkcast has no demo recording; its row gets a typeset stand-in. */
-function WalkcastPoster() {
-  return (
-    <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-surface-container">
-      <div className="relative flex flex-col items-center gap-2 text-center px-6">
-        <span className="font-label-meta text-[12px] text-text-muted">walkcast lab &middot; replay gate</span>
-        <span className="font-label-meta text-[clamp(2.25rem,1.8rem+2.4vw,3.75rem)] leading-none text-text-primary" data-numeric>
-          5/5
-        </span>
-        {/* One square per injected fault, filling in turn. */}
-        <span aria-hidden="true" className="flex gap-1.5 py-1">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <span className="replay-pip" key={i} style={{ animationDelay: `${i * 0.35}s` }} />
-          ))}
-        </span>
-        <span className="font-body-sm text-body-sm text-text-secondary max-w-[30ch]">
-          injected faults reproduced, and the fixed agent passed every replay
-        </span>
-      </div>
-    </div>
   );
 }
