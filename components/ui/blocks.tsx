@@ -87,7 +87,7 @@ export function CtaBand({
       aria-labelledby={headingId}
       className={cn("theme-ink relative isolate overflow-hidden rounded-3xl text-text-primary", className)}
     >
-      <Atmosphere {...scenes.close} className="-z-10" flute={34} mode="drift" rise={0.24} seed={9} />
+      <Atmosphere {...scenes.close} className="-z-10" flute={34} rise={0.24} seed={9} />
       <div aria-hidden="true" className="dusk-shade absolute inset-0 -z-10" />
       <div className="flex min-h-[32rem] max-w-3xl flex-col items-start gap-6 px-5 py-12 md:min-h-[36rem] md:px-14 md:py-16">
         <h2

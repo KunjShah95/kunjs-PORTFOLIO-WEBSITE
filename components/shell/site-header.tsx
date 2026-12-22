@@ -34,7 +34,7 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 pt-safe transition-[background-color,box-shadow] duration-200",
-        scrolled ? "bg-surface/90 shadow-[0_1px_0_0_var(--color-border-hairline)] backdrop-blur-lg" : "bg-transparent",
+        scrolled ? "bg-surface/95 shadow-[0_1px_0_0_var(--color-border-hairline)]" : "bg-transparent",
       )}
     >
       <div

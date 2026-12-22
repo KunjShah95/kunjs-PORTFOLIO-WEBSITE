@@ -24,7 +24,7 @@ export function ProjectMedia({ project, large = false }: { project: Project; lar
         large ? "md:px-14 md:pt-20 lg:px-24" : "sm:aspect-[8/5.6]",
       )}
     >
-      <Atmosphere {...palettes} className="-z-10" flute={large ? 38 : 30} mode={large ? "drift" : "still"} rise={0.5} seed={seed} />
+      <Atmosphere {...palettes} className="-z-10" flute={large ? 38 : 30} rise={0.5} seed={seed} />
       {project.video ? (
         <ViewTransition default="none" name={`project-media-${project.slug}`} share="morph">
           <BrowserWindow address={project.demo && readableAddress(project.demo)} className="rounded-b-none">

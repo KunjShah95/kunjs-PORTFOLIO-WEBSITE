@@ -20,7 +20,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative p-2" id="about">
       <div className="relative isolate overflow-hidden rounded-3xl">
-        <Atmosphere {...scenes.hero} className="-z-10" flute={38} mode="drift" rise={0.6} seed={2} />
+        <Atmosphere {...scenes.hero} className="-z-10" flute={38} rise={0.6} seed={2} />
 
         <div className="mx-auto w-full max-w-[82rem] px-4 pt-28 md:px-8 md:pt-36 lg:px-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">

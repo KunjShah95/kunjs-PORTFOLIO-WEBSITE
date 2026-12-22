@@ -76,7 +76,7 @@ export function HeroReel({ items }: { items: readonly ReelItem[] }) {
         >
           {items.map((item) => (
             <TabsTrigger
-              className="relative -outline-offset-2 h-10 shrink-0 overflow-hidden rounded-lg px-3.5 text-body-sm text-text-primary/75 pressable hover:text-text-primary data-[state=active]:bg-surface/65 data-[state=active]:font-medium data-[state=active]:text-text-primary"
+              className="relative -outline-offset-2 h-10 shrink-0 overflow-hidden rounded-lg px-3.5 text-body-sm text-text-primary/75 dark:text-text-primary pressable hover:text-text-primary data-[state=active]:bg-surface/65 data-[state=active]:font-medium data-[state=active]:text-text-primary"
               key={item.slug}
               value={item.slug}
             >

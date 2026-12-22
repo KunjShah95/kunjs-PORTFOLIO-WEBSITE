@@ -93,7 +93,7 @@ export default function WritingPage() {
               className="group relative isolate flex min-h-[32rem] flex-col justify-between gap-10 overflow-hidden rounded-3xl p-5 md:min-h-[36rem] md:p-10"
               href={`/writing/${featured.slug}`}
             >
-              <Atmosphere {...scenes.hero} className="-z-10" flute={36} mode="drift" rise={0.2} seed={4} />
+              <Atmosphere {...scenes.hero} className="-z-10" flute={36} rise={0.2} seed={4} />
               <span className="flex max-w-2xl flex-col gap-4">
                 <span className="text-body-md text-text-primary/80">
                   <time dateTime={featured.date}>{essayDateLabel(featured.date)}</time>, {featured.readMinutes} min read

@@ -260,7 +260,7 @@ export default async function HomePage() {
       {/* --------------------------------------------------------- contact */}
       <section aria-labelledby="contact-title" className="mt-(--space-section) px-2 scroll-mt-20" id="contact">
         <div className="theme-ink relative isolate overflow-hidden rounded-3xl">
-          <Atmosphere {...scenes.close} className="-z-10" flute={38} mode="drift" rise={0.27} seed={9} />
+          <Atmosphere {...scenes.close} className="-z-10" flute={38} rise={0.27} seed={9} />
           <div aria-hidden="true" className="dusk-shade absolute inset-0 -z-10" />
           <div className="mx-auto flex min-h-[42rem] w-full max-w-[82rem] flex-col items-start gap-6 px-4 py-14 md:min-h-[50rem] md:px-8 md:py-20 lg:px-10">
             <h2

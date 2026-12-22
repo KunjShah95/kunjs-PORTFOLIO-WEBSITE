@@ -58,7 +58,7 @@ export default function HackathonsPage() {
           aria-labelledby="solo-finalist"
           className="relative isolate flex min-h-[26rem] flex-col items-start gap-5 overflow-hidden rounded-3xl p-5 md:min-h-[30rem] md:p-10"
         >
-          <Atmosphere {...scenes.hero} className="-z-10" flute={36} mode="drift" rise={0.36} seed={6} />
+          <Atmosphere {...scenes.hero} className="-z-10" flute={36} rise={0.36} seed={6} />
           <h2
             className="text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1] font-medium tracking-[-0.04em] text-balance text-text-primary"
             id="solo-finalist"

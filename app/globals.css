@@ -419,7 +419,7 @@ summary + p {
 }
 /* Keeps white text legible where the dusk panels brighten toward the sun. */
 .dusk-shade {
-  background: linear-gradient(to bottom, rgb(9 26 32 / 0.72) 0%, rgb(9 26 32 / 0.66) 74%, transparent 92%);
+  background: linear-gradient(to bottom, rgb(9 26 32 / 0.72) 0%, rgb(9 26 32 / 0.7) 82%, transparent 97%);
 }
 @media (min-width: 64rem) {
   .dusk-shade {

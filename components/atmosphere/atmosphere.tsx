@@ -2,23 +2,40 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
-import { drawFrame, type Palette } from "@/components/atmosphere/renderer";
+import { drawFrame, speed, type Palette } from "@/components/atmosphere/renderer";
 
 type Props = {
   light: Palette;
   dark: Palette;
   seed?: number;
-  /**
-   * `drift` keeps the mist moving while on screen (one per view). `still`
-   * draws a single frame and only comes alive while hovered.
-   */
-  mode?: "drift" | "still";
   flute?: number;
   rise?: number;
   className?: string;
 };
 
-const MAX_PIXELS = 2_000_000;
+/** Soft imagery: past these budgets the extra detail costs more than it shows. */
+const MAX_PIXELS = { fast: 1_600_000, slow: 500_000 };
+
+/* Landscapes are drawn one at a time, when the browser has nothing better to
+   do, so a page of them never holds up a scroll, a tap or the first paint. */
+const queue = new Set<() => void>();
+let queued = false;
+function whenIdle(job: () => void) {
+  queue.add(job);
+  if (queued) return;
+  queued = true;
+  const idle = window.requestIdleCallback ?? ((run: () => void) => window.setTimeout(run, 60));
+  const next = () => {
+    const [first] = queue;
+    if (first) {
+      queue.delete(first);
+      first();
+    }
+    queued = queue.size > 0;
+    if (queued) idle(next, { timeout: 500 });
+  };
+  idle(next, { timeout: 500 });
+}
 
 const backdrop = (p: Palette, rise: number) =>
   `linear-gradient(to top, ${p.near} 0%, ${p.far} ${rise * 70}%, ${p.horizon} ${rise * 100}%, ${p.sky} 100%)`;
@@ -27,8 +44,11 @@ const backdrop = (p: Palette, rise: number) =>
  * A landscape behind reeded glass. Purely decorative, so it is hidden from
  * assistive tech, and the CSS gradient under it is close enough that a
  * visitor without WebGL sees the same picture with less detail.
+ *
+ * It is a still: one frame, redrawn only when its size or the theme changes.
+ * The glass clearing under a mouse is the only thing that animates.
  */
-export function Atmosphere({ light, dark, seed = 1, mode = "still", flute = 34, rise = 0.46, className }: Props) {
+export function Atmosphere({ light, dark, seed = 1, flute = 34, rise = 0.46, className }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -42,29 +62,26 @@ export function Atmosphere({ light, dark, seed = 1, mode = "still", flute = 34, 
     let scale = 1;
     const target = { x: 0.7, y: 0.6, hover: 0 };
     const now = { x: 0.7, y: 0.6, hover: 0 };
-    let time = seed * 40;
     let last = 0;
     let raf = 0;
     let visible = false;
-    let shown = false;
+    let drawn = "";
     // The surface that listens is the panel, so hovering its content counts.
     const surface = root.parentElement ?? root;
+    const night = () => document.documentElement.dataset.theme === "dark";
 
     const draw = () => {
-      const night = document.documentElement.dataset.theme === "dark";
       const ok = drawFrame(canvas, scale, {
-        palette: night ? dark : light,
+        palette: night() ? dark : light,
         seed,
-        time,
         pointer: [now.x, now.y],
         hover: now.hover,
         flute,
         // A tall panel stacks its text further down, so the hills sit lower.
-        rise: canvas.width < canvas.height * 0.8 ? rise * 0.6 : rise,
+        rise: canvas.width < canvas.height * 0.8 ? rise * 0.5 : rise,
       });
-      if (ok === shown) return;
-      shown = ok;
       canvas.toggleAttribute("data-ready", ok);
+      return ok;
     };
 
     const settled = () =>
@@ -73,48 +90,48 @@ export function Atmosphere({ light, dark, seed = 1, mode = "still", flute = 34, 
 
     const tick = (t: number) => {
       raf = 0;
-      const idle = settled();
-      // The mist moves slowly enough that 30fps is indistinguishable, so
-      // full rate is spent only while the glass is answering the pointer.
-      if (idle && t - last < 32) {
-        raf = requestAnimationFrame(tick);
-        return;
-      }
       const dt = Math.min((t - last) / 1000, 0.05);
       last = t;
-      time += dt;
       const k = 1 - Math.exp(-dt * 7);
       now.x += (target.x - now.x) * k;
       now.y += (target.y - now.y) * k;
       now.hover += (target.hover - now.hover) * (1 - Math.exp(-dt * 5));
+      if (settled()) Object.assign(now, target);
       draw();
-      if (mode === "drift" || !settled() || target.hover > 0) run();
+      if (!settled()) run();
     };
-
     const run = () => {
-      if (!raf && visible && !document.hidden && !reduced.matches) raf = requestAnimationFrame(tick);
+      if (!raf && visible && drawn) raf = requestAnimationFrame(tick);
     };
     const stop = () => {
       cancelAnimationFrame(raf);
       raf = 0;
     };
 
-    // Sizing a canvas wipes it, so an off-screen panel keeps its old frame
-    // and is refitted when it comes back, right before it is drawn.
-    const fit = () => {
+    // Sizing a canvas wipes it, so it is only ever sized right before a draw.
+    const paint = () => {
       const { clientWidth, clientHeight } = root;
-      // Soft imagery: past 1.5x, or about two million pixels, the extra
-      // detail costs more than it shows.
-      const budget = Math.sqrt(MAX_PIXELS / Math.max(1, clientWidth * clientHeight));
-      scale = Math.min(window.devicePixelRatio || 1, 1.5, budget);
+      if (!visible || !clientWidth || !clientHeight) return;
+      const power = speed();
+      if (power === "none") return;
+      const budget = Math.sqrt(MAX_PIXELS[power] / (clientWidth * clientHeight));
+      scale = Math.min(window.devicePixelRatio || 1, power === "slow" ? 1 : 1.5, budget);
       const w = Math.round(clientWidth * scale);
       const h = Math.round(clientHeight * scale);
+      const wanted = `${w}x${h}${night()}`;
+      if (wanted === drawn) return;
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
       }
-      draw();
+      const first = !drawn;
+      drawn = draw() ? wanted : "";
+      if (first && drawn && power === "fast" && fine.matches && !reduced.matches) {
+        surface.addEventListener("pointermove", onMove);
+        surface.addEventListener("pointerleave", onLeave);
+      }
     };
+    const request = () => whenIdle(paint);
 
     const onMove = (e: PointerEvent) => {
       const box = root.getBoundingClientRect();
@@ -125,44 +142,39 @@ export function Atmosphere({ light, dark, seed = 1, mode = "still", flute = 34, 
         now.y = target.y;
       }
       target.hover = 1;
+      if (!raf) last = performance.now();
       run();
     };
     const onLeave = () => {
       target.hover = 0;
+      if (!raf) last = performance.now();
       run();
     };
-    const onVisibility = () => (document.hidden ? stop() : run());
 
-    const sizes = new ResizeObserver(() => visible && fit());
+    const sizes = new ResizeObserver(() => visible && request());
     sizes.observe(root);
     const seen = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
-        if (!visible) return stop();
-        fit();
-        if (mode === "drift") run();
+        if (visible) request();
+        else stop();
       },
-      { rootMargin: "160px" },
+      { rootMargin: "400px" },
     );
     seen.observe(root);
-    const theme = new MutationObserver(() => visible && draw());
+    const theme = new MutationObserver(() => visible && paint());
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    document.addEventListener("visibilitychange", onVisibility);
-    if (fine.matches && !reduced.matches) {
-      surface.addEventListener("pointermove", onMove);
-      surface.addEventListener("pointerleave", onLeave);
-    }
 
     return () => {
       stop();
+      queue.delete(paint);
       sizes.disconnect();
       seen.disconnect();
       theme.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
       surface.removeEventListener("pointermove", onMove);
       surface.removeEventListener("pointerleave", onLeave);
     };
-  }, [dark, flute, light, mode, rise, seed]);
+  }, [dark, flute, light, rise, seed]);
 
   return (
     <div
