@@ -337,7 +337,7 @@ export function ContributionGraph({
               <span
                 aria-hidden="true"
                 className={cn(
-                  "block size-3 rounded-[3px] transition-transform duration-150",
+                  "block size-3 rounded-lg transition-transform duration-150",
                   hoverLevel === level && "scale-125",
                 )}
                 data-level={level}
@@ -395,7 +395,7 @@ function WeekdayBars({ byWeekday, peak }: { byWeekday: number[]; peak: number })
       <div aria-hidden="true" className="flex items-end gap-1 h-6">
         {byWeekday.map((value, i) => (
           <span
-            className="w-2 rounded-[2px] transition-[height] duration-500"
+            className="w-2 rounded-md transition-[height] duration-500"
             key={WEEKDAYS[i]}
             style={{
               height: `${peak > 0 ? Math.max(12, (value / peak) * 100) : 12}%`,
@@ -451,7 +451,7 @@ function Tooltip({
         transform: row < 2 ? `translate(${align}, 6px)` : `translate(${align}, calc(-100% - 6px))`,
       }}
     >
-      <span className="font-body-sm text-[12px] font-semibold text-surface-card" data-numeric>
+      <span className="font-body-sm text-[12px] font-medium text-surface-card" data-numeric>
         {count === 0 ? "No contributions" : plural(count, "contribution")}
       </span>
       <span className="font-label-meta text-[11px] text-surface-card/70 ml-2">

@@ -50,18 +50,6 @@ export const site = {
   },
 } as const;
 
-/**
- * Bottom tab bar. Capped at five entries so it stays legible on a 375px
- * phone — the remaining sections live in the header index menu.
- */
-export const navItems = [
-  { href: "/", label: "Home", icon: "cottage" },
-  { href: "/projects", label: "Projects", icon: "code_blocks" },
-  { href: "/writing", label: "Writing", icon: "edit_note" },
-  { href: "/experience", label: "Experience", icon: "verified" },
-  { href: "/contact", label: "Contact", icon: "mail" },
-] as const satisfies readonly { href: string; label: string; icon: IconName }[];
-
 /** Full site index, surfaced in the header dropdown and the home footer. */
 export const indexItems = [
   {

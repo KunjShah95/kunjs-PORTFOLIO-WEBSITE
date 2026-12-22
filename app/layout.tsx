@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ClickTracker } from "@/components/analytics/click-tracker";
 import { EngagementTracker } from "@/components/analytics/engagement-tracker";
-import { BottomNav } from "@/components/shell/bottom-nav";
 import { LazyCommandPalette } from "@/components/shell/lazy-command-palette";
 import { SiteFooter } from "@/components/shell/site-footer";
 import { SiteHeader } from "@/components/shell/site-header";
@@ -15,21 +14,25 @@ import { ORIGIN } from "@/lib/routes";
 import { githubClaimFloorsLabel, publicMergedLabel, site, systemCounts } from "@/lib/site-data";
 import "./globals.css";
 
-/* IBM Plex for everything: Sans for reading, Mono for data (dates,
-   numbers, repo paths). An engineering face, chosen over the Geist +
-   italic-serif pairing that every generated landing page now ships with. */
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+/* Overused Grotesk (via uncut.wtf) for everything read, Commit Mono (via
+   freefaces.gallery) for code and repo paths. Both are SIL OFL; the licences
+   sit beside the files in app/fonts. */
+const sans = localFont({
+  src: [
+    { path: "./fonts/overused-grotesk-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/overused-grotesk-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/overused-grotesk-latin-600-normal.woff2", weight: "600" },
+  ],
   variable: "--font-sans",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: "./fonts/commit-mono-latin-400-normal.woff2",
+  weight: "400",
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -103,7 +106,7 @@ export const metadata: Metadata = {
     // `metadataBase` alone is not applied to images by every consumer.
     images: [
       {
-        url: `${ORIGIN}/og-image-v3.png`,
+        url: `${ORIGIN}/og-image-v4.png`,
         width: 1200,
         height: 630,
         alt: `${site.name} | ${site.role}`,
@@ -116,7 +119,7 @@ export const metadata: Metadata = {
     title: `${site.name} | ${site.role} in Ahmedabad, India`,
     description:
       "Production AI systems: autonomous agents, RAG pipelines, edge computer vision, and full-stack AI apps.",
-    images: [`${ORIGIN}/og-image-v3.png`],
+    images: [`${ORIGIN}/og-image-v4.png`],
   },
   robots: {
     index: true,
@@ -135,8 +138,8 @@ export const viewport: Viewport = {
   // Two entries so the browser/OS chrome follows the theme. The light value
   // matches --color-surface; the dark value matches the dark surface token.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0c0b" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f10" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -152,13 +155,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // `data-theme` is seeded dark — the first-visit default — so server
+    // `data-theme` is seeded light, the first-visit default, so server
     // HTML is self-consistent; the inline script below applies a stored
-    // light choice before the first paint, so there is no flash either way.
+    // dark choice before the first paint, so there is no flash either way.
     //
     // `suppressHydrationWarning` covers that script. It mutates <html> during
     // parsing, so by the time React hydrates, the DOM attribute holds the
-    // visitor's real theme while the RSC payload still says "dark" — a
+    // visitor's real theme while the RSC payload still says "light" — a
     // disagreement on the root element, which React reports as error #418
     // ("the server rendered HTML didn't match the client"). The flag tells
     // React to keep the DOM and discard its own output here, so the pre-paint
@@ -173,7 +176,7 @@ export default function RootLayout({
     <html
       className={`${sans.variable} ${mono.variable}`}
       data-scroll-behavior="smooth"
-      data-theme="dark"
+      data-theme="light"
       lang="en"
       suppressHydrationWarning
     >
@@ -202,7 +205,6 @@ export default function RootLayout({
           <SiteHeader />
           {children}
           <SiteFooter />
-          <BottomNav />
           {/* ⌘K search. Mounted last so its trigger sits above the header row.
               Deferred until first use: it is reachable only by keyboard or the
               header button, so keeping it out of the first-load bundle is free. */}

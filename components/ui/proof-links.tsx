@@ -23,7 +23,7 @@ export function ProofLinks({
   githubHint?: string;
 }) {
   const linkClass =
-    "inline-flex items-center gap-1.5 min-h-11 -my-1 py-1 font-body-sm text-body-sm font-medium text-text-primary transition-colors hover:text-text-secondary";
+    "inline-flex items-center gap-1.5 min-h-11 -my-1 py-1 font-body-sm text-body-sm font-medium text-text-primary transition-colors ";
 
   return (
     <div className={cn("flex flex-wrap items-center gap-x-5 gap-y-2", className)}>
@@ -35,7 +35,7 @@ export function ProofLinks({
         rel="noopener"
         target="_blank"
       >
-        <Icon className="text-text-muted" name="download" size={15} />
+        <Icon className="opacity-70" name="download" size={15} />
         <span className="link-dots">
           Resume (PDF)
         </span>
@@ -48,12 +48,12 @@ export function ProofLinks({
         rel="noopener noreferrer"
         target="_blank"
       >
-        <Icon className="text-text-muted" name="code_blocks" size={15} />
+        <Icon className="opacity-70" name="code_blocks" size={15} />
         <span className="link-dots">
           GitHub
         </span>
         {githubHint ? (
-          <span className="font-normal text-text-muted">{githubHint}</span>
+          <span className="font-normal">{githubHint}</span>
         ) : null}
       </a>
     </div>

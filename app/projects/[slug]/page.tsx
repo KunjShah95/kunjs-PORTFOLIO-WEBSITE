@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { PageShell } from "@/components/shell/page-shell";
-import { DemoVideo } from "@/components/projects/demo-video";
+import { hasPicture, ProjectMedia } from "@/components/projects/project-media";
 import { DeepDive } from "@/components/projects/deep-dive";
-import { TracingBeam } from "@/components/projects/tracing-beam";
 import { AgentTrace } from "@/components/home/agent-trace";
 import { Icon } from "@/components/icon";
-import { Reveal } from "@/components/primitives/Reveal";
 import { CopyEmailRow } from "@/components/ui/copy-email";
 import { ProofLinks } from "@/components/ui/proof-links";
 import { CtaBand, StatStrip, buttonStyles } from "@/components/ui/blocks";
@@ -118,7 +115,6 @@ export default async function ProjectCaseStudyPage(
 
   return (
     <PageShell>
-      <TracingBeam />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "" },
@@ -172,30 +168,31 @@ export default async function ProjectCaseStudyPage(
 
       <div className="stack-page">
         {/* ----------------------------------------------------------- intro */}
-        <Reveal aria-labelledby="case-study-title" as="section" className="flex flex-col gap-4 md:gap-5 pt-space-xs max-w-3xl" y={12}>
-          <Link
-            className="group -my-3 py-3 inline-flex w-fit items-center gap-1.5 font-body-sm text-body-sm text-text-muted hover:text-text-primary transition-colors"
-            href="/projects"
-          >
-            <Icon
-              className="rotate-180 transition-transform duration-300 group-hover:-translate-x-0.5"
-              name="arrow_forward"
-              size={14}
-            />
-            All projects
-          </Link>
-          <p className="font-body-sm text-body-sm text-text-muted">
-            {project.category}
-            <span className="mx-1.5 text-border-dotted">/</span>
-            {project.status}
-          </p>
-          <h1
-            className="font-headline-xl-mobile text-headline-xl-mobile text-text-primary tracking-tight"
-            id="case-study-title"
-          >
-            {project.title}
-          </h1>
-          <p className="font-body-lg text-body-lg text-text-secondary max-w-[60ch]">
+        <section aria-labelledby="case-study-title" className="grid gap-x-10 gap-y-7 lg:grid-cols-12 lg:items-end">
+          <div className="flex flex-col items-start gap-5 lg:col-span-6">
+            <Link
+              className="group -my-3 inline-flex w-fit items-center gap-1.5 py-3 text-body-sm text-text-muted transition-colors duration-150 hover:text-text-primary"
+              href="/projects"
+            >
+              <Icon
+                className="rotate-180 transition-transform duration-200 group-hover:-translate-x-0.5"
+                name="arrow_forward"
+                size={14}
+              />
+              All projects
+            </Link>
+            <h1
+              className="settle text-[clamp(2.75rem,1.5rem+4.6vw,5.5rem)] leading-[0.98] font-medium tracking-[-0.045em] text-balance text-text-primary"
+              id="case-study-title"
+            >
+              {project.title}
+            </h1>
+            <p className="text-body-md text-text-muted">
+              {project.category}, {project.status}
+            </p>
+          </div>
+          <div className="flex flex-col gap-5 lg:col-span-6">
+          <p className="max-w-[60ch] text-body-lg text-text-secondary">
             {project.description}
           </p>
           {/* Everything a visitor needs in the first ten seconds: the live
@@ -260,20 +257,15 @@ export default async function ProjectCaseStudyPage(
               </Link>
             </div>
           </div>
-        </Reveal>
+          </div>
+        </section>
 
-        {project.video && (
-          <ViewTransition default="none" name={`project-media-${project.slug}`} share="morph">
-            <DemoVideo src={project.video} title={project.title} />
-          </ViewTransition>
-        )}
+        {hasPicture(project) && <ProjectMedia large project={project} />}
 
-        {/* Walkcast has no recording; its lead visual is the replay artifact
-            itself — a failed run checked step by step against the app's
-            records. Bare, because the page around it already carries the
-            Walkcast Lab results link in prose. */}
+        {/* A failed Walkcast run, checked step by step against the app's own
+            records: the thing the product does, not a picture of it. */}
         {project.slug === "walkcast" && (
-          <div className="relative overflow-hidden rounded-2xl border border-border-hairline bg-surface-container p-3 sm:p-6">
+          <div className="rounded-3xl bg-surface-container p-3 sm:p-10">
             <AgentTrace bare className="relative mx-auto max-w-[620px]" />
           </div>
         )}
@@ -281,13 +273,15 @@ export default async function ProjectCaseStudyPage(
         <StatStrip items={project.metrics} tone="plain" />
 
         {/* ------------------------------------------------------ narrative */}
-        {sections.map((section) => (
-          <PageSection key={section.title} title={section.title}>
-            <p className="font-body-lg text-body-lg text-text-secondary max-w-[58ch]">
-              {section.body}
-            </p>
-          </PageSection>
-        ))}
+        <div className="flex flex-col gap-14 md:gap-20">
+          {sections.map((section) => (
+            <PageSection key={section.title} title={section.title}>
+              <p className="max-w-[62ch] text-[clamp(1.125rem,1.05rem+0.3vw,1.3125rem)] leading-[1.6] text-pretty text-text-secondary">
+                {section.body}
+              </p>
+            </PageSection>
+          ))}
+        </div>
 
         {project.deepDive && <DeepDive data={project.deepDive} github={project.github} />}
 
@@ -336,10 +330,10 @@ export default async function ProjectCaseStudyPage(
                     data-track-from={project.slug}
                     href={`/writing/${essay.slug}`}
                   >
-                    <span className="font-label-meta text-label-meta text-text-muted">
-                      {essayDateLabel(essay.date)} · {essay.readMinutes} min read
+                    <span className="text-body-sm text-text-muted">
+                      {essayDateLabel(essay.date)}, {essay.readMinutes} min read
                     </span>
-                    <span className="font-headline-md text-headline-md text-text-primary transition-transform duration-300 group-hover:translate-x-1">
+                    <span className="font-headline-md text-headline-md text-text-primary underline decoration-transparent underline-offset-4 transition-colors duration-150 group-hover:decoration-current">
                       {essay.title}
                     </span>
                   </Link>

@@ -1,4 +1,7 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { lookFor } from "@/components/atmosphere/palettes";
 import { projectBySlug, projects, site } from "@/lib/site-data";
 
 /** One static PNG per case study, rendered at build time. */
@@ -7,16 +10,15 @@ export function generateStaticParams() {
 }
 
 /**
- * Per-project share card: the project name and its key result on the same
- * near-black ground as the site's dark theme, with the one accent as a
- * rule. Every case study used to share the generic site-wide card, so a
- * link to Walkcast, OnRamp or BenchMax previewed identically — and told
- * the reader nothing about what the work was or what it measured.
+ * Per-project share card: the project's name and lead result on its own
+ * light, with the product window running off the bottom edge. Projects
+ * without a recording show their measurements in the window's place.
  */
-
 export const alt = "Case study share card";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const INK = "#0e1416";
 
 export default async function Image({
   params,
@@ -25,7 +27,12 @@ export default async function Image({
 }) {
   const { slug } = await params;
   const project = projectBySlug(slug);
-  const lead = project?.metrics[0];
+  const { light } = lookFor(slug);
+  const root = process.cwd();
+  const font = await readFile(join(root, "app/fonts/overused-grotesk-latin-500-normal.woff"));
+  const poster = project?.video
+    ? `data:image/jpeg;base64,${(await readFile(join(root, "public", `${project.video}.jpg`))).toString("base64")}`
+    : null;
 
   return new ImageResponse(
     (
@@ -34,67 +41,87 @@ export default async function Image({
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          backgroundColor: "#0a0a0a",
-          color: "#f2f1ec",
-          padding: "64px 72px",
-          fontFamily: "sans-serif",
+          position: "relative",
+          backgroundImage: `linear-gradient(to bottom, ${light.sky} 0%, ${light.horizon} 58%, ${light.far} 82%, ${light.near} 118%)`,
+          color: INK,
+          fontFamily: "Grotesk",
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div
+        <div style={{ display: "flex", flexDirection: "column", padding: "60px 64px", width: 640 }}>
+          <span style={{ fontSize: 28, display: "flex" }}>{site.name}</span>
+          <span
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 16,
-              fontSize: 22,
-              letterSpacing: 3,
-              color: "#c4b5fd",
-              textTransform: "uppercase",
-            }}
-          >
-            <div
-              style={{ width: 44, height: 4, backgroundColor: "#8b5cf6", display: "flex" }}
-            />
-            {project ? `${project.category} · Case study` : "Case study"}
-          </div>
-          <div
-            style={{
-              fontSize: 92,
-              fontWeight: 700,
-              letterSpacing: -2,
-              lineHeight: 1.02,
+              marginTop: 84,
+              fontSize: (project?.title.length ?? 0) > 14 ? 64 : 100,
+              letterSpacing: (project?.title.length ?? 0) > 14 ? -2.5 : -4.5,
+              lineHeight: 1,
               display: "flex",
             }}
           >
-            {project?.title ?? "Project"}
-          </div>
-          {lead && (
-            <div style={{ display: "flex", alignItems: "baseline", gap: 18 }}>
-              <span style={{ fontSize: 64, fontWeight: 700, color: "#c4b5fd", display: "flex" }}>
-                {lead.value}
-              </span>
-              <span style={{ fontSize: 30, color: "#b4b2aa", display: "flex" }}>{lead.label}</span>
+            {project?.title ?? site.name}
+          </span>
+          <span style={{ marginTop: 28, fontSize: 30, lineHeight: 1.35, display: "flex" }}>
+            {project?.summary}
+          </span>
+        </div>
+        {poster ? (
+          <div
+            style={{
+              position: "absolute",
+              left: 700,
+              top: 120,
+              width: 860,
+              display: "flex",
+              flexDirection: "column",
+              borderRadius: 18,
+              overflow: "hidden",
+              backgroundColor: "#ffffff",
+            }}
+          >
+            <div style={{ height: 38, display: "flex", alignItems: "center", paddingLeft: 18 }}>
+              {[0, 1, 2].map((dot) => (
+                <div
+                  key={dot}
+                  style={{ width: 11, height: 11, borderRadius: 6, marginRight: 8, backgroundColor: "#dde4e4" }}
+                />
+              ))}
             </div>
-          )}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: "1px solid #2c2c29",
-            paddingTop: 28,
-            fontSize: 24,
-            color: "#8f8d85",
-          }}
-        >
-          <span style={{ display: "flex" }}>{site.name}</span>
-          <span style={{ display: "flex" }}>kunjshah.in/projects/{slug}</span>
-        </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img alt="" height={538} src={poster} width={860} />
+          </div>
+        ) : (
+          <div
+            style={{
+              position: "absolute",
+              left: 700,
+              bottom: 0,
+              width: 440,
+              display: "flex",
+              flexDirection: "column",
+              padding: "14px 34px 30px",
+              borderTopLeftRadius: 18,
+              borderTopRightRadius: 18,
+              backgroundColor: "#ffffff",
+            }}
+          >
+            {project?.metrics.map((metric, i) => (
+              <div
+                key={metric.label}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  padding: "20px 0",
+                  borderTop: i === 0 ? "none" : "1px solid #e3e8e8",
+                }}
+              >
+                <span style={{ fontSize: 58, letterSpacing: -2.5, lineHeight: 1.05, display: "flex" }}>{metric.value}</span>
+                <span style={{ marginTop: 6, fontSize: 24, color: "#445055", display: "flex" }}>{metric.label}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     ),
-    { ...size },
+    { ...size, fonts: [{ name: "Grotesk", data: font, weight: 500, style: "normal" }] },
   );
 }

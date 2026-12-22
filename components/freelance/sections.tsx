@@ -72,7 +72,7 @@ export function FreelanceServices() {
               </p>
               <h3
                 className={cn(
-                  "font-semibold tracking-[-0.025em] text-text-primary text-balance",
+                  "font-medium tracking-[-0.025em] text-text-primary text-balance",
                   i === 0 ? "text-[clamp(1.75rem,1.4rem+1.4vw,2.5rem)] leading-[1.05] tracking-[-0.035em]" : "text-[1.25rem] leading-[1.2]",
                 )}
               >
@@ -82,7 +82,7 @@ export function FreelanceServices() {
                 {service.deliverable}
               </p>
               <p className="mt-auto pt-4 border-t border-border-hairline flex gap-2.5 font-body-sm text-body-sm text-text-primary">
-                <span className="mt-[3px] text-signal-ink">
+                <span className="mt-[3px] text-accent-emerald-ink">
                   <Check />
                 </span>
                 {service.proof}
@@ -134,7 +134,7 @@ export function FreelanceProcess() {
               <span>{step.number}</span>
               <span>{step.meta}</span>
             </span>
-            <h3 className="mt-6 text-[1.25rem] font-semibold tracking-[-0.02em] text-text-primary">
+            <h3 className="mt-6 text-[1.25rem] font-medium tracking-[-0.02em] text-text-primary">
               {step.title}
             </h3>
             <p className="font-body-md text-body-md text-text-secondary">{step.body}</p>
@@ -217,12 +217,12 @@ export function FreelanceProof() {
             delay={i * 0.06}
             key={item.claim}
           >
-            <h3 className="text-[1.25rem] leading-tight font-semibold tracking-[-0.02em] text-text-primary">
+            <h3 className="text-[1.25rem] leading-tight font-medium tracking-[-0.02em] text-text-primary">
               {item.claim}
             </h3>
             <p className="font-body-md text-body-md text-text-secondary">{item.detail}</p>
             <Link
-              className={cn(buttonStyles.link, "mt-auto")}
+              className={cn(buttonStyles.link, "mt-auto self-start")}
               data-track="Verification Link Clicked"
               data-track-from={item.claim}
               href={item.href}
@@ -297,13 +297,13 @@ export function FreelancePricing() {
             <span className="flex items-center justify-between gap-2">
               <span className="font-body-md text-body-md font-medium text-text-primary">{tier.name}</span>
               {tier.featured && (
-                <span className="eyebrow rounded-[3px] bg-signal px-2 py-0.5 text-[#0d0d0c]">
+                <span className="eyebrow rounded-lg bg-text-primary/12 px-2 py-0.5 text-text-primary">
                   Full build
                 </span>
               )}
             </span>
             <span
-              className="text-[2rem] leading-none font-semibold tracking-[-0.04em] text-text-primary"
+              className="text-[2rem] leading-none font-medium tracking-[-0.04em] text-text-primary"
               data-numeric
             >
               {tier.price}
@@ -328,7 +328,7 @@ export function FreelancePricing() {
         <ul className="flex flex-wrap gap-x-6 gap-y-2 font-body-sm text-body-sm text-text-secondary">
           {pricingIncludes.map((line) => (
             <li className="flex items-center gap-1.5" key={line}>
-              <span className="text-signal-ink">
+              <span className="text-accent-emerald-ink">
                 <Check />
               </span>
               {line}
@@ -352,7 +352,7 @@ export function FreelanceFaq() {
   return (
     <section aria-labelledby="faq-title" className="grid gap-10 lg:grid-cols-12 scroll-mt-24" id="faq">
       <div className="lg:col-span-4">
-        <SectionHead id="faq-title" title="Fair questions.">
+        <SectionHead id="faq-title" stacked title="Fair questions.">
           The things clients ask before sending the first message.
         </SectionHead>
       </div>

@@ -140,7 +140,7 @@ export function ServiceLanding({ page }: { page: ResolvedServicePage }) {
             {page.tiers.map((tier) => (
               <li className="flex flex-col gap-2 p-5 md:p-6 rounded-2xl bg-surface-card border border-border-hairline" key={tier.name}>
                 <span className="font-body-md text-body-md font-medium text-text-primary">{tier.name}</span>
-                <span className="text-[clamp(1.75rem,1.4rem+1.2vw,2.25rem)] leading-none font-semibold tracking-[-0.03em] text-text-primary" data-numeric>
+                <span className="text-[clamp(1.75rem,1.4rem+1.2vw,2.25rem)] leading-none font-medium tracking-[-0.03em] text-text-primary" data-numeric>
                   {tier.price}
                 </span>
                 <span className="font-body-sm text-body-sm text-text-secondary">{tier.body}</span>

@@ -47,7 +47,7 @@ export default function ContactPage() {
             block is the other door: the resume and a direct line, before
             the inquiry form asks anyone for project details. */}
         <Reveal
-          className="mx-auto w-full max-w-3xl flex flex-col gap-4 rounded-2xl border border-border-hairline bg-surface-card p-5 md:p-6 sm:flex-row sm:items-center sm:justify-between"
+          className="flex w-full flex-col gap-5 rounded-2xl bg-surface-container p-5 md:p-8 sm:flex-row sm:items-center sm:justify-between"
           delay={0.1}
         >
           <div className="flex min-w-0 flex-col gap-1.5">
@@ -62,7 +62,7 @@ export default function ContactPage() {
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
-              className={`${buttonStyles.primary} group h-12`}
+              className={`${buttonStyles.primary}`}
               data-track="Resume Clicked"
               data-track-from="contact-hiring"
               href="/kunjshah_cv.pdf"
@@ -72,7 +72,7 @@ export default function ContactPage() {
               <Icon name="download" size={15} />
               View resume
             </a>
-            <a className={buttonStyles.secondary + " h-12"} href={`mailto:${site.email}`}>
+            <a className={buttonStyles.secondary } href={`mailto:${site.email}`}>
               Email me
             </a>
           </div>
@@ -84,7 +84,7 @@ export default function ContactPage() {
             second door: some people want to write before they talk. */}
         {bookingEnabled && bookingUrl && (
           <Reveal
-            className="mx-auto w-full max-w-3xl flex flex-col gap-4 rounded-2xl border border-border-hairline bg-surface-card p-5 md:p-6 sm:flex-row sm:items-center sm:justify-between"
+            className="flex w-full flex-col gap-5 rounded-2xl bg-surface-container p-5 md:p-8 sm:flex-row sm:items-center sm:justify-between"
             delay={0.15}
           >
             <div className="flex min-w-0 flex-col gap-1.5">
@@ -95,7 +95,7 @@ export default function ContactPage() {
               <span className="font-body-sm text-body-sm text-text-secondary">{bookingNote}</span>
             </div>
             <a
-              className={`${buttonStyles.primary} h-12 shrink-0`}
+              className={`${buttonStyles.primary} shrink-0`}
               data-track="Booking CTA Clicked"
               data-track-from="contact"
               href={bookingUrl}
@@ -111,7 +111,7 @@ export default function ContactPage() {
         {/* ----------------------------------------------- the direct lines */}
         {/* Email, call and WhatsApp, whichever the visitor prefers. The form
             below stays for anyone who would rather write first. */}
-        <Reveal className="mx-auto w-full max-w-3xl" delay={0.2}>
+        <Reveal className="w-full" delay={0.2}>
           <DirectLines />
         </Reveal>
         </div>
@@ -120,7 +120,7 @@ export default function ContactPage() {
         <ContactBody />
 
         <PageSection meta="What clients ask before sending the first message." title="Fair questions.">
-          <div className="mx-auto w-full max-w-3xl border-t border-border-hairline">
+          <div className="border-t border-border-hairline">
             {clientFaqs.map((faq) => (
               <details className="group border-b border-border-hairline" key={faq.question}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-body-lg text-body-lg font-medium text-text-primary [&::-webkit-details-marker]:hidden">
@@ -140,7 +140,7 @@ export default function ContactPage() {
           </div>
           {/* Short third-person facts, kept on the page because the FAQPage
               schema above lists them and schema must match visible text. */}
-          <dl className="mx-auto w-full max-w-3xl grid gap-5 pt-6 sm:grid-cols-2">
+          <dl className="grid gap-5 pt-6 sm:grid-cols-2">
             {hiringFaqs.map((item) => (
               <div className="flex flex-col gap-1" key={item.question}>
                 <dt className="eyebrow text-text-muted">{item.question}</dt>
@@ -159,10 +159,10 @@ export default function ContactPage() {
                 <>
                   <span className="flex items-center gap-2.5 min-w-0">
                     <span className="min-w-0">
-                      <span className="font-headline-md text-headline-md text-[14px] text-text-primary block truncate">
+                      <span className="text-body-md font-medium text-text-primary block truncate">
                         {channel.label}
                       </span>
-                      <span className="font-label-meta text-label-meta text-[11px] text-text-muted block truncate">
+                      <span className="text-body-sm text-text-muted block truncate">
                         {channel.handle}
                       </span>
                     </span>

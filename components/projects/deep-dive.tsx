@@ -14,7 +14,7 @@ export function DeepDive({ data, github }: { data: DeepDiveData; github?: string
   return (
     <>
       {data.architecture && data.architecture.length > 0 && (
-        <PageSection meta="Each stage feeds the next." title="Architecture">
+        <PageSection layout="stacked" meta="Each stage feeds the next." title="Architecture">
           {/* A flow diagram in HTML rather than an image: it reflows to a
               vertical stack on phones, stays selectable, and reads correctly
               to a screen reader as an ordered list. */}
@@ -127,7 +127,7 @@ export function DeepDive({ data, github }: { data: DeepDiveData; github?: string
           }
           title="Reproduce it"
         >
-          <pre className="overflow-x-auto rounded-2xl border border-border-hairline bg-surface-container p-4 md:p-5 font-mono text-[13px] leading-relaxed text-text-primary">
+          <pre aria-label="Commands to reproduce" role="region" tabIndex={0} className="overflow-x-auto rounded-2xl border border-border-hairline bg-surface-container p-4 md:p-5 font-mono text-[13px] leading-relaxed text-text-primary">
             <code>
               {github ? `git clone ${github}\n` : ""}
               {data.reproduce.commands.join("\n")}

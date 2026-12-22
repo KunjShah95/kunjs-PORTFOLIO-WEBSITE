@@ -14,7 +14,7 @@ const STORAGE_KEY = "theme";
  * exists to prevent. Dependency-free and wrapped in try/catch so a
  * storage-blocked browser still ends up with a theme.
  */
-export const themeScript = `(function(){try{var t=localStorage.getItem('${STORAGE_KEY}');if(t!=='light'&&t!=='dark'){t='dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+export const themeScript = `(function(){try{var t=localStorage.getItem('${STORAGE_KEY}');if(t!=='light'&&t!=='dark'){t='light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
 
 /**
  * Light / dark switch.
@@ -27,11 +27,9 @@ export const themeScript = `(function(){try{var t=localStorage.getItem('${STORAG
  */
 export function ThemeToggle({ className }: { className?: string }) {
   /**
-   * Dark-first default: with no stored choice the pre-paint script has
-   * already applied dark, whatever the OS prefers, and light remains the
-   * toggle's other state. Deliberately no OS listener — following the OS
-   * would quietly undo the default the first time someone flipped their
-   * system theme mid-session.
+   * Light-first default, whatever the OS prefers: it is the theme the site is
+   * art-directed in. Deliberately no OS listener, so a system change
+   * mid-session never undoes what the visitor is looking at.
    */
 
   function toggle(event: React.MouseEvent<HTMLButtonElement>) {
@@ -65,7 +63,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       aria-label="Switch between light and dark theme"
-      className={`w-10 h-10 shrink-0 rounded-full bg-surface-card text-text-primary border border-border-hairline flex items-center justify-center hover:bg-surface-subtle active:scale-95 transition-colors ${className ?? ""}`}
+      className={`w-10 h-10 shrink-0 rounded-lg text-text-secondary hover:text-text-primary hover:bg-text-primary/5 flex items-center justify-center pressable ${className ?? ""}`}
       onClick={toggle}
       type="button"
     >

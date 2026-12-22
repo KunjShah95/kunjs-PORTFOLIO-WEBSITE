@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Atmosphere } from "@/components/atmosphere/atmosphere";
+import { scenes } from "@/components/atmosphere/palettes";
 import { PageShell } from "@/components/shell/page-shell";
 import { Icon } from "@/components/icon";
 import { PageIntro, PageSection } from "@/components/ui/page-intro";
 import { SubPageFooter } from "@/components/ui/sub-page-footer";
-import { SectionLabel } from "@/components/ui/primitives";
 import { CtaBand, StatStrip, buttonStyles } from "@/components/ui/blocks";
-import { Reveal } from "@/components/primitives/Reveal";
 import { cn } from "@/lib/cn";
 import { hackathons } from "@/lib/site-data";
 import { pageMeta } from "@/lib/seo";
@@ -40,16 +40,11 @@ export default function HackathonsPage() {
           })}
         />
         <PageIntro
-          title="Ten hackathons, four finals."
           lead="48-hour builds against a deadline. The fastest way I know to find out whether an idea works."
-        >
-          <span className="inline-flex items-center gap-1 font-body-sm text-body-sm text-accent-emerald-ink font-medium">
-            <Icon name="badge" size={14} />
-            {finals.length} Finals
-          </span>
-        </PageIntro>
+          title="Ten hackathons, four finals."
+        />
 
-        <div className="flex flex-col gap-3 md:gap-4">
+        <div className="flex flex-col gap-14 md:gap-20">
           <StatStrip
             items={[
               { value: String(hackathons.length), label: "Entered" },
@@ -59,34 +54,23 @@ export default function HackathonsPage() {
           />
 
         {/* -------------------------------------------------- highlight: solo win */}
-        <Reveal aria-labelledby="solo-finalist" as="section" className="relative overflow-hidden bg-primary text-on-primary rounded-2xl p-space-lg md:p-10 flex flex-col gap-space-sm md:gap-4">
-          <SectionLabel className="block" tone="emerald">
-            Solo Finalist
-          </SectionLabel>
+        <section
+          aria-labelledby="solo-finalist"
+          className="relative isolate flex min-h-[26rem] flex-col items-start gap-5 overflow-hidden rounded-3xl p-5 md:min-h-[30rem] md:p-10"
+        >
+          <Atmosphere {...scenes.hero} className="-z-10" flute={36} mode="drift" rise={0.36} seed={6} />
           <h2
-            className="relative font-headline-xl-mobile text-headline-xl-mobile text-on-primary tracking-tight"
+            className="text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1] font-medium tracking-[-0.04em] text-balance text-text-primary"
             id="solo-finalist"
           >
-            Autonomous Hacks 2026
+            Solo finalist, Autonomous Hacks 2026
           </h2>
-          <p className="relative font-body-md text-body-md text-on-primary-container leading-relaxed max-w-2xl">
+          <p className="max-w-[54ch] text-body-lg text-text-primary/85">
             Selected out of 2000+ teams in the online round, and from 300+ teams
             in the offline final. Built an autonomous AI system end-to-end in 48
             hours, alone.
           </p>
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {["2000+ teams online", "300+ offline", "Solo", "48 hours"].map(
-              (item) => (
-                <span
-                  className="px-2 py-0.5 rounded-[3px] bg-on-primary/15 font-body-sm text-body-sm text-on-primary"
-                  key={item}
-                >
-                  {item}
-                </span>
-              ),
-            )}
-          </div>
-        </Reveal>
+        </section>
         </div>
 
         {/* -------------------------------------------------------------- all */}
@@ -115,7 +99,7 @@ export default function HackathonsPage() {
                         </div>
                         <span
                           className={cn(
-                            "px-2 py-0.5 rounded-[3px] font-label-badge text-label-badge shrink-0",
+                            "px-2 py-0.5 rounded-lg font-label-badge text-label-badge shrink-0",
                             isFinal
                               ? "bg-accent-emerald/15 text-accent-emerald-ink"
                               : "bg-surface-subtle text-text-secondary",

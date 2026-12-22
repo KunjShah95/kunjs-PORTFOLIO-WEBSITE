@@ -98,26 +98,25 @@ export default function AboutPage() {
         <PageIntro
           title="I build the half of an AI product that has to keep working."
           lead="I'm Kunj Shah, 22, a final-year Computer Science student in Ahmedabad. I write the code that runs after the demo: agents with a check on every step, search that cites its sources, and pipelines you can still debug six months later."
-        >
-        </PageIntro>
+        />
 
         {/* ---------------------------------------------------- profile dossier */}
         <PageSection title="Profile">
-          <div className="bg-surface-card rounded-2xl p-space-md md:p-6 border border-border-hairline flex flex-col sm:flex-row gap-space-md md:gap-6 items-start">
-            <div className="relative shrink-0 w-24 h-24 sm:w-32 sm:h-32 rounded-xl overflow-hidden bg-surface-subtle">
+          <div className="flex items-center gap-5">
+            <div className="media-edge relative aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-xl bg-surface-container sm:w-36">
               <FadeImage
                 alt={portrait.alt}
                 className="object-cover"
                 fill
-                sizes="(min-width: 640px) 128px, 96px"
+                sizes="144px"
                 src={portrait.src}
               />
             </div>
-            <div className="flex flex-col min-w-0 flex-1 justify-center">
-              <h2 className="font-headline-md text-headline-md text-text-primary">
+            <div className="min-w-0">
+              <h3 className="text-[1.25rem] leading-7 font-medium tracking-[-0.02em] text-text-primary">
                 {site.name}, {site.title}
-              </h2>
-              <p className="font-body-sm text-body-sm text-text-secondary mt-1">
+              </h3>
+              <p className="mt-1 max-w-[44ch] text-body-md text-text-secondary">
                 Based in {site.locationLong} ({site.timezone}). B.Tech Computer
                 Science at {education.institution}, specializing in{" "}
                 {education.specialization}.
@@ -179,7 +178,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-space-sm">
             {focusAreas.map((area) => (
               <div
-                className="pt-4 border-t border-text-primary flex flex-col gap-3"
+                className="pt-4 border-t border-border-hairline flex flex-col gap-3"
                 key={area}
               >
                 <span className="font-headline-md text-headline-md text-text-primary">
@@ -199,14 +198,14 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
             {skillGroups.map((group) => (
               <div
-                className="flex items-start gap-space-sm p-space-md rounded-2xl bg-surface-subtle/70"
+                className="flex items-start gap-space-sm rounded-2xl bg-surface-container p-6 md:p-8"
                 key={group.key}
               >
                 <span className="flex flex-col min-w-0">
-                  <span className="font-headline-md text-headline-md text-text-primary text-[15px]">
+                  <span className="text-[1.25rem] leading-7 font-medium tracking-[-0.02em] text-text-primary">
                     {group.title}
                   </span>
-                  <span className="font-body-sm text-body-sm text-text-secondary mt-0.5">
+                  <span className="text-body-md text-text-secondary mt-2">
                     {group.description}
                   </span>
                 </span>

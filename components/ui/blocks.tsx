@@ -1,19 +1,14 @@
 import { useId, type ReactNode } from "react";
 import Link from "next/link";
+import { Atmosphere } from "@/components/atmosphere/atmosphere";
+import { scenes } from "@/components/atmosphere/palettes";
+import { buttonVariants } from "@/components/ui/button";
 import { CountUp } from "@/components/primitives/CountUp";
-import { Reveal } from "@/components/primitives/Reveal";
-import { cn } from "@/lib/cn";
+import { cn } from "@/lib/utils";
 
 /**
- * Row of headline numbers separated by hairlines. Numbers count up once on
- * first view, which is the one place motion carries meaning: it draws the
- * eye to the proof.
- *
- * Column count adapts to how many tiles were passed: two or three sit in one
- * row, and four or more drop to a two-column grid on a phone. Past three, a
- * single row is narrower than its own labels and they collide. Cells are
- * `min-w-0` with a wrapping label so nothing can force the row wider than
- * the viewport.
+ * Headline numbers in a row. A label can run long, so the grid drops to two
+ * columns on a phone rather than squeezing four across.
  */
 export function StatStrip({
   items,
@@ -25,61 +20,41 @@ export function StatStrip({
   tone?: "card" | "plain";
   className?: string;
 }) {
-  const many = items.length > 3;
-  // Phones: one column for a short strip, two once it would crowd.
-  const phoneCols = many ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-2";
-  const wideCols =
-    items.length >= 5
-      ? "md:grid-cols-5"
-      : items.length === 4
-        ? "md:grid-cols-4"
-        : items.length === 3
-          ? "sm:grid-cols-3"
-          : "sm:grid-cols-2";
-
+  const wide =
+    items.length >= 5 ? "md:grid-cols-5" : items.length === 4 ? "md:grid-cols-4" : items.length === 3 ? "sm:grid-cols-3" : "";
   return (
     <div
       className={cn(
-        "grid",
-        phoneCols,
-        wideCols,
-        "border-y border-border-hairline",
-        tone === "card" && "rounded-2xl bg-surface-card border",
+        "grid grid-cols-2 gap-x-6 gap-y-8",
+        wide,
+        tone === "card" && "rounded-2xl bg-surface-container p-6 md:p-8",
         className,
       )}
     >
       {items.map((item) => {
-        const tile =
-          "flex min-w-0 flex-col gap-1 px-3 py-4 md:px-6 md:py-6 border-b border-border-hairline last:border-b-0 sm:border-b-0 sm:border-r sm:border-border-hairline sm:last:border-r-0";
         const content = (
           <>
             <CountUp
-              className="font-headline-lg text-headline-lg md:text-[36px] md:leading-none tracking-[-0.03em] text-text-primary font-semibold"
+              className="text-[clamp(2.25rem,1.7rem+1.6vw,3.25rem)] leading-none font-medium tracking-[-0.045em] text-text-primary"
               value={item.value}
             />
-            <span className="font-body-sm text-body-sm text-text-muted break-words">
-              {item.label}
-              {item.href && (
-                <span
-                  aria-hidden="true"
-                  className="ml-1 inline-block transition-transform duration-300 group-hover:translate-x-0.5"
-                >
-                  &rarr;
-                </span>
+            <span
+              className={cn(
+                "text-body-md break-words text-text-secondary",
+                item.href &&
+                  "underline decoration-transparent underline-offset-4 transition-colors duration-150 group-hover:decoration-current",
               )}
+            >
+              {item.label}
             </span>
           </>
         );
         return item.href ? (
-          <Link
-            className={cn(tile, "group hover:bg-surface-container/50 transition-colors")}
-            href={item.href}
-            key={item.label}
-          >
+          <Link className="group flex min-w-0 flex-col gap-3 rounded-lg outline-offset-4" href={item.href} key={item.label}>
             {content}
           </Link>
         ) : (
-          <div className={tile} key={item.label}>
+          <div className="flex min-w-0 flex-col gap-3" key={item.label}>
             {content}
           </div>
         );
@@ -89,9 +64,8 @@ export function StatStrip({
 }
 
 /**
- * Closing call to action: an inverted panel, the one dark surface on a
- * light page. Every page ends here, so the ask always looks the same and is
- * never mistaken for another section of content.
+ * Closing call to action: the same dusk landscape on every page, so the ask
+ * always looks the same and is never mistaken for another section.
  */
 export function CtaBand({
   title,
@@ -109,46 +83,30 @@ export function CtaBand({
 }) {
   const headingId = useId();
   return (
-    <Reveal
+    <section
       aria-labelledby={headingId}
-      as="section"
-      className={cn(
-        "theme-ink rounded-3xl bg-surface text-text-primary border border-border-hairline px-6 py-12 md:px-14 md:py-20",
-        className,
-      )}
+      className={cn("theme-ink relative isolate overflow-hidden rounded-3xl text-text-primary", className)}
     >
-      <div className="flex flex-col items-start gap-6 max-w-3xl">
+      <Atmosphere {...scenes.close} className="-z-10" flute={34} mode="drift" rise={0.24} seed={9} />
+      <div aria-hidden="true" className="dusk-shade absolute inset-0 -z-10" />
+      <div className="flex min-h-[32rem] max-w-3xl flex-col items-start gap-6 px-5 py-12 md:min-h-[36rem] md:px-14 md:py-16">
         <h2
-          className="text-[clamp(2rem,1.3rem+2.8vw,3.5rem)] leading-[1.02] tracking-[-0.04em] font-semibold text-balance"
+          className="text-[clamp(2.25rem,1.5rem+3vw,4rem)] leading-[1] font-medium tracking-[-0.04em] text-balance text-white"
           id={headingId}
         >
           {title}
         </h2>
-        {body && (
-          <p className="font-body-lg text-body-lg text-text-secondary max-w-[56ch]">
-            {body}
-          </p>
-        )}
-        {children && (
-          <div className="flex flex-wrap items-center gap-3 pt-2">{children}</div>
-        )}
-        {footnote && (
-          <div className="font-body-sm text-body-sm text-text-muted">{footnote}</div>
-        )}
+        {body && <p className="max-w-[52ch] text-body-lg text-white/90">{body}</p>}
+        {children && <div className="flex w-full flex-wrap items-center gap-2.5 pt-2">{children}</div>}
+        {footnote && <div className="text-body-sm text-white/90">{footnote}</div>}
       </div>
-    </Reveal>
+    </section>
   );
 }
 
-/**
- * Button styles. Shape rule for the whole site: controls are near-square
- * (3px), flat, with no shadow or press-scale.
- */
+/** Class strings for links that look like buttons, from the shadcn variants. */
 export const buttonStyles = {
-  primary:
-    "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[3px] bg-primary text-on-primary font-body-sm text-body-sm font-medium whitespace-nowrap hover:bg-primary-container transition-colors",
-  secondary:
-    "inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[3px] bg-transparent text-text-primary font-body-sm text-body-sm font-medium whitespace-nowrap border border-text-primary/25 hover:border-text-primary transition-colors",
-  link:
-    "inline-flex items-center gap-1.5 min-h-11 -my-1 py-1 font-body-sm text-body-sm font-medium text-text-primary link-dots link-dots-mid",
+  primary: buttonVariants({ variant: "primary" }),
+  secondary: buttonVariants({ variant: "secondary" }),
+  link: "link-dots link-dots-mid -my-1 inline-flex min-h-11 items-center gap-1.5 py-1 text-body-sm font-medium text-text-primary",
 } as const;

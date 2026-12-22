@@ -61,17 +61,17 @@ export default function LabsPage() {
                   const inner = (
                     <>
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex flex-col gap-1 min-w-0">
                           <span className="font-label-meta text-label-meta text-text-muted shrink-0">
                             {lab.id}
                           </span>
-                          <h3 className="font-headline-lg text-headline-lg text-text-primary tracking-tight truncate">
+                          <h3 className="font-headline-lg text-headline-lg text-text-primary tracking-tight text-balance">
                             {lab.title}
                           </h3>
                         </div>
                         <span
                           className={cn(
-                            "px-2 py-0.5 rounded-[3px] font-label-badge text-label-badge shrink-0",
+                            "px-2 py-0.5 rounded-lg font-label-badge text-label-badge shrink-0",
                             STATUS_TONE[lab.status],
                           )}
                         >

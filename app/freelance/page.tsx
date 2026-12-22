@@ -37,7 +37,7 @@ export const metadata: Metadata = pageMeta({
     "AI consultant India",
   ],
   ogTitle: "Freelance AI builds, fixed price in writing",
-  ogDescription: `Agents, document search and full-stack AI apps shipped in two to four weeks — ${systemCounts.shipped} systems already shipped to users, each with the tests that prove it works.`,
+  ogDescription: `Agents, document search and full-stack AI apps shipped in two to four weeks. ${systemCounts.shipped} systems already shipped to users, each with the tests that prove it works.`,
   image: {
     url: `${ORIGIN}/freelance/opengraph-image`,
     width: 1200,
@@ -54,7 +54,7 @@ export default function FreelancePage() {
         <JsonLd data={faqPageJsonLd([...clientFaqs])} />
         <PageIntro
           title="AI builds, fixed price, in writing."
-          lead="Agents, document search and full-stack AI apps for founders and small teams — scoped on a free 15-minute call, quoted exactly, and shipped in two to four weeks with the tests that prove they work."
+          lead="Agents, document search and full-stack AI apps for founders and small teams, scoped on a free 15-minute call, quoted exactly, and shipped in two to four weeks with the tests that prove they work."
         />
 
         <FreelanceServices />

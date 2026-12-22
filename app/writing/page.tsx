@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Atmosphere } from "@/components/atmosphere/atmosphere";
+import { scenes } from "@/components/atmosphere/palettes";
 import { PageShell } from "@/components/shell/page-shell";
 import { Icon } from "@/components/icon";
 import { FadeImage } from "@/components/primitives/FadeImage";
@@ -8,6 +10,7 @@ import { buttonStyles } from "@/components/ui/blocks";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageIntro } from "@/components/ui/page-intro";
 import { JsonLd, blogJsonLd, pageBreadcrumb } from "@/components/seo/json-ld";
+import { cn } from "@/lib/utils";
 import { site } from "@/lib/site-data";
 import {
   ESSAY_CATEGORIES,
@@ -86,46 +89,29 @@ export default function WritingPage() {
         ) : (
           <div className="flex flex-col gap-12 md:gap-16">
             {/* latest essay, given the room */}
-            <Reveal>
-              <Link
-                className="group grid gap-6 md:gap-10 md:grid-cols-12 md:items-center"
-                href={`/writing/${featured.slug}`}
-              >
-                {featured.image && (
-                  <div className="md:col-span-7 relative aspect-[16/10] rounded-2xl overflow-hidden bg-surface-container">
-                    <FadeImage
-                      alt=""
-                      className="object-cover group-hover:scale-[1.02]"
-                      fill
-                      priority
-                      sizes="(min-width: 768px) 640px, 100vw"
-                      src={featured.image}
-                    />
-                  </div>
-                )}
-                <div className="md:col-span-5 flex flex-col gap-3">
-                  <span className="font-body-sm text-body-sm text-text-muted">
-                    <time className="font-label-meta text-label-meta text-text-secondary" dateTime={featured.date}>
-                      {essayDateLabel(featured.date)}
-                    </time>
-                    <span className="mx-2 text-border-dotted">/</span>
-                    {featured.readMinutes} min read
-                  </span>
-                  <h2 className="font-headline-lg text-headline-lg md:text-[34px] md:leading-[40px] tracking-tight text-text-primary text-pretty">
-                    {featured.title}
-                  </h2>
-                  <p className="font-body-md text-body-md text-text-secondary">{featured.excerpt}</p>
-                  <span className="inline-flex items-center gap-1.5 pt-2 font-body-sm text-body-sm font-medium text-text-primary">
-                    Read the essay
-                    <Icon
-                      className="transition-transform duration-300 group-hover:translate-x-1"
-                      name="arrow_forward"
-                      size={15}
-                    />
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
+            <Link
+              className="group relative isolate flex min-h-[32rem] flex-col justify-between gap-10 overflow-hidden rounded-3xl p-5 md:min-h-[36rem] md:p-10"
+              href={`/writing/${featured.slug}`}
+            >
+              <Atmosphere {...scenes.hero} className="-z-10" flute={36} mode="drift" rise={0.2} seed={4} />
+              <span className="flex max-w-2xl flex-col gap-4">
+                <span className="text-body-md text-text-primary/80">
+                  <time dateTime={featured.date}>{essayDateLabel(featured.date)}</time>, {featured.readMinutes} min read
+                </span>
+                <h2 className="text-[clamp(2rem,1.4rem+2.2vw,3.25rem)] leading-[1.04] font-medium tracking-[-0.04em] text-balance text-text-primary">
+                  {featured.title}
+                </h2>
+                <span className="max-w-[52ch] text-body-lg text-text-primary/85">{featured.excerpt}</span>
+              </span>
+              <span className={cn(buttonStyles.primary, "self-start")}>
+                Read the essay
+                <Icon
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  name="arrow_forward"
+                  size={15}
+                />
+              </span>
+            </Link>
 
             {/* categories, as a filter for the list below */}
             <Reveal as="section" aria-label="Essay categories" className="flex flex-wrap items-center gap-2">

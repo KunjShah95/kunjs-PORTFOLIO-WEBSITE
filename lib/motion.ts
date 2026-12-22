@@ -2,7 +2,7 @@ import type { Transition, Variants } from 'framer-motion';
 
 /** Shared motion language. One easing for entrances, one spring for state. */
 
-export const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 export const EASE_IN_OUT: [number, number, number, number] = [0.65, 0, 0.35, 1];
 
 /** Springs are for state change, never for entrances. */

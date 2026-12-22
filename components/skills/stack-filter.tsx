@@ -77,7 +77,7 @@ export function StackFilter() {
             <button
               aria-checked={selected}
               className={cn(
-                "relative z-10 inline-flex items-center gap-1.5 h-11 px-3.5 rounded-[3px] font-body-sm text-body-sm whitespace-nowrap transition-colors",
+                "relative z-10 inline-flex items-center gap-1.5 h-11 px-3.5 rounded-lg font-body-sm text-body-sm whitespace-nowrap transition-colors",
                 selected
                   ? "text-on-primary"
                   : "bg-surface-card text-text-secondary border border-border-hairline hover:text-text-primary",
@@ -102,7 +102,7 @@ export function StackFilter() {
             </button>
           );
         })}
-        <ActiveItemPill className="rounded-full bg-primary" containerRef={railRef} targetHref={active} />
+        <ActiveItemPill className="rounded-lg bg-primary" containerRef={railRef} targetHref={active} />
       </div>
 
       <motion.div

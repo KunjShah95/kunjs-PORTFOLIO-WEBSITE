@@ -13,52 +13,52 @@
 @custom-variant short-screen (@media (max-height: 500px));
 
 /* ==========================================================================
-   Craft Engineer — design tokens
-   Ported from the Stitch export's tailwind.config theme.extend block.
+   Design tokens
+   White page, cool ink, one teal accent. Coral is reserved for failure.
    ========================================================================== */
 
 @theme {
   /* --- Color: surfaces -------------------------------------------------- */
-  --color-surface-tint: #635d5c;
-  --color-text-secondary: #4a4944;
-  --color-on-tertiary-container: #e76600;
-  --color-on-surface: #0d0d0c;
-  --color-accent-emerald: #10b981;
+  --color-surface-tint: #445055;
+  --color-text-secondary: #445055;
+  --color-on-tertiary-container: #b23f22;
+  --color-on-surface: #0e1416;
+  --color-accent-emerald: #1f8e88;
   /* Emerald for small text on light surfaces: #10b981 is only 2.5:1 there. */
-  --color-accent-emerald-ink: #047857;
-  --color-tertiary: #230900;
+  --color-accent-emerald-ink: #0b6664;
+  --color-tertiary: #0b3f40;
   --color-on-secondary-fixed-variant: #004395;
-  --color-outline: #7f7572;
+  --color-outline: #839196;
   --color-on-primary-fixed: #1e1b1a;
   --color-on-tertiary-fixed: #341100;
-  --color-on-surface-variant: #4a4944;
+  --color-on-surface-variant: #445055;
   --color-on-secondary: #ffffff;
-  --color-surface-bright: #fbfaf7;
-  --color-text-muted: #6b6a63; /* 4.6–5.4:1 on every light surface (was #a8a29e, 2.4:1) */
-  --color-surface-canvas: #f6f5f1;
+  --color-surface-bright: #ffffff;
+  --color-text-muted: #5f6c71; /* 4.6–5.4:1 on every light surface (was #a8a29e, 2.4:1) */
+  --color-surface-canvas: #f6f8f8;
   --color-tertiary-container: #441900;
   --color-on-error: #ffffff;
   --color-on-primary-container: #928c8a;
   --color-on-secondary-container: #fefcff;
-  --color-inverse-surface: #1a1a18;
-  --color-primary: #0d0d0c;
+  --color-inverse-surface: #12181a;
+  --color-primary: #0e1416;
   --color-on-tertiary: #ffffff;
   --color-on-secondary-fixed: #001a42;
-  --color-surface-dim: #dedad2;
-  --color-surface-container-high: #e6e3dc;
-  --color-background: #f6f5f1;
-  --color-primary-container: #2a2a27;
-  --color-surface-variant: #e6e3dc;
+  --color-surface-dim: #dde3e3;
+  --color-surface-container-high: #e8eded;
+  --color-background: #ffffff;
+  --color-primary-container: #2a3437;
+  --color-surface-variant: #e8eded;
   --color-secondary-fixed-dim: #adc6ff;
   --color-on-tertiary-fixed-variant: #783200;
   --color-tertiary-fixed-dim: #ffb690;
-  --color-surface: #f6f5f1;
+  --color-surface: #ffffff;
   --color-secondary-container: #2170e4;
-  --color-border-hairline: #e2dfd8;
-  --color-surface-container: #eceae4;
+  --color-border-hairline: #e3e8e8;
+  --color-surface-container: #f2f5f5;
   --color-surface-container-lowest: #ffffff;
   --color-primary-fixed-dim: #cdc5c3;
-  --color-tertiary-fixed: #ffd9c7;
+  --color-tertiary-fixed: #c9e6e2;
   --color-inverse-primary: #cdc5c3;
   --color-secondary: #0058be;
   --color-error: #ba1a1a;
@@ -67,15 +67,15 @@
   --color-inverse-on-surface: #f9efe8;
   --color-primary-fixed: #e9e1df;
   --color-surface-card: #ffffff;
-  --color-surface-subtle: #efede8;
+  --color-surface-subtle: #f2f5f5;
   --color-error-container: #ffdad6;
-  --color-text-primary: #0d0d0c;
-  --color-surface-container-highest: #dedad2;
-  --color-surface-container-low: #f1efea;
-  --color-border-dotted: #d0ccc3;
-  --color-on-background: #0d0d0c;
+  --color-text-primary: #0e1416;
+  --color-surface-container-highest: #dde3e3;
+  --color-surface-container-low: #f7f9f9;
+  --color-border-dotted: #c3cdcf;
+  --color-on-background: #0e1416;
   --color-on-primary-fixed-variant: #4b4644;
-  --color-outline-variant: #cbc7bd;
+  --color-outline-variant: #c3cdcf;
   --color-secondary-fixed: #d8e2ff;
 
   /* --- Color: raw scale used by the source markup ----------------------- */
@@ -86,23 +86,22 @@
   /* The one saturated colour on the site. Used for the things that carry
      meaning (a check that passed, a failure caught, the live dot), never
      for decoration. `-ink` keeps 4.5:1 for small text on paper. */
-  --color-signal: #ff5a1f;
-  --color-signal-ink: #c2410c;
+  --color-signal: #ec7a5c;
+  --color-signal-ink: #b23f22;
 
   /* --- Color: contribution calendar ------------------------------------- */
   /* Warm ramp on the tertiary hue, so the grid reads as part of the palette
      rather than a pasted-in GitHub widget. Overridden wholesale in dark. */
-  --color-contrib-0: #e8e5de;
-  --color-contrib-1: #ffd5c2;
-  --color-contrib-2: #ff9f73;
-  --color-contrib-3: #ff5a1f;
-  --color-contrib-4: #8a2a06;
+  --color-contrib-0: #e9eeee;
+  --color-contrib-1: #bfe0dc;
+  --color-contrib-2: #73bdb6;
+  --color-contrib-3: #1f8e88;
+  --color-contrib-4: #0b4f4f;
 
   /* --- Color: shadow ----------------------------------------------------- */
-  /* Tokenised so elevation reads correctly in both themes — a fixed warm
-     brown is nearly invisible against a near-black surface. */
-  --color-shadow: rgb(28 25 23 / 0.16);
-  --color-shadow-soft: rgb(68 25 0 / 0.14);
+  /* Tokenised so elevation reads correctly in both themes — a fixed tint is nearly invisible against a near-black surface. */
+  --color-shadow: rgb(14 30 36 / 0.16);
+  --color-shadow-soft: rgb(14 30 36 / 0.10);
 
   /* --- Typography: families -------------------------------------------- */
   --font-headline-xl: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
@@ -113,49 +112,48 @@
   --font-body-md: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-body-sm: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-label-badge: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-label-section: var(--font-mono), ui-monospace, monospace;
-  --font-label-meta: var(--font-mono), ui-monospace, monospace;
+  --font-label-section: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-label-meta: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* --- Shape -------------------------------------------------------------
-     Near-square everywhere. Rounded-2xl cards and pill buttons were the
-     component-library look; containers now get 6px, controls 3-4px. */
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 5px;
-  --radius-2xl: 6px;
-  --radius-3xl: 6px;
+     Concentric: a window (12) inside 8px of padding sits in a 20px panel. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
 
   /* --- Typography: sizes (with per-size companions) --------------------- */
   --text-headline-xl: 36px;
   --text-headline-xl--line-height: 44px;
   --text-headline-xl--letter-spacing: -0.03em;
-  --text-headline-xl--font-weight: 600;
+  --text-headline-xl--font-weight: 500;
 
   --text-headline-xl-mobile: 28px;
   --text-headline-xl-mobile--line-height: 36px;
   --text-headline-xl-mobile--letter-spacing: -0.025em;
-  --text-headline-xl-mobile--font-weight: 600;
+  --text-headline-xl-mobile--font-weight: 500;
 
   --text-headline-lg: 22px;
   --text-headline-lg--line-height: 30px;
   --text-headline-lg--letter-spacing: -0.02em;
-  --text-headline-lg--font-weight: 600;
+  --text-headline-lg--font-weight: 500;
 
   --text-headline-md: 16px;
   --text-headline-md--line-height: 24px;
   --text-headline-md--letter-spacing: -0.015em;
-  --text-headline-md--font-weight: 600;
+  --text-headline-md--font-weight: 500;
 
   --text-body-lg: 16px;
   --text-body-lg--line-height: 28px;
-  --text-body-lg--letter-spacing: -0.01em;
+  --text-body-lg--letter-spacing: 0;
   --text-body-lg--font-weight: 400;
 
   --text-body-md: 14px;
   --text-body-md--line-height: 22px;
-  --text-body-md--letter-spacing: -0.005em;
+  --text-body-md--letter-spacing: 0;
   --text-body-md--font-weight: 400;
 
   --text-body-sm: 13px;
@@ -167,8 +165,8 @@
   --text-label-section--letter-spacing: 0.12em;
   --text-label-section--font-weight: 500;
 
-  --text-label-meta: 12px;
-  --text-label-meta--line-height: 16px;
+  --text-label-meta: 13px;
+  --text-label-meta--line-height: 20px;
   --text-label-meta--letter-spacing: 0;
   --text-label-meta--font-weight: 400;
 
@@ -199,7 +197,7 @@
    continuously from a 360px phone to a 1440px desktop. Line heights are
    unitless ratios so they track the size. */
 :root {
-  --text-headline-xl-mobile: clamp(2.5rem, 1.55rem + 3.6vw, 4.5rem);
+  --text-headline-xl-mobile: clamp(2.75rem, 1.7rem + 4vw, 5rem);
   --text-headline-xl-mobile--line-height: 1.02;
   --text-headline-xl-mobile--letter-spacing: -0.045em;
   --text-headline-lg: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
@@ -207,11 +205,11 @@
   --text-headline-lg--letter-spacing: -0.03em;
   --text-headline-md: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
   --text-headline-md--line-height: 1.45;
-  --text-body-lg: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
-  --text-body-lg--line-height: 1.65;
-  --text-body-md: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-body-lg: clamp(1.0625rem, 1.02rem + 0.22vw, 1.1875rem);
+  --text-body-lg--line-height: 1.55;
+  --text-body-md: 1rem;
   --text-body-md--line-height: 1.6;
-  --text-body-sm: 0.8125rem;
+  --text-body-sm: 0.875rem;
   --text-body-sm--line-height: 1.55;
 
   /* Vertical rhythm: space between page sections and inside them. */
@@ -225,7 +223,11 @@
   --space-block-short: 1rem;
 
   /* One ease for everything that responds to the user. */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 140ms;
+  --dur-ui: 180ms;
+  --dur-panel: 260ms;
 }
 
 /* ==========================================================================
@@ -253,38 +255,38 @@
   color-scheme: dark;
 
   /* --- surfaces: near-black, warming as they rise ------------------------ */
-  --color-surface: #0c0c0b;
-  --color-background: #0c0c0b;
-  --color-surface-card: #141413;
-  --color-surface-container-lowest: #080807;
-  --color-surface-container-low: #111110;
-  --color-surface-container: #1a1a18;
-  --color-surface-container-high: #222220;
-  --color-surface-container-highest: #2b2b28;
-  --color-surface-subtle: #161615;
-  --color-surface-variant: #222220;
-  --color-surface-dim: #1a1a18;
-  --color-surface-bright: #2f2f2c;
+  --color-surface: #0b0f10;
+  --color-background: #0b0f10;
+  --color-surface-card: #12181a;
+  --color-surface-container-lowest: #080b0c;
+  --color-surface-container-low: #0f1416;
+  --color-surface-container: #161d1f;
+  --color-surface-container-high: #1f282a;
+  --color-surface-container-highest: #28332f;
+  --color-surface-subtle: #161d1f;
+  --color-surface-variant: #1f282a;
+  --color-surface-dim: #161d1f;
+  --color-surface-bright: #28333a;
 
   /* --- ink --------------------------------------------------------------- */
-  --color-text-primary: #f2f1ec;
-  --color-text-secondary: #b4b2aa;
-  --color-text-muted: #8f8d85; /* ≥4.8:1 on every dark surface */
-  --color-on-surface: #f2f1ec;
-  --color-on-background: #f2f1ec;
-  --color-on-surface-variant: #b4b2aa;
-  --color-surface-tint: #b4b2aa;
+  --color-text-primary: #ecf1f1;
+  --color-text-secondary: #aab6b9;
+  --color-text-muted: #8a989d; /* ≥4.8:1 on every dark surface */
+  --color-on-surface: #ecf1f1;
+  --color-on-background: #ecf1f1;
+  --color-on-surface-variant: #aab6b9;
+  --color-surface-tint: #aab6b9;
 
   /* --- borders & outline -------------------------------------------------- */
-  --color-border-hairline: #262624;
-  --color-border-dotted: #36352f;
-  --color-outline: #8f857b;
-  --color-outline-variant: #3f3e39;
+  --color-border-hairline: #222b2e;
+  --color-border-dotted: #36434a;
+  --color-outline: #839196;
+  --color-outline-variant: #36434a;
 
   /* --- primary: light in dark, because it is used as a button fill -------- */
-  --color-primary: #f2f1ec;
-  --color-on-primary: #0c0c0b;
-  --color-primary-container: #d8d6cf;
+  --color-primary: #ecf1f1;
+  --color-on-primary: #0b0f10;
+  --color-primary-container: #cfd9d9;
   --color-on-primary-container: #e9dfd7;
   --color-primary-fixed: #3b332e;
   --color-primary-fixed-dim: #2b2521;
@@ -292,12 +294,12 @@
   --color-on-primary-fixed-variant: #cfc3b9;
 
   /* --- accent: lifted for contrast on a dark ground ---------------------- */
-  --color-accent-emerald: #34d399;
-  --color-accent-emerald-ink: #34d399;
+  --color-accent-emerald: #6cc7bf;
+  --color-accent-emerald-ink: #6cc7bf;
   --color-emerald-600: #10b981;
 
-  --color-signal: #ff6a33;
-  --color-signal-ink: #ff8a5c;
+  --color-signal: #ec7a5c;
+  --color-signal-ink: #f59a80;
 
   /* --- error -------------------------------------------------------------- */
   --color-error: #ffb4ab;
@@ -319,22 +321,22 @@
   --color-on-tertiary: #5a1b00;
   --color-tertiary-container: #7a2f00;
   --color-on-tertiary-container: #ffdbca;
-  --color-tertiary-fixed: #7a2f00;
+  --color-tertiary-fixed: #0b4f4f;
   --color-tertiary-fixed-dim: #5c2200;
   --color-on-tertiary-fixed: #ffdbca;
   --color-on-tertiary-fixed-variant: #ffb690;
 
   /* --- inverse ------------------------------------------------------------ */
-  --color-inverse-surface: #f4eee8;
+  --color-inverse-surface: #ecf1f1;
   --color-inverse-primary: #342f2b;
   --color-inverse-on-surface: #342f2b;
 
   /* --- contribution calendar: reversed ramp, brightest = most ------------ */
-  --color-contrib-0: #1c1c1a;
-  --color-contrib-1: #4a1e0c;
-  --color-contrib-2: #93360f;
-  --color-contrib-3: #e3561c;
-  --color-contrib-4: #ff9f73;
+  --color-contrib-0: #182022;
+  --color-contrib-1: #0f4243;
+  --color-contrib-2: #1a716d;
+  --color-contrib-3: #3ba79f;
+  --color-contrib-4: #9be3da;
 
   /* --- elevation ---------------------------------------------------------- */
   --color-shadow: rgb(0 0 0 / 0.55);
@@ -351,150 +353,96 @@ summary + p {
   text-wrap: pretty;
 }
 
-/* An ink scope: the dark palette applied to one panel on a light page.
-   Every token-driven child (buttons, the copy-email row, links) re-themes
-   itself inside it, so the closing panel needs no per-caller overrides. */
+/* An ink scope: the dark palette applied to one panel on a light page, so
+   token-driven children (buttons, links) re-theme themselves inside it. */
 .theme-ink {
-  --color-surface: #0d0d0c;
-  --color-surface-card: #1a1a18;
-  --color-surface-container: #222220;
-  --color-surface-container-low: #141413;
-  --color-surface-container-high: #2a2a27;
-  --color-surface-subtle: #161615;
-  --color-outline-variant: #4a4944;
-  --color-text-primary: #f2f1ec;
-  --color-text-secondary: #b4b2aa;
-  --color-text-muted: #8f8d85;
-  --color-border-hairline: #2c2c29;
-  --color-border-dotted: #3d3c37;
-  --color-primary: #f2f1ec;
-  --color-on-primary: #0d0d0c;
-  --color-primary-container: #ffffff;
-  --color-signal-ink: #ff8a5c;
   color-scheme: dark;
-}
-
-/* The light palette, restored inside an ink scope. Used for the ID badge
-   in the dark opening scene: a lit card under a spotlight. */
-.theme-paper {
-  --color-surface: #f6f5f1;
-  --color-surface-card: #ffffff;
-  --color-surface-container: #eceae4;
-  --color-surface-container-low: #f1efea;
-  --color-surface-container-high: #e6e3dc;
-  --color-surface-subtle: #efede8;
-  --color-text-primary: #0d0d0c;
-  --color-text-secondary: #4a4944;
-  --color-text-muted: #6b6a63;
-  --color-border-hairline: #e2dfd8;
-  --color-border-dotted: #d0ccc3;
-  --color-outline-variant: #cbc7bd;
-  --color-primary: #0d0d0c;
-  --color-on-primary: #ffffff;
-  --color-signal-ink: #c2410c;
-  color-scheme: light;
+  --color-surface: #0b0f10;
+  --color-surface-card: #12181a;
+  --color-surface-container: #161d1f;
+  --color-surface-container-low: #0f1416;
+  --color-surface-container-high: #1f282a;
+  --color-surface-subtle: #161d1f;
+  --color-outline-variant: #36434a;
+  --color-text-primary: #ecf1f1;
+  --color-text-secondary: #aab6b9;
+  --color-text-muted: #8a989d;
+  --color-border-hairline: #222b2e;
+  --color-border-dotted: #36434a;
+  --color-primary: #ecf1f1;
+  --color-on-primary: #0b0f10;
+  --color-primary-container: #cfd9d9;
+  --color-signal-ink: #f59a80;
+  --color-accent-emerald-ink: #6cc7bf;
 }
 
 /* ==========================================================================
-   Cinema
-   The dark scenes that open and close the home page: letterbox bars,
-   film grain, a title-card headline and a film strip of the work.
-   Every animation here is CSS, so the global reduced-motion rule at the
-   bottom of this file freezes all of it on its final frame.
+   Surfaces and motion shared by every page
    ========================================================================== */
 
-/* Break out of the page column to the full viewport width. The body clips
-   horizontal overflow, so 100vw (which includes the scrollbar) never
-   produces a sideways scroll. */
-@utility full-bleed {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+/* Elevation: a hairline ring plus three soft drops. Borders carry structure,
+   this carries height, and nothing uses both. */
+@utility raised {
+  box-shadow:
+    0 0 0 1px rgb(14 30 36 / 0.07),
+    0 1px 2px rgb(14 30 36 / 0.05),
+    0 8px 20px -6px rgb(14 30 36 / 0.12),
+    0 28px 56px -20px rgb(14 30 36 / 0.22);
 }
 
-/* Film grain: SVG turbulence, stepped around so it shimmers like stock. */
-@utility film-grain {
-  pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  opacity: 0.09;
-  mix-blend-mode: overlay;
-  inset: -50%;
-  animation: grain 0.9s steps(6) infinite;
-}
-
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
-}
-
-/* Letterbox bars: closed like a curtain on load, then open to a thin
-   widescreen frame that stays. Kept short: the curtain used to stay shut
-   for ~1s and open over 1.6s, so on a PC that had the page ready in 0.3s a
-   visitor saw a black screen and read it as a slow site. */
-@utility letterbox-top {
-  height: clamp(44px, 7vh, 72px);
-  animation: letterbox-open 0.7s cubic-bezier(0.7, 0, 0.2, 1) backwards;
-}
-@utility letterbox-bottom {
-  height: clamp(44px, 7vh, 72px);
-  animation: letterbox-open 0.7s cubic-bezier(0.7, 0, 0.2, 1) backwards;
-}
-@keyframes letterbox-open {
-  from { height: 50%; }
-}
-
-/* Title-card entrance. Starts blurred and slightly low but painted, so the
-   headline (the LCP element) is visible on the first frame. The whole hero
-   is readable by ~0.8s: it used to stagger to 1.75s with a 1.4s, 14px blur,
-   so the headline was not legible until ~3s. */
-@utility title-card {
-  animation: title-card 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-@keyframes title-card {
-  from {
-    filter: blur(6px);
-    transform: translateY(10px);
-    letter-spacing: 0.02em;
+/* A one-pixel edge inside a photo or recording, so pale media never melts
+   into a pale page. Neutral on purpose: a tinted edge leaves a fringe. */
+@utility media-edge {
+  outline: 1px solid rgb(0 0 0 / 0.08);
+  outline-offset: -1px;
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    outline-color: rgb(255 255 255 / 0.1);
   }
 }
 
-/* A soft cone of light falling from above. */
-@utility spotlight-beam {
-  background: linear-gradient(to bottom, rgb(255 244 230 / 0.22), rgb(255 244 230 / 0.06) 55%, transparent 85%);
-  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-  filter: blur(18px);
-  animation: beam-on 1.4s ease-out 0.3s backwards;
-}
-@keyframes beam-on {
-  0% { opacity: 0; }
-  30% { opacity: 0.6; }
-  38% { opacity: 0.15; }
-  55% { opacity: 1; }
-}
-
-/* Home ends on the dark credits scene; the footer follows it directly,
-   with no strip of page colour in between. */
-main:has(#credits-title) + footer {
-  margin-top: 0;
-}
-
-/* Film strip: sprocket holes along both edges, frames sliding past. */
-@utility sprockets {
-  height: 14px;
-  background-image: repeating-linear-gradient(90deg, transparent 0 10px, rgb(242 241 236 / 0.85) 10px 22px, transparent 22px 34px);
-  mask-image: linear-gradient(to bottom, transparent 3px, #000 3px, #000 11px, transparent 11px);
-}
-@utility reel {
-  animation: reel 60s linear infinite;
-  &:hover {
-    animation-play-state: paused;
+@utility pressable {
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-ui) ease,
+    border-color var(--dur-ui) ease,
+    color var(--dur-ui) ease;
+  &:active {
+    transform: scale(0.97);
   }
 }
-@keyframes reel {
-  to { transform: translateX(-50%); }
+
+/* The one entrance on the site: the hero settling on first load. Transform
+   only, so the headline is painted on the first frame. */
+@utility settle {
+  animation: settle 0.8s var(--ease-out) backwards;
+  animation-delay: var(--settle, 0ms);
+}
+/* Keeps white text legible where the dusk panels brighten toward the sun. */
+.dusk-shade {
+  background: linear-gradient(to bottom, rgb(9 26 32 / 0.72) 0%, rgb(9 26 32 / 0.66) 74%, transparent 92%);
+}
+@media (min-width: 64rem) {
+  .dusk-shade {
+    background: linear-gradient(97deg, rgb(9 26 32 / 0.78) 0%, rgb(9 26 32 / 0.6) 42%, transparent 66%);
+  }
+}
+
+@keyframes settle {
+  from { transform: translateY(20px); }
+}
+
+/* Phone menu: a sheet that drops in and leaves a little faster. */
+.site-menu[data-state="open"] {
+  animation: menu-in var(--dur-panel) var(--ease-out);
+}
+.site-menu[data-state="closed"] {
+  animation: menu-out 180ms var(--ease-out) forwards;
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes menu-out {
+  to { opacity: 0; transform: translateY(-8px); }
 }
 
 /* ==========================================================================
@@ -523,7 +471,7 @@ main:has(#credits-title) + footer {
     overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
     min-height: 100dvh;
-    font-feature-settings: "ss01";
+    
     text-rendering: optimizeLegibility;
   }
 
@@ -580,8 +528,11 @@ main:has(#credits-title) + footer {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  [data-numeric] {
-    font-variant-numeric: tabular-nums;
+  /* Natural-width figures: this face's tabular set gives the decimal point a
+     full digit's width, so "98.7%" would read as "98 . 7%". */
+  [data-numeric],
+  ::marker {
+    font-variant-numeric: proportional-nums;
   }
 }
 
@@ -608,7 +559,7 @@ main:has(#credits-title) + footer {
 /* Container used by the shell, header and footer so edges always line up. */
 @utility shell-container {
   width: 100%;
-  max-width: 72rem;
+  max-width: 82rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
   @media (min-width: 768px) {

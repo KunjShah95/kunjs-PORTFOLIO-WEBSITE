@@ -5,14 +5,12 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-  ViewTransition,
 } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion-client";
 import { ActiveItemPill } from "@/components/primitives/ActiveItemPill";
 import { Icon } from "@/components/icon";
-import { ReplayMatrix } from "@/components/home/replay-matrix";
-import { DemoVideo } from "@/components/projects/demo-video";
+import { hasPicture, ProjectMedia } from "@/components/projects/project-media";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Tag } from "@/components/ui/primitives";
 import { cn } from "@/lib/cn";
@@ -70,7 +68,7 @@ export function ProjectsBrowser() {
     <>
       <div
         aria-label="Filter projects"
-        className="relative scroll-fade flex items-center gap-1.5 lg:gap-1 overflow-x-auto py-1 -mx-5 px-5 lg:mx-0 lg:px-1 lg:w-fit lg:rounded-[3px] lg:bg-surface-card lg:border lg:border-border-hairline no-scrollbar"
+        className="relative scroll-fade flex items-center gap-1.5 lg:gap-1 overflow-x-auto py-1 -mx-5 px-5 lg:mx-0 lg:px-1 lg:w-fit lg:rounded-xl lg:bg-surface-container no-scrollbar"
         ref={filterRef}
         role="group"
       >
@@ -84,7 +82,7 @@ export function ProjectsBrowser() {
             <button
               aria-pressed={active}
               className={cn(
-                "relative z-10 h-11 lg:h-8 px-4 lg:px-3.5 rounded-[3px] font-label-badge text-label-badge whitespace-nowrap transition-colors duration-200 active:scale-[0.97]",
+                "relative z-10 h-11 lg:h-9 px-4 lg:px-3.5 rounded-lg text-body-sm whitespace-nowrap pressable",
                 active
                   ? cn("text-on-primary", !hydrated && "bg-primary")
                   : "bg-surface-container md:bg-transparent text-text-secondary hover:text-text-primary",
@@ -96,17 +94,17 @@ export function ProjectsBrowser() {
             >
               <span className="relative">
                 {cat.label}{" "}
-                <span className={active ? "opacity-60" : "text-text-muted"}>{count}</span>
+                <span className={active ? "opacity-80" : "text-text-muted"}>{count}</span>
               </span>
             </button>
           );
         })}
-        <ActiveItemPill className="rounded-[3px] bg-primary" containerRef={filterRef} targetHref={category} />
+        <ActiveItemPill className="rounded-lg bg-primary" containerRef={filterRef} targetHref={category} />
       </div>
 
       <motion.section
         aria-label="Project list"
-        className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-16 lg:grid-cols-2 pt-space-lg"
+        className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-16 pt-8 md:gap-y-20 lg:grid-cols-2"
       >
         <AnimatePresence initial={false}>
         {visible.map((project) => {
@@ -118,72 +116,36 @@ export function ProjectsBrowser() {
               exit={{ opacity: 0, scale: 0.97 }}
               initial={reduce ? false : { opacity: 0, scale: 0.97 }}
               key={project.slug}
-              transition={{ duration: 0.35, ease: EASE_OUT }}
+              transition={{ duration: 0.25, ease: EASE_OUT }}
             >
-              {project.video ? (
-                <ViewTransition default="none" name={`project-media-${project.slug}`} share="morph">
-                  <DemoVideo className="mb-5" src={project.video} title={project.title} />
-                </ViewTransition>
-              ) : project.slug === "walkcast" ? (
-                <div className="mb-5 grid aspect-[8/5] content-center overflow-hidden rounded-[4px] bg-surface-container max-sm:aspect-auto">
-                  <ReplayMatrix />
-                </div>
-              ) : (
-                /* No recording: a typeset cover in the same frame a video
-                   would take, so every card in the grid has a picture. It
-                   carries the project's mark, not its lead metric — that
-                   number already sits in the metrics row below, and
-                   repeating it read as a placeholder where a visual went. */
-                <div className="relative mb-5 grid aspect-[8/5] place-items-center overflow-hidden rounded-xl bg-surface-container">
-                  <div className="relative flex flex-col items-center gap-3 px-6 text-center">
-                    <Icon className="text-text-primary" name={project.icon} size={32} />
-                    <span className="font-body-sm text-[12px] leading-5 text-text-secondary max-w-[42ch]">
-                      {project.stack.slice(0, 4).join(" · ")}
-                    </span>
-                  </div>
-                </div>
-              )}
-              <p className="eyebrow text-text-muted">
+              <ProjectMedia project={project} />
+              <p className="mt-6 text-body-sm text-text-muted">
                 {project.category}
                 <span className="mx-1.5">&middot;</span>
                 {project.status}
               </p>
-              <h2 className="mt-2 text-[1.625rem] leading-tight font-semibold tracking-[-0.03em] text-text-primary">
+              <h2 className="mt-1.5 text-[1.75rem] leading-tight font-medium tracking-[-0.03em] text-text-primary">
                 <Link className="link-draw" href={`/projects/${project.slug}`}>
                   {project.title}
                 </Link>
               </h2>
 
-              <dl
-                className={cn(
-                  "grid gap-x-3 gap-y-4 my-5 py-4 border-y border-border-hairline",
-                  project.metrics.length === 2 ? "grid-cols-2" : "grid-cols-3",
-                )}
-              >
-                {project.metrics.map((metric) => (
-                  <div className="flex flex-col-reverse justify-end gap-0.5 min-w-0" key={metric.label}>
-                    {/* Labels wrap rather than truncate: at 390px a three-column
-                        row leaves ~100px per cell, and a clipped label like
-                        "Tenant Isolati…" says less than the full phrase. */}
-                    <dt className="font-body-sm text-body-sm text-text-muted text-pretty hyphens-auto">{metric.label}</dt>
-                    <dd
-                      className={cn(
-                        "font-headline-lg text-headline-lg tracking-tight truncate",
-                        metric.accent ? "text-signal-ink" : "text-text-primary",
-                      )}
-                      data-numeric
-                    >
-                      {metric.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <p className="mt-2 max-w-[58ch] text-body-md text-pretty text-text-secondary">{project.summary}</p>
 
-              <p className="font-body-md text-body-md text-text-secondary text-pretty">
-                {project.description}
-              </p>
+              {hasPicture(project) && (
+                <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+                  {project.metrics.map((metric) => (
+                    <div className="flex flex-col-reverse justify-end" key={metric.label}>
+                      <dt className="text-body-sm text-text-muted">{metric.label}</dt>
+                      <dd className="text-[1.25rem] leading-7 font-medium tracking-[-0.02em] text-text-primary" data-numeric>
+                        {metric.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
 
-              <div className="flex flex-wrap gap-1.5 mt-4 mb-5">
+              <div className="flex flex-wrap gap-1.5 mt-5 mb-4">
                 {project.stack.map((tech) => (
                   <Tag key={tech}>{tech}</Tag>
                 ))}
@@ -191,7 +153,7 @@ export function ProjectsBrowser() {
 
               <div className="flex items-center gap-1 mt-auto -ml-2 flex-wrap">
                 <Link
-                  className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-[3px] font-body-sm text-body-sm font-semibold text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                  className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-lg font-body-sm text-body-sm font-medium text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                   href={`/projects/${project.slug}`}
                 >
                   Case study
@@ -199,7 +161,7 @@ export function ProjectsBrowser() {
                 </Link>
                 {project.demo && (
                   <a
-                    className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-[3px] font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                    className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-lg font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                     href={project.demo}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -210,7 +172,7 @@ export function ProjectsBrowser() {
                 )}
                 {project.github && (
                   <a
-                    className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-[3px] font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                    className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-lg font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                     href={project.github}
                     rel="noopener noreferrer"
                     target="_blank"
@@ -221,7 +183,7 @@ export function ProjectsBrowser() {
                 )}
                 <button
                   aria-expanded={isOpen}
-                  className="inline-flex items-center gap-1 h-11 px-2 ml-auto rounded-[3px] font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                  className="inline-flex items-center gap-1 h-11 px-2 ml-auto rounded-lg font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                   onClick={() => setExpanded(isOpen ? null : project.slug)}
                   type="button"
                 >
@@ -239,7 +201,7 @@ export function ProjectsBrowser() {
                 className="overflow-hidden"
                 exit={{ height: 0, opacity: 0 }}
                 initial={{ height: 0, opacity: 0 }}
-                transition={{ duration: reduce ? 0 : 0.35, ease: EASE_OUT }}
+                transition={{ duration: reduce ? 0 : 0.25, ease: EASE_OUT }}
               >
               <div className="flex flex-col gap-3 mt-3 bg-surface-container-low p-4 rounded-xl">
                 <div>
@@ -283,7 +245,7 @@ export function ProjectsBrowser() {
           <EmptyState
             action={
               <button
-                className="h-10 px-4 rounded-[3px] bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary-container active:scale-[0.98] transition-all"
+                className="h-10 px-4 rounded-lg bg-primary text-on-primary font-body-sm text-body-sm font-medium hover:bg-primary-container active:scale-[0.98] transition-all"
                 onClick={() => setCategory("all")}
                 type="button"
               >
@@ -304,7 +266,7 @@ export function ProjectsBrowser() {
 export function ShippedStatus() {
   return (
     <span className="font-body-sm text-body-sm text-text-muted">
-      {systemCounts.built} systems built · {systemCounts.shipped} shipped
+      {systemCounts.built} systems built, {systemCounts.shipped} shipped
     </span>
   );
 }

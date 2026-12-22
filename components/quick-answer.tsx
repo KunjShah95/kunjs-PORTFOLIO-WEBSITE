@@ -15,11 +15,11 @@ export function QuickAnswer({
   source: { label: string; href: string }[];
 }) {
   return (
-    <dl className="rounded-2xl border border-border-hairline bg-surface-card p-5 md:p-6 flex flex-col gap-3">
-      <div className="flex flex-col gap-2">
-        <dt className="eyebrow text-signal-ink">Quick answer</dt>
+    <div className="rounded-2xl border border-border-hairline bg-surface-card p-5 md:p-6 flex flex-col gap-3">
+      <dl className="flex flex-col gap-2">
+        <dt className="eyebrow text-text-muted">Quick answer</dt>
         <dd className="font-body-md text-body-md text-text-primary max-w-[64ch]">{children}</dd>
-      </div>
+      </dl>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border-hairline pt-3 font-body-sm text-body-sm text-text-muted">
         <span>Source:</span>
         {source.map((entry, index) => (
@@ -43,6 +43,6 @@ export function QuickAnswer({
           </span>
         ))}
       </div>
-    </dl>
+    </div>
   );
 }

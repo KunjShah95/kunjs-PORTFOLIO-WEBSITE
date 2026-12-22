@@ -221,7 +221,7 @@ export function CommandPalette() {
           >
             <button
               aria-label="Close search"
-              className="absolute inset-0 cursor-default bg-primary/25 backdrop-blur-[2px]"
+              className="absolute inset-0 cursor-default bg-black/40"
               onClick={close}
               tabIndex={-1}
               type="button"

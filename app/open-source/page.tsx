@@ -288,7 +288,7 @@ export default async function OpenSourcePage() {
             <EmptyState
               action={
                 <a
-                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-[3px] border border-border-hairline bg-surface-card font-body-sm text-body-sm font-medium text-text-primary hover:border-text-muted transition-colors"
+                  className="inline-flex items-center gap-1.5 h-10 px-4 rounded-lg border border-border-hairline bg-surface-card font-body-sm text-body-sm font-medium text-text-primary hover:border-text-muted transition-colors"
                   href={MERGED_PRS_URL}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -382,7 +382,7 @@ export default async function OpenSourcePage() {
                 <span className="flex items-start gap-3 min-w-0">
                   <span className="min-w-0 flex flex-col gap-1">
                     <span className="flex items-center gap-2 flex-wrap">
-                      <span className="font-headline-md text-body-md text-text-primary font-semibold">
+                      <span className="font-headline-md text-body-md text-text-primary font-medium">
                         {item.label}
                       </span>
                     </span>

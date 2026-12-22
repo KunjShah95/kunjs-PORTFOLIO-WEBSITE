@@ -14,7 +14,7 @@ import { initialSubscribeState } from "@/app/writing/subscribe-state";
  * thing, because a bigger ask here would cost more signups than it collects.
  */
 const inputBase =
-  "w-full h-12 px-4 rounded-[3px] bg-surface text-text-primary font-body-sm text-body-sm placeholder:text-text-muted border border-border-hairline focus:outline-hidden focus:border-text-primary/25 focus:ring-4 focus:ring-text-primary/5 transition-[border-color,box-shadow] duration-200 aria-invalid:border-error/60";
+  "w-full h-12 px-4 rounded-lg bg-surface text-text-primary font-body-sm text-body-sm placeholder:text-text-muted border border-border-hairline focus:outline-hidden focus:border-text-primary/25 focus:ring-4 focus:ring-text-primary/5 transition-[border-color,box-shadow] duration-200 aria-invalid:border-error/60";
 
 export function EmailCapture({ className }: { className?: string }) {
   const [state, formAction, pending] = useActionState(
@@ -46,7 +46,7 @@ export function EmailCapture({ className }: { className?: string }) {
       <div className="grid gap-6 md:grid-cols-12 md:items-center">
         <div className="md:col-span-6 flex flex-col gap-2">
           <h2
-            className="text-[1.625rem] md:text-[1.875rem] leading-tight font-semibold tracking-[-0.03em] text-text-primary"
+            className="text-[1.625rem] md:text-[1.875rem] leading-tight font-medium tracking-[-0.03em] text-text-primary"
             id={headingId}
           >
             One email when something worth reading ships.
@@ -60,7 +60,7 @@ export function EmailCapture({ className }: { className?: string }) {
         <div className="md:col-span-6">
           {done ? (
             <p className="flex items-start gap-2.5 font-body-md text-body-md text-text-primary">
-              <span className="mt-[2px] shrink-0 text-signal-ink">
+              <span className="mt-[2px] shrink-0 text-accent-emerald-ink">
                 <Icon name="check_circle" size={18} />
               </span>
               {state.message}

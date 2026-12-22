@@ -19,7 +19,7 @@ import type { CommercialPage, CommercialSection } from "@/lib/commercial-pages";
 function SectionBody({ section }: { section: CommercialSection }) {
   if (section.kind === "paragraphs") {
     return (
-      <div className="mx-auto max-w-[68ch] flex flex-col gap-4 font-body-md text-body-md text-text-secondary">
+      <div className="max-w-[68ch] flex flex-col gap-4 font-body-md text-body-md text-text-secondary">
         {section.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -35,7 +35,7 @@ function SectionBody({ section }: { section: CommercialSection }) {
             className="flex gap-3 border-b border-border-hairline py-5 font-body-md text-body-md text-text-secondary"
             key={item}
           >
-            <Icon className="mt-0.5 shrink-0 text-signal-ink" name="check" size={16} />
+            <Icon className="mt-0.5 shrink-0 text-accent-emerald-ink" name="check" size={16} />
             <span>{item}</span>
           </li>
         ))}
@@ -106,7 +106,12 @@ function SectionBody({ section }: { section: CommercialSection }) {
   }
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-border-hairline">
+    <div
+      aria-label={section.caption}
+      className="overflow-x-auto rounded-2xl border border-border-hairline"
+      role="region"
+      tabIndex={0}
+    >
       <table className="w-full min-w-[40rem] border-collapse text-left">
         <caption className="sr-only">{section.caption}</caption>
         <thead>
@@ -207,7 +212,7 @@ export function CommercialPageView({ page }: { page: CommercialPage }) {
         ))}
 
         <PageSection meta="Answered plainly, before you write." title="Questions before you hire">
-          <div className="mx-auto max-w-3xl border-t border-border-hairline">
+          <div className="border-t border-border-hairline">
             {page.faqs.map((faq) => (
               <details className="group border-b border-border-hairline" key={faq.question}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-body-lg text-body-lg font-medium text-text-primary [&::-webkit-details-marker]:hidden">

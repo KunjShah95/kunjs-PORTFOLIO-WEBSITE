@@ -1,69 +1,60 @@
-import Image from "next/image";
 import Link from "next/link";
-import { HeroDemo } from "@/components/home/hero-demo";
-import { buttonStyles } from "@/components/ui/blocks";
-import { site } from "@/lib/site-data";
+import { Atmosphere } from "@/components/atmosphere/atmosphere";
+import { scenes } from "@/components/atmosphere/palettes";
+import { readableAddress } from "@/components/home/browser-window";
+import { HeroReel } from "@/components/home/hero-reel";
+import { Button } from "@/components/ui/button";
+import { projects } from "@/lib/site-data";
 
-/**
- * Name, one claim, one paragraph, the actions; beside them, the claim shown
- * happening. All server HTML except the scene.
- */
+const reel = ["onramp", "engineeros", "estate360", "archmind-ai", "lattice"];
+
+const items = reel.flatMap((slug) => {
+  const p = projects.find((project) => project.slug === slug);
+  return p?.video && p.demo
+    ? [{ slug, title: p.title, video: p.video, address: readableAddress(p.demo), summary: p.summary }]
+    : [];
+});
+
+/** The claim, who is making it, and the products running underneath. */
 export function Hero() {
   return (
-    <section
-      aria-labelledby="hero-title"
-      className="grid gap-12 pb-2 lg:grid-cols-12 lg:items-center lg:gap-x-12 scroll-mt-24"
-      id="about"
-    >
-      <div className="flex min-w-0 flex-col gap-6 lg:col-span-5">
-        <div className="flex items-center gap-3">
-          <Image
-            alt=""
-            className="pointer-events-none h-12 w-12 rounded-xl border border-border-hairline object-cover object-[54%_26%]"
-            draggable={false}
-            height={48}
-            priority
-            sizes="48px"
-            src="/images/kunj-portrait.jpg"
-            width={48}
-          />
-          <p className="flex flex-col">
-            <span className="text-[1.0625rem] leading-6 font-medium text-text-primary">{site.name}</span>
-            <span className="text-body-sm text-text-muted">AI engineer in Ahmedabad</span>
-          </p>
+    <section aria-labelledby="hero-title" className="relative p-2" id="about">
+      <div className="relative isolate overflow-hidden rounded-3xl">
+        <Atmosphere {...scenes.hero} className="-z-10" flute={38} mode="drift" rise={0.6} seed={2} />
+
+        <div className="mx-auto w-full max-w-[82rem] px-4 pt-28 md:px-8 md:pt-36 lg:px-10">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <h1
+              className="settle max-w-[15ch] text-[clamp(2.75rem,1.5rem+4.6vw,5.5rem)] leading-[0.98] font-medium tracking-[-0.04em] text-text-primary lg:col-span-8"
+              id="hero-title"
+            >
+              I build AI agents and check what they actually did.
+            </h1>
+            <div className="settle flex flex-col gap-6 lg:col-span-4 lg:pb-2" style={{ "--settle": "60ms" } as React.CSSProperties}>
+              <p className="max-w-[40ch] text-body-lg text-text-primary/85">
+                I&apos;m Kunj Shah, an AI engineer in Ahmedabad. I make agents,
+                document search and full-stack AI apps, and I&apos;m open to
+                full-time roles and a few freelance builds.
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                <Button asChild>
+                  <Link data-track="Contact CTA Clicked" data-track-from="hero" href="/contact">
+                    Get in touch
+                  </Link>
+                </Button>
+                <Button asChild variant="glass">
+                  <a data-track="Resume Clicked" data-track-from="hero" href="/kunjshah_cv.pdf" rel="noopener" target="_blank">
+                    View resume
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="settle mt-12 pb-4 md:mt-16 md:pb-10" style={{ "--settle": "120ms" } as React.CSSProperties}>
+            <HeroReel items={items} />
+          </div>
         </div>
-
-        <h1
-          className="text-[clamp(2rem,1.55rem+1.7vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-text-primary"
-          id="hero-title"
-        >
-          I build AI agents and check what they actually did.
-        </h1>
-
-        <p className="max-w-[50ch] text-[1.0625rem] leading-[1.65] text-text-secondary">
-          Agents, document search and full-stack AI apps. I&apos;m open to
-          full-time AI roles, and I take on{" "}
-          <Link className="link-dots text-text-primary" data-track="Freelance Path Clicked" data-track-from="hero" href="/freelance">
-            freelance builds
-          </Link>
-          .
-        </p>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <Link className={buttonStyles.primary} data-track="Hero Work Clicked" data-track-from="hero" href="#work">
-            See my work
-          </Link>
-          <a className={buttonStyles.secondary} data-track="Resume Clicked" data-track-from="hero" href="/kunjshah_cv.pdf" rel="noopener" target="_blank">
-            View resume
-          </a>
-          <Link className={buttonStyles.link} data-track="Contact CTA Clicked" data-track-from="hero" href="/contact#inquiryForm">
-            Get in touch
-          </Link>
-        </div>
-      </div>
-
-      <div className="min-w-0 lg:col-span-7">
-        <HeroDemo />
       </div>
     </section>
   );

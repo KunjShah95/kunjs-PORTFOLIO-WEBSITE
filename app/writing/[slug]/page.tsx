@@ -71,7 +71,7 @@ export async function generateMetadata(
     publishedTime: essay.date,
     authors: [{ name: site.name, url: `${ORIGIN}/` }],
     image: {
-      url: essay.image ?? `${ORIGIN}/og-image-v3.png`,
+      url: essay.image ?? `${ORIGIN}/og-image-v4.png`,
       width: 1200,
       height: 630,
       alt: essay.title,
@@ -300,15 +300,13 @@ export default async function EssayPage(props: PageProps<"/writing/[slug]">) {
 
         {/* ----------------------------------------------------- people also ask */}
         {paa.length > 0 && (
-          <div className="mx-auto w-full max-w-[68ch]">
-            <PeopleAlsoAsk items={paa} />
-          </div>
+          <PeopleAlsoAsk items={paa} />
         )}
 
         {/* ------------------------------------------------- built, not just written */}
         <section aria-labelledby="built-title" className="flex flex-col gap-5">
-          <div className="flex items-baseline justify-between gap-4 border-t border-text-primary pt-4">
-            <h2 className="font-headline-lg text-headline-lg text-text-primary" id="built-title">
+          <div className="flex items-baseline justify-between gap-4 pb-2">
+            <h2 className="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-[1.08] font-medium tracking-[-0.035em] text-text-primary" id="built-title">
               {matched.length > 0 ? "See it running" : "Systems I've shipped"}
             </h2>
             <Link
@@ -352,8 +350,8 @@ export default async function EssayPage(props: PageProps<"/writing/[slug]">) {
         {/* ------------------------------------------------------ read next */}
         {(newer || older) && (
           <section aria-label="More essays" className="flex flex-col gap-5">
-            <div className="flex items-baseline justify-between gap-4 border-t border-text-primary pt-4">
-              <h2 className="font-headline-lg text-headline-lg text-text-primary">Read next</h2>
+            <div className="flex items-baseline justify-between gap-4 pb-2">
+              <h2 className="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-[1.08] font-medium tracking-[-0.035em] text-text-primary">Read next</h2>
               <Link
                 className="font-body-sm text-body-sm text-text-muted hover:text-text-primary transition-colors"
                 href="/writing"
@@ -390,8 +388,8 @@ export default async function EssayPage(props: PageProps<"/writing/[slug]">) {
         {/* -------------------------------------------------------- related */}
         {related.length > 0 && (
           <section aria-label="Related essays" className="flex flex-col gap-5">
-            <div className="flex items-baseline justify-between gap-4 border-t border-text-primary pt-4">
-              <h2 className="font-headline-lg text-headline-lg text-text-primary">More on this</h2>
+            <div className="flex items-baseline justify-between gap-4 pb-2">
+              <h2 className="text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-[1.08] font-medium tracking-[-0.035em] text-text-primary">More on this</h2>
             </div>
             <ul className="flex flex-col">
               {related.map((entry) => (

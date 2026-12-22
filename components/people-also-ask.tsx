@@ -17,13 +17,14 @@ export function PeopleAlsoAsk({
   if (items.length === 0) return null;
 
   return (
-    <section aria-labelledby="paa-title" className="flex flex-col gap-5" id="people-also-ask">
-      <div className="border-t border-text-primary pt-4">
-        <h2 className="font-headline-lg text-headline-lg text-text-primary" id="paa-title">
-          {title}
-        </h2>
-      </div>
-      <div className="border-t border-border-hairline">
+    <section aria-labelledby="paa-title" className="grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-7 lg:grid-cols-12" id="people-also-ask">
+      <h2
+        className="self-start text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] leading-[1.08] font-medium tracking-[-0.035em] text-text-primary lg:sticky lg:top-28 lg:col-span-4"
+        id="paa-title"
+      >
+        {title}
+      </h2>
+      <div className="border-t border-border-hairline lg:col-span-8">
         {items.map((item) => (
           <details className="group border-b border-border-hairline" key={item.question}>
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-body-lg text-body-lg font-medium text-text-primary [&::-webkit-details-marker]:hidden">

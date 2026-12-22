@@ -9,7 +9,7 @@ const eslintConfig = [
   ...nextCoreWebVitals,
   ...nextTypescript,
   {
-    ignores: [".next/**", "node_modules/**", "next-env.d.ts", ".archive/**", "components/stageshow/kit/**"],
+    ignores: [".next/**", "node_modules/**", "next-env.d.ts", ".archive/**"],
   },
 ];
 

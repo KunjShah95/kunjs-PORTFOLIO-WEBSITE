@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#2B2622"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#BE7B52" stroke-opacity="0.5" stroke-width="2"/>
-  <text x="32" y="43" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#FFFCF8" text-anchor="middle">KS</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d2da"/><stop offset=".6" stop-color="#f7dcc0"/></linearGradient><clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#c)"><rect width="64" height="64" fill="url(#s)"/><circle cx="42" cy="27" r="7" fill="#fff6e4"/><path d="M0 40 13 32v5l12-8v6l13 1v-4l13 5v-5l13 6v26H0z" fill="#6f939c"/><path d="M0 52l13-7v4l12-6v5l13-3v5l13-8v6l13-4v20H0z" fill="#12343d"/></g></svg>

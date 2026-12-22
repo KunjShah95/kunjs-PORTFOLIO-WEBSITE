@@ -26,7 +26,7 @@ import { EASE_OUT, inView } from '@/lib/motion';
 export function Reveal({
   children,
   delay = 0,
-  y = 18,
+  y = 10,
   className,
   as: Tag = 'div',
   "aria-labelledby": labelledBy,
@@ -58,7 +58,7 @@ export function Reveal({
       initial={{ y }}
       whileInView={{ y: 0 }}
       viewport={inView}
-      transition={{ duration: 0.72, ease: EASE_OUT, delay }}
+      transition={{ duration: 0.5, ease: EASE_OUT, delay }}
     >
       {children}
     </M>

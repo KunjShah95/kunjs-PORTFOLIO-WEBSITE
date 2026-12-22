@@ -247,7 +247,7 @@ export default function AiDeveloperAhmedabadPage() {
           <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 font-body-sm text-body-sm text-text-secondary">
             {pricingIncludes.map((item) => (
               <li className="inline-flex items-center gap-1.5" key={item}>
-                <Icon className="text-signal-ink" name="check" size={14} />
+                <Icon className="text-accent-emerald-ink" name="check" size={14} />
                 {item}
               </li>
             ))}
@@ -271,7 +271,7 @@ export default function AiDeveloperAhmedabadPage() {
 
         {/* ------------------------------------------------------------ faq */}
         <PageSection meta="Asked by people searching for a developer nearby." title="Questions">
-          <div className="mx-auto max-w-3xl border-t border-border-hairline">
+          <div className="border-t border-border-hairline">
             {localFaqs.map((faq) => (
               <details className="group border-b border-border-hairline" key={faq.question}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-body-lg text-body-lg font-medium text-text-primary [&::-webkit-details-marker]:hidden">

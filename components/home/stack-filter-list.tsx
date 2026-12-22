@@ -20,7 +20,7 @@ export function StackFilterList({ groups }: { groups: Group[] }) {
           <button
             aria-pressed={i === selected}
             className={cn(
-              "h-10 rounded-[3px] border px-3.5 font-body-sm text-body-sm transition-colors",
+              "h-10 rounded-lg border px-3.5 font-body-sm text-body-sm transition-colors",
               i === selected
                 ? "border-primary bg-primary text-on-primary"
                 : "border-border-hairline text-text-secondary hover:border-text-muted hover:text-text-primary",
@@ -32,7 +32,7 @@ export function StackFilterList({ groups }: { groups: Group[] }) {
             type="button"
           >
             {g.name}
-            <span className="ml-2 opacity-60" data-numeric>
+            <span className="ml-2 opacity-80" data-numeric>
               {g.projects.length}
             </span>
           </button>

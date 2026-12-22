@@ -25,10 +25,10 @@ const tile =
 
 export function DirectLines() {
   return (
-    <section aria-label="Direct contact" className="mx-auto flex w-full max-w-3xl flex-col gap-3">
+    <section aria-label="Direct contact" className="flex w-full flex-col gap-4">
       <p className="flex items-center gap-2 font-body-sm text-body-sm text-text-secondary">
         <StatusDot className="bg-accent-emerald" />
-        Booking new projects &middot; {site.location} ({site.timezone}), working remotely
+        Booking new projects from {site.location} ({site.timezone}), working remotely
       </p>
 
       {/* One tile when only the address is published, three when a number is:

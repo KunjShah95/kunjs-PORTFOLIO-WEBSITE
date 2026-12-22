@@ -6,8 +6,8 @@
  *
  *   1. No console errors / page errors on any route (the `strict` LazyMotion
  *      guard throws if any component still reaches for the full `motion`).
- *   2. The header pill and bottom-nav pill are present and move to the right
- *      item after a client-side navigation.
+ *   2. The header marks the current page and follows a client navigation, the
+ *      hero reel swaps recordings, and the phone menu opens and closes.
  *   3. The projection-scoped pills on /projects and /skills still render.
  *   4. Content is actually painted (not a blank shell).
  *
@@ -48,9 +48,9 @@ async function open(viewport) {
   });
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
   page.on("response", (r) => {
-    // Vercel's analytics script only exists on a deployed host, so it 404s
+    // Vercel's analytics scripts only exist on a deployed host, so they 404
     // under `next start` regardless of the code under test.
-    if (r.status() >= 400 && !r.url().includes("/_vercel/insights")) {
+    if (r.status() >= 400 && !r.url().includes("/_vercel/")) {
       failed.push(`${r.status()} ${r.url()}`);
     }
   });
@@ -68,7 +68,7 @@ console.log(`\ndesktop ${DESKTOP.width}x${DESKTOP.height}`);
   for (const route of ROUTES) {
     errors.length = 0;
     failed.length = 0;
-    await page.goto(`${BASE}${route}`, { waitUntil: "networkidle", timeout: 60000 });
+    await page.goto(`${BASE}${route}`, { waitUntil: "load", timeout: 60000 });
     await page.waitForTimeout(600);
     check(`no errors on ${route}`, errors.length === 0 && failed.length === 0, [...errors, ...failed].slice(0, 2).join(" | "));
     failed.forEach((f) => notFound.add(f));
@@ -81,36 +81,27 @@ console.log(`\ndesktop ${DESKTOP.width}x${DESKTOP.height}`);
     [...notFound].slice(0, 5).forEach((f) => console.log(`        ${f}`));
   }
 
-  // The header pill exists on a route whose desktop item is active, and must
-  // track it across a client-side navigation.
-  await page.goto(`${BASE}/projects`, { waitUntil: "networkidle" });
-  await page.waitForTimeout(800);
-  const HEAD_PILL = "nav[aria-label='Primary'] ul > span[aria-hidden='true']";
-  check("header pill is mounted on /projects", (await page.locator(HEAD_PILL).count()) > 0);
-
-  const before = await pillBox(page, HEAD_PILL);
+  // The current page is marked in the header and follows a client navigation.
+  await page.goto(`${BASE}/projects`, { waitUntil: "load" });
+  const CURRENT = "nav[aria-label='Primary'] a[aria-current='page']";
+  check("header marks Work on /projects", (await page.locator(CURRENT).innerText()) === "Work");
   await page.locator("nav[aria-label='Primary'] a", { hasText: "Experience" }).first().click();
   await page.waitForURL("**/experience", { timeout: 30000 });
-  await page.waitForTimeout(1200);
-  const after = await pillBox(page, HEAD_PILL);
+  check("header mark follows a navigation", (await page.locator(CURRENT).innerText()) === "Experience");
+
+  // Hero reel: a tab click swaps the recording in the window.
+  // Waits for load, not idle: prefetches cancelled by leaving the last page are
+  // never reported as finished, so the network can look busy forever.
+  await page.goto(`${BASE}/`, { waitUntil: "load" });
+  await page.waitForTimeout(800);
+  await page.getByRole("tab", { name: "Estate360" }).click();
   check(
-    "header pill moves after nav",
-    !!before && !!after && Math.abs(after.x - before.x) > 4,
-    before && after ? `x ${Math.round(before.x)} -> ${Math.round(after.x)}` : "pill missing"
+    "hero tab swaps the recording",
+    (await page.locator("[role='tabpanel'][data-state='active'] video source").first().getAttribute("src")) === "/videos/estate360.webm"
   );
 
-  // Pill must not sit on top of the label text.
-  if (after) {
-    const link = await page.locator("nav[aria-label='Primary'] a[aria-current='page']").first().boundingBox();
-    check(
-      "pill lines up with the active link",
-      !!link && Math.abs(after.x - link.x) < 3 && Math.abs(after.width - link.width) < 3,
-      link ? `pill x=${Math.round(after.x)} w=${Math.round(after.width)} | link x=${Math.round(link.x)} w=${Math.round(link.width)}` : "no active link"
-    );
-  }
-
   // Filter pills sit directly in the filter rail and must track the selection.
-  await page.goto(`${BASE}/projects`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/projects`, { waitUntil: "load" });
   await page.waitForTimeout(800);
   const PROJ_PILL = "div[aria-label='Filter projects'] > span[aria-hidden='true']";
   check("project filter pill renders", (await page.locator(PROJ_PILL).count()) > 0);
@@ -124,7 +115,7 @@ console.log(`\ndesktop ${DESKTOP.width}x${DESKTOP.height}`);
     projBefore && projAfter ? `x ${Math.round(projBefore.x)} -> ${Math.round(projAfter.x)}` : "pill missing"
   );
 
-  await page.goto(`${BASE}/skills`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/skills`, { waitUntil: "load" });
   await page.waitForTimeout(800);
   const STACK_PILL = "div[aria-label='Filter stack by discipline'] > span[aria-hidden='true']";
   check("stack filter pill renders", (await page.locator(STACK_PILL).count()) > 0);
@@ -145,31 +136,23 @@ console.log(`\ndesktop ${DESKTOP.width}x${DESKTOP.height}`);
 console.log(`\nmobile ${MOBILE.width}x${MOBILE.height}`);
 {
   const { context, page, errors } = await open(MOBILE);
-  await page.goto(`${BASE}/projects`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto(`${BASE}/projects`, { waitUntil: "load", timeout: 60000 });
   await page.waitForTimeout(800);
   check("no errors on mobile", errors.length === 0, errors.slice(0, 2).join(" | "));
 
-  const TAB_PILL = "nav[aria-label='Tab bar'] ul > span[aria-hidden='true']";
-  const tabPill = page.locator(TAB_PILL).first();
-  const before = await tabPill.boundingBox().catch(() => null);
-  check("tab pill is mounted on /projects", !!before, before ? `x=${Math.round(before.x)}` : "not found");
-
-  await page.locator("nav[aria-label='Tab bar'] a", { hasText: "Experience" }).first().click();
+  // Menu: opens, closes on Escape with focus back on its button, navigates.
+  const trigger = page.getByRole("button", { name: "Open menu" });
+  await trigger.click();
+  check("menu opens", await page.getByRole("dialog").isVisible());
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "detached", timeout: 3000 }).catch(() => {});
+  check("Escape closes the menu", (await page.getByRole("dialog").count()) === 0);
+  check("focus returns to the menu button", await trigger.evaluate((el) => el === document.activeElement));
+  await trigger.click();
+  await page.getByRole("dialog").getByRole("link", { name: "Experience" }).click();
   await page.waitForURL("**/experience", { timeout: 30000 });
-  await page.waitForTimeout(1200);
-  const after = await tabPill.boundingBox().catch(() => null);
-  check(
-    "tab pill moves after nav",
-    !!before && !!after && Math.abs(after.x - before.x) > 4,
-    before && after ? `x ${Math.round(before.x)} -> ${Math.round(after.x)}` : "pill missing"
-  );
-
-  const link = await page.locator("nav[aria-label='Tab bar'] a[aria-current='page']").first().boundingBox();
-  check(
-    "tab pill is inset inside the active tab",
-    !!after && !!link && after.x > link.x && after.x + after.width < link.x + link.width,
-    link && after ? `pill x=${Math.round(after.x)} w=${Math.round(after.width)} | tab x=${Math.round(link.x)} w=${Math.round(link.width)}` : "missing"
-  );
+  await page.getByRole("dialog").waitFor({ state: "detached", timeout: 3000 }).catch(() => {});
+  check("menu closes after navigating", (await page.getByRole("dialog").count()) === 0);
   await context.close();
 }
 
