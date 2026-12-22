@@ -2,7 +2,11 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { Icon } from "@/components/icon";
 import { cn } from "@/lib/utils";
+
+/** Phones list this many, then link to the full archive. */
+const PHONE_ROWS = 5;
 
 type Row = { slug: string; title: string; summary: string; status: string; poster: ReactNode };
 
@@ -59,7 +63,7 @@ export function ProjectIndex({ rows }: { rows: readonly Row[] }) {
     <div className="relative" onPointerLeave={() => setActive(null)} ref={listRef}>
       <ul className="border-t border-border-hairline">
         {rows.map((row, i) => (
-          <li className="border-b border-border-hairline" key={row.slug} onPointerEnter={() => setActive(i)}>
+          <li className={cn("border-b border-border-hairline", i >= PHONE_ROWS && "max-md:hidden")} key={row.slug} onPointerEnter={() => setActive(i)}>
             <Link
               className={cn(
                 "grid gap-x-10 gap-y-1 py-5 transition-opacity duration-200 md:grid-cols-12 md:items-baseline",
@@ -76,6 +80,15 @@ export function ProjectIndex({ rows }: { rows: readonly Row[] }) {
           </li>
         ))}
       </ul>
+      {rows.length > PHONE_ROWS && (
+        <Link
+          className="flex h-14 items-center justify-between text-body-md font-medium text-text-primary md:hidden"
+          href="/projects"
+        >
+          {rows.length - PHONE_ROWS} more projects
+          <Icon name="arrow_forward" size={16} />
+        </Link>
+      )}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-0 z-10 hidden h-52 w-80 md:block"

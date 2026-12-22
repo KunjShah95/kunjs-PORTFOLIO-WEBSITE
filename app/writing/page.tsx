@@ -90,7 +90,7 @@ export default function WritingPage() {
           <div className="flex flex-col gap-12 md:gap-16">
             {/* latest essay, given the room */}
             <Link
-              className="group relative isolate flex min-h-[32rem] flex-col justify-between gap-10 overflow-hidden rounded-3xl p-5 md:min-h-[36rem] md:p-10"
+              className="group relative isolate flex min-h-[28rem] flex-col justify-between gap-10 overflow-hidden rounded-3xl p-5 md:min-h-[36rem] md:p-10"
               href={`/writing/${featured.slug}`}
             >
               <Atmosphere {...scenes.hero} className="-z-10" flute={36} rise={0.2} seed={4} />
@@ -113,8 +113,9 @@ export default function WritingPage() {
               </span>
             </Link>
 
-            {/* categories, as a filter for the list below */}
-            <Reveal as="section" aria-label="Essay categories" className="flex flex-wrap items-center gap-2">
+            {/* What the archive covers. Labels, not controls, so phones skip them:
+                there they read as buttons that do nothing. */}
+            <Reveal as="section" aria-label="Essay categories" className="hidden flex-wrap items-center gap-2 md:flex">
               {ESSAY_CATEGORIES.map((category) => {
                 const count = essays.filter((essay) => essay.category === category.id).length;
                 return (
@@ -171,8 +172,8 @@ export default function WritingPage() {
 function EssayRow({ essay }: { essay: Essay }) {
   return (
     <li className="border-b border-border-hairline">
-      <div className="grid gap-x-8 gap-y-3 py-6 md:py-7 grid-cols-[minmax(0,1fr)_5.5rem] md:grid-cols-[8rem_minmax(0,1fr)_9rem] md:items-center">
-        <span className="col-span-2 md:col-span-1 flex md:flex-col gap-x-3 gap-y-1 font-body-sm text-body-sm text-text-muted">
+      <div className={cn("grid gap-x-5 gap-y-2 py-5 md:gap-x-8 md:gap-y-3 md:py-7", essay.image && "grid-cols-[minmax(0,1fr)_5.5rem]", "md:grid-cols-[8rem_minmax(0,1fr)_9rem] md:items-center")}>
+        <span className="col-span-full md:col-span-1 flex md:flex-col gap-x-3 gap-y-1 font-body-sm text-body-sm text-text-muted">
           <time className="font-label-meta font-label-meta text-label-meta text-text-secondary" dateTime={essay.date}>
             {essayDateLabel(essay.date)}
           </time>
@@ -188,7 +189,7 @@ function EssayRow({ essay }: { essay: Essay }) {
           <span className="font-body-md text-body-md text-text-secondary line-clamp-2 max-w-[62ch]">
             {essay.excerpt}
           </span>
-          <span className="flex flex-wrap items-center gap-2 font-body-sm text-body-sm text-text-muted">
+          <span className="hidden flex-wrap items-center gap-2 font-body-sm text-body-sm text-text-muted md:flex">
             <span>{essayCategoryLabel(essay.category)}</span>
             <span className="text-border-dotted">·</span>
             {essay.mediumUrl ? (

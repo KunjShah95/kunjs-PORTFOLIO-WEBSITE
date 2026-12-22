@@ -83,7 +83,7 @@ export function ServiceLanding({ page }: { page: ResolvedServicePage }) {
                 <h2 className="font-headline-md text-headline-md text-text-primary text-balance">{step.title}</h2>
                 <p className="font-body-md text-body-md text-text-secondary">{step.body}</p>
                 <Link
-                  className="mt-auto pt-1 w-fit font-body-sm text-body-sm font-medium text-text-primary link-dots"
+                  className={`${buttonStyles.link} mt-auto self-start`}
                   href={`/projects/${step.slug}`}
                 >
                   Proof: {titleOf(step.slug)}

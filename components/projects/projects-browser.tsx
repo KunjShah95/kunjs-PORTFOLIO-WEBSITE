@@ -104,7 +104,7 @@ export function ProjectsBrowser() {
 
       <motion.section
         aria-label="Project list"
-        className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-16 pt-8 md:gap-y-20 lg:grid-cols-2"
+        className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-14 pt-8 md:grid-cols-2 lg:gap-y-20"
       >
         <AnimatePresence initial={false}>
         {visible.map((project) => {
@@ -125,7 +125,7 @@ export function ProjectsBrowser() {
                 {project.status}
               </p>
               <h2 className="mt-1.5 text-[1.75rem] leading-tight font-medium tracking-[-0.03em] text-text-primary">
-                <Link className="link-draw" href={`/projects/${project.slug}`}>
+                <Link className="link-draw max-sm:inline-flex max-sm:min-h-11 max-sm:items-center" href={`/projects/${project.slug}`}>
                   {project.title}
                 </Link>
               </h2>
@@ -133,7 +133,7 @@ export function ProjectsBrowser() {
               <p className="mt-2 max-w-[58ch] text-body-md text-pretty text-text-secondary">{project.summary}</p>
 
               {hasPicture(project) && (
-                <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+                <dl className="mt-5 grid grid-cols-3 gap-x-4 gap-y-3 lg:flex lg:flex-wrap lg:gap-x-8">
                   {project.metrics.map((metric) => (
                     <div className="flex flex-col-reverse justify-end" key={metric.label}>
                       <dt className="text-body-sm text-text-muted">{metric.label}</dt>
@@ -145,13 +145,13 @@ export function ProjectsBrowser() {
                 </dl>
               )}
 
-              <div className="flex flex-wrap gap-1.5 mt-5 mb-4">
+              <div className="mt-5 mb-4 hidden flex-wrap gap-1.5 lg:flex">
                 {project.stack.map((tech) => (
                   <Tag key={tech}>{tech}</Tag>
                 ))}
               </div>
 
-              <div className="flex items-center gap-1 mt-auto -ml-2 flex-wrap">
+              <div className="flex items-center gap-1 mt-auto -ml-2 flex-wrap max-lg:pt-2">
                 <Link
                   className="group/btn inline-flex items-center gap-1 h-11 px-2 rounded-lg font-body-sm text-body-sm font-medium text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                   href={`/projects/${project.slug}`}
@@ -183,7 +183,7 @@ export function ProjectsBrowser() {
                 )}
                 <button
                   aria-expanded={isOpen}
-                  className="inline-flex items-center gap-1 h-11 px-2 ml-auto rounded-lg font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
+                  className="inline-flex max-lg:hidden items-center gap-1 h-11 px-2 ml-auto rounded-lg font-body-sm text-body-sm font-medium text-text-secondary hover:text-text-primary hover:bg-surface-container active:scale-[0.97] transition-all"
                   onClick={() => setExpanded(isOpen ? null : project.slug)}
                   type="button"
                 >
@@ -253,7 +253,7 @@ export function ProjectsBrowser() {
               </button>
             }
             body="Nothing is filed under this category yet. The full archive has everything else."
-            className="lg:col-span-2"
+            className="md:col-span-2"
             title="No projects here yet."
           />
         )}

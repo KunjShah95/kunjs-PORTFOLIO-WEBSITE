@@ -20,8 +20,10 @@ export function ProjectMedia({ project, large = false }: { project: Project; lar
   return (
     <div
       className={cn(
-        "relative isolate flex flex-col justify-end overflow-hidden rounded-3xl px-4 pt-10 md:px-10 md:pt-12",
-        large ? "md:px-14 md:pt-20 lg:px-24" : "sm:aspect-[8/5.6]",
+        "relative isolate flex flex-col justify-end overflow-hidden rounded-3xl px-4 pt-8",
+        large
+          ? "md:px-14 md:pt-20 lg:px-24"
+          : "sm:aspect-[8/5.6] sm:px-10 sm:pt-12 md:max-lg:aspect-[8/9] md:max-lg:px-5 md:max-lg:pt-6",
       )}
     >
       <Atmosphere {...palettes} className="-z-10" flute={large ? 38 : 30} rise={0.5} seed={seed} />

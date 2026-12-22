@@ -79,7 +79,7 @@ export function CopyEmailRow({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-2 h-11 pl-3.5 pr-1 rounded-lg border border-border-hairline bg-surface",
+        "flex items-center justify-between gap-2 h-12 sm:h-11 pl-3.5 pr-1 rounded-lg border border-border-hairline bg-surface",
         className,
       )}
     >
@@ -88,7 +88,7 @@ export function CopyEmailRow({ className }: { className?: string }) {
       </span>
       <button
         aria-label={copied ? "Email copied" : "Copy email address"}
-        className="inline-flex items-center gap-1.5 h-9 px-3 rounded-md bg-surface-card text-text-primary font-body-sm text-body-sm font-medium border border-border-hairline hover:border-text-muted transition-colors shrink-0"
+        className="inline-flex items-center gap-1.5 h-10 sm:h-9 px-3.5 sm:px-3 rounded-md bg-surface-card text-text-primary font-body-sm text-body-sm font-medium border border-border-hairline hover:border-text-muted transition-colors shrink-0"
         onClick={copy}
         type="button"
       >

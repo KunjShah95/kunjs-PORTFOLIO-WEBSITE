@@ -15,13 +15,13 @@ import { site } from "@/lib/site-data";
  * This replaces a single copy-the-address row that sat above the form. The
  * form is still here, one screen down; this is for the visitor who already
  * knows what they want and should not have to write three paragraphs to get
- * it. Every tile is a full tap target on a phone.
+ * it. On a phone the tiles fold into one short list, so the form is closer.
  *
  * Call and WhatsApp render only when a number is configured — a dead tel:
  * link is worse than no phone number at all.
  */
 const tile =
-  "group flex min-w-0 flex-col gap-1 rounded-2xl border border-border-hairline bg-surface-card p-5 transition-colors hover:border-text-muted";
+  "group flex min-w-0 gap-1 border-border-hairline bg-surface-card transition-colors hover:border-text-muted max-sm:min-h-14 max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:border-b max-sm:px-4 max-sm:last:border-b-0 sm:flex-col sm:rounded-2xl sm:border sm:p-5";
 
 export function DirectLines() {
   return (
@@ -33,7 +33,7 @@ export function DirectLines() {
 
       {/* One tile when only the address is published, three when a number is:
           a lone 1/3-width card would read like a missing option. */}
-      <div className={hasPhone ? "grid gap-2 sm:grid-cols-3" : "flex flex-col gap-2"}>
+      <div className={hasPhone ? "grid overflow-hidden max-sm:rounded-2xl max-sm:border max-sm:border-border-hairline sm:grid-cols-3 sm:gap-2" : "flex flex-col gap-2"}>
         <a
           className={tile}
           data-track="Email Clicked"
@@ -44,7 +44,7 @@ export function DirectLines() {
           <span className="font-body-md text-body-md font-medium text-text-primary break-all">
             {site.email}
           </span>
-          <span className="font-body-sm text-body-sm text-text-muted">
+          <span className="hidden font-body-sm text-body-sm text-text-muted sm:block">
             Reply within one working day
           </span>
         </a>
@@ -60,7 +60,7 @@ export function DirectLines() {
             <span className="font-body-md text-body-md font-medium text-text-primary">
               {phoneLabel}
             </span>
-            <span className="font-body-sm text-body-sm text-text-muted">
+            <span className="hidden font-body-sm text-body-sm text-text-muted sm:block">
               Straight through to me in IST
             </span>
           </a>
@@ -79,7 +79,7 @@ export function DirectLines() {
             <span className="font-body-md text-body-md font-medium text-text-primary">
               {phoneLabel}
             </span>
-            <span className="font-body-sm text-body-sm text-text-muted">
+            <span className="hidden font-body-sm text-body-sm text-text-muted sm:block">
               Opens a message with the details already written
             </span>
           </a>

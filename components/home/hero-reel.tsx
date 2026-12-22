@@ -6,6 +6,8 @@ import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { BrowserWindow } from "@/components/home/browser-window";
 import { Icon } from "@/components/icon";
+import { demoFocus, PHONE_MEDIA, savesData } from "@/lib/demo-video";
+import { cn } from "@/lib/utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export type ReelItem = {
@@ -24,14 +26,15 @@ export type ReelItem = {
  */
 export function HeroReel({ items }: { items: readonly ReelItem[] }) {
   const [current, setCurrent] = useState(items[0].slug);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  // State, not a ref: a tab's panel can mount after `current` changes, and
+  // playback has to start when the element arrives.
+  const [video, setVideo] = useState<HTMLVideoElement | null>(null);
   const barRef = useRef<HTMLSpanElement>(null);
   const counted = useRef(new Set<string>());
   const active = items.find((item) => item.slug === current) ?? items[0];
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!video || savesData() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let raf = 0;
     const paint = () => {
@@ -60,7 +63,7 @@ export function HeroReel({ items }: { items: readonly ReelItem[] }) {
       cancelAnimationFrame(raf);
       observer.disconnect();
     };
-  }, [current]);
+  }, [current, video]);
 
   const next = () => {
     const i = items.findIndex((item) => item.slug === current);
@@ -103,25 +106,27 @@ export function HeroReel({ items }: { items: readonly ReelItem[] }) {
       {items.map((item, i) => (
         <TabsContent key={item.slug} value={item.slug}>
           <BrowserWindow address={item.address}>
-            <div className="relative aspect-[8/5] overflow-hidden bg-surface-container">
+            <div className="relative aspect-[6/5] overflow-hidden sm:aspect-[8/5] bg-surface-container">
               <Image
                 alt={`${item.title}: ${item.summary}`}
-                className="object-cover object-top"
+                className={cn("object-cover", demoFocus(item.video))}
                 fill
                 priority={i === 0}
-                sizes="(min-width: 1360px) 1180px, 94vw"
+                sizes="(min-width: 1360px) 1180px, (min-width: 640px) 94vw, 125vw"
                 src={`${item.video}.webp`}
               />
               <video
                 aria-hidden="true"
-                className="absolute inset-0 size-full object-cover object-top"
+                className={cn("absolute inset-0 size-full object-cover", demoFocus(item.video))}
                 muted
                 onEnded={next}
                 playsInline
                 preload="none"
-                ref={videoRef}
+                ref={setVideo}
                 tabIndex={-1}
               >
+                <source media={PHONE_MEDIA} src={`${item.video}-phone.webm`} type="video/webm" />
+                <source media={PHONE_MEDIA} src={`${item.video}-phone.mp4`} type="video/mp4" />
                 <source src={`${item.video}.webm`} type="video/webm" />
                 <source src={`${item.video}.mp4`} type="video/mp4" />
               </video>

@@ -21,11 +21,11 @@ export function StatStrip({
   className?: string;
 }) {
   const wide =
-    items.length >= 5 ? "md:grid-cols-5" : items.length === 4 ? "md:grid-cols-4" : items.length === 3 ? "sm:grid-cols-3" : "";
+    items.length >= 5 ? "md:grid-cols-5" : items.length === 4 ? "md:grid-cols-4" : items.length === 3 ? "grid-cols-3" : "";
   return (
     <div
       className={cn(
-        "grid grid-cols-2 gap-x-6 gap-y-8",
+        "grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6",
         wide,
         tone === "card" && "rounded-2xl bg-surface-container p-6 md:p-8",
         className,
@@ -35,12 +35,12 @@ export function StatStrip({
         const content = (
           <>
             <CountUp
-              className="text-[clamp(2.25rem,1.7rem+1.6vw,3.25rem)] leading-none font-medium tracking-[-0.045em] text-text-primary"
+              className="text-[clamp(1.875rem,1.4rem+2vw,3.25rem)] leading-none font-medium tracking-[-0.045em] text-text-primary"
               value={item.value}
             />
             <span
               className={cn(
-                "text-body-md break-words text-text-secondary",
+                "text-body-sm break-words text-text-secondary sm:text-body-md",
                 item.href &&
                   "underline decoration-transparent underline-offset-4 transition-colors duration-150 group-hover:decoration-current",
               )}

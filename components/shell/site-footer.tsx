@@ -17,14 +17,14 @@ const elsewhere: readonly { label: string; href: string; me?: boolean }[] = [
 ];
 
 const link =
-  "inline-flex min-h-11 items-center text-body-sm text-text-secondary transition-colors duration-150 hover:text-text-primary lg:min-h-8";
+  "flex min-h-11 items-center text-body-sm text-text-secondary transition-colors duration-150 hover:text-text-primary lg:min-h-8";
 
 /** Orientation only: pages own their closing call to action. */
 export function SiteFooter() {
   return (
-    <footer className="mt-24 md:mt-32">
+    <footer className="mt-20 md:mt-32">
       <div className="shell-container">
-        <div className="grid gap-12 border-t border-border-hairline pt-12 md:grid-cols-12">
+        <div className="grid gap-8 border-t md:gap-12 border-border-hairline pt-12 md:grid-cols-12">
           <p className="max-w-[34ch] text-body-md text-text-secondary md:col-span-5">
             AI engineer in{" "}
             <Link className="link-dots text-text-primary" href="/ai-developer-ahmedabad">
@@ -34,7 +34,7 @@ export function SiteFooter() {
             production.
           </p>
           <nav aria-label="Site index" className="md:col-span-5">
-            <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-6 min-[360px]:grid-cols-3">
               {indexItems.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -50,7 +50,7 @@ export function SiteFooter() {
             </ul>
           </nav>
           <nav aria-label="Profiles and contact" className="md:col-span-2">
-            <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-1">
+            <ul className="grid grid-cols-2 gap-x-6 min-[360px]:grid-cols-3 md:grid-cols-1">
               {elsewhere.map((item) => {
                 const external = item.href.startsWith("http");
                 return (
@@ -77,10 +77,10 @@ export function SiteFooter() {
             &copy; {new Date().getFullYear()} {site.name}
           </span>
           <nav aria-label="Legal and citation">
-            <ul className="flex flex-wrap gap-x-5">
+            <ul className="flex flex-wrap gap-x-2 -mr-2">
               {[{ path: "/cite", label: "Cite" }, ...legalDocuments].map((doc) => (
                 <li key={doc.path}>
-                  <Link className="inline-flex min-h-11 items-center transition-colors duration-150 hover:text-text-primary" href={doc.path}>
+                  <Link className="inline-flex min-h-11 items-center px-2 transition-colors duration-150 hover:text-text-primary" href={doc.path}>
                     {doc.label}
                   </Link>
                 </li>

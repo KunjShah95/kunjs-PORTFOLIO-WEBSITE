@@ -106,9 +106,27 @@ function SectionBody({ section }: { section: CommercialSection }) {
   }
 
   return (
+    <>
+      {/* Three columns do not fit a phone, so each row becomes its own block
+          instead of a table that has to be dragged sideways. */}
+      <ul aria-label={section.caption} className="flex flex-col border-t border-border-hairline sm:hidden">
+        {section.rows.map((row, index) => (
+          <li className="flex flex-col gap-3 border-b border-border-hairline py-5" key={index}>
+            <p className="text-body-md font-medium text-text-primary">{row[0]}</p>
+            <dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 text-body-sm">
+              {row.slice(1).map((cell, i) => (
+                <div className="contents" key={section.columns[i + 1]}>
+                  <dt className="text-text-muted">{section.columns[i + 1]}</dt>
+                  <dd className="text-text-secondary">{cell}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
     <div
       aria-label={section.caption}
-      className="overflow-x-auto rounded-2xl border border-border-hairline"
+      className="hidden overflow-x-auto rounded-2xl border border-border-hairline sm:block"
       role="region"
       tabIndex={0}
     >
@@ -153,6 +171,7 @@ function SectionBody({ section }: { section: CommercialSection }) {
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 

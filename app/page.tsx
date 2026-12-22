@@ -128,7 +128,7 @@ export default async function HomePage() {
           >
             Selected work
           </SectionTitle>
-          <div className="grid gap-x-6 gap-y-16 md:gap-y-20 lg:grid-cols-12">
+          <div className="grid gap-x-6 gap-y-12 md:gap-y-20 lg:grid-cols-12">
             <div className="lg:col-span-12">
               <WorkCard project={lead} wide />
             </div>
@@ -139,7 +139,7 @@ export default async function HomePage() {
             ))}
           </div>
 
-          <h3 className="mt-24 mb-6 text-[1.5rem] leading-tight font-medium tracking-[-0.025em] text-text-primary md:mt-32">
+          <h3 className="mt-16 mb-6 text-[1.5rem] leading-tight font-medium tracking-[-0.025em] text-text-primary md:mt-32">
             Everything else
           </h3>
           <ProjectIndex
@@ -274,7 +274,7 @@ export default async function HomePage() {
               project and I reply within one working day.
             </p>
             <div className="mt-2 flex w-full flex-wrap items-center gap-2.5">
-              <Button asChild>
+              <Button asChild className="max-sm:w-full">
                 <Link data-track="Contact CTA Clicked" data-track-from="home-cta" href="/contact">
                   Get in touch
                 </Link>

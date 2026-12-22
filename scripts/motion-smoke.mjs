@@ -97,7 +97,13 @@ console.log(`\ndesktop ${DESKTOP.width}x${DESKTOP.height}`);
   await page.getByRole("tab", { name: "Estate360" }).click();
   check(
     "hero tab swaps the recording",
-    (await page.locator("[role='tabpanel'][data-state='active'] video source").first().getAttribute("src")) === "/videos/estate360.webm"
+    (await page.locator("[role='tabpanel'][data-state='active'] video source:not([media])").first().getAttribute("src")) === "/videos/estate360.webm"
+  );
+
+  await page.waitForTimeout(1500);
+  check(
+    "the swapped recording plays",
+    await page.locator("[role='tabpanel'][data-state='active'] video").first().evaluate((v) => !v.paused && v.currentTime > 0)
   );
 
   // Filter pills sit directly in the filter rail and must track the selection.

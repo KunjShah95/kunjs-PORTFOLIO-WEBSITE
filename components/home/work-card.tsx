@@ -29,7 +29,7 @@ export function WorkCard({
     <Link className="group flex h-full flex-col rounded-3xl outline-offset-4" href={`/projects/${project.slug}`}>
       <div
         className={cn(
-          "relative isolate overflow-hidden rounded-3xl px-4 pt-10 md:px-10 md:pt-14",
+          "relative isolate overflow-hidden rounded-3xl px-4 pt-8 md:px-10 md:pt-14",
           wide ? "md:px-14 md:pt-20 lg:px-24" : "lg:h-[30rem]",
         )}
       >
@@ -59,7 +59,7 @@ export function WorkCard({
           <h3 className="text-[1.5rem] leading-tight font-medium tracking-[-0.025em] text-text-primary">{project.title}</h3>
           <p className="mt-2 max-w-[58ch] text-body-md text-text-secondary">{project.summary}</p>
         </div>
-        <dl className={cn("flex flex-wrap gap-x-8 gap-y-3", wide && "lg:col-span-5 lg:justify-end")}>
+        <dl className={cn("grid grid-cols-3 gap-x-4 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-8", wide && "lg:col-span-5 lg:justify-end")}>
           {project.metrics.map((metric) => (
             <div className="flex flex-col-reverse justify-end" key={metric.label}>
               <dt className="text-body-sm text-text-muted">{metric.label}</dt>

@@ -213,7 +213,7 @@ export function CommandPalette() {
         {open && (
           <motion.div
             animate={{ opacity: 1 }}
-            className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh] pb-8"
+            className="fixed inset-0 z-[70] flex items-start justify-center px-3 pt-3 pb-8 sm:px-4 sm:pt-[12vh]"
             exit={{ opacity: 0 }}
             initial={reduce ? false : { opacity: 0 }}
             onKeyDown={onDialogKeyDown}
@@ -231,7 +231,7 @@ export function CommandPalette() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               aria-label="Site search"
               aria-modal="true"
-              className="relative w-full max-w-xl rounded-2xl bg-surface-card border border-border-hairline shadow-[0_24px_60px_-20px_var(--color-shadow)] overflow-hidden flex flex-col max-h-[70vh]"
+              className="relative w-full max-w-xl rounded-2xl bg-surface-card border border-border-hairline shadow-[0_24px_60px_-20px_var(--color-shadow)] overflow-hidden flex flex-col max-h-[52dvh] sm:max-h-[70vh]"
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               initial={reduce ? false : { opacity: 0, y: -12, scale: 0.98 }}
               role="dialog"
@@ -256,6 +256,13 @@ export function CommandPalette() {
                 <kbd className="hidden sm:inline-flex items-center h-5 px-1.5 rounded border border-border-hairline bg-surface-subtle font-label-meta text-label-meta text-text-muted shrink-0">
                   ESC
                 </kbd>
+                <button
+                  className="-mr-2 h-11 shrink-0 px-2 text-body-sm font-medium text-text-primary sm:hidden"
+                  onClick={close}
+                  type="button"
+                >
+                  Cancel
+                </button>
               </div>
 
               {/* -------------------------------------------------- results */}

@@ -282,7 +282,7 @@ function JobEntry({
     >
       {/* Meta rail: the period lives out here now rather than inside the card,
           which is what makes this a timeline instead of a stack of cards. */}
-      <div className="col-span-2 mb-3 flex items-baseline gap-2 lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:mb-0 lg:flex-col lg:items-end lg:gap-0.5 lg:pt-5 lg:text-right">
+      <div className="col-start-2 mb-3 flex items-baseline gap-2 lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:mb-0 lg:flex-col lg:items-end lg:gap-0.5 lg:pt-5 lg:text-right">
         <span className="font-label-meta text-label-meta tabular-nums text-text-secondary">
           {job.period}
         </span>

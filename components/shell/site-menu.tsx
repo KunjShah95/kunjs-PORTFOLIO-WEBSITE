@@ -25,7 +25,7 @@ export function SiteMenu() {
     setOpen(false);
   }
   const lead = primary.flatMap((href) => indexItems.filter((item) => item.href === href));
-  const rest = indexItems.filter((item) => !primary.includes(item.href) && item.href !== "/");
+  const rest = indexItems.filter((item) => !primary.includes(item.href) && !["/", "/contact"].includes(item.href));
 
   return (
     <Dialog.Root onOpenChange={setOpen} open={open}>
@@ -49,13 +49,13 @@ export function SiteMenu() {
               </Button>
             </Dialog.Close>
           </div>
-          <nav aria-label="Menu" className="shell-container flex flex-1 flex-col justify-between gap-10 pt-4 pb-8">
+          <nav aria-label="Menu" className="shell-container flex flex-1 flex-col justify-between gap-6 pt-1 pb-5">
             <ul>
               {lead.map((item) => (
                 <li key={item.href}>
                   <Link
                     className={cn(
-                      "flex min-h-14 items-center text-[2.25rem] leading-none font-medium tracking-[-0.035em]",
+                      "flex min-h-[3.25rem] items-center text-[2.25rem] leading-none font-medium tracking-[-0.035em]",
                       pathname.startsWith(item.href) ? "text-text-primary" : "text-text-primary/80",
                     )}
                     href={item.href}
@@ -66,6 +66,7 @@ export function SiteMenu() {
                 </li>
               ))}
             </ul>
+            <div className="flex flex-col gap-6">
             <ul className="grid grid-cols-2 gap-x-6">
               {rest.map((item) => (
                 <li key={item.href}>
@@ -75,6 +76,19 @@ export function SiteMenu() {
                 </li>
               ))}
             </ul>
+              <div className="flex gap-2.5">
+                <Button asChild className="h-12 flex-1">
+                  <Link data-track="Contact CTA Clicked" data-track-from="menu" href="/contact" onClick={() => setOpen(false)}>
+                    Get in touch
+                  </Link>
+                </Button>
+                <Button asChild className="h-12 flex-1" variant="secondary">
+                  <a data-track="Resume Clicked" data-track-from="menu" href="/kunjshah_cv.pdf" rel="noopener" target="_blank">
+                    Resume
+                  </a>
+                </Button>
+              </div>
+            </div>
           </nav>
         </Dialog.Content>
       </Dialog.Portal>

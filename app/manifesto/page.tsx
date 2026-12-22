@@ -205,7 +205,7 @@ export default function ManifestoPage() {
               Full write-ups, challenges and build notes for every system above
             </span>
             <Link
-              className="group inline-flex items-center gap-1.5 shrink-0 font-body-sm text-body-sm font-medium text-text-primary transition-colors"
+              className="group inline-flex min-h-11 items-center gap-1.5 shrink-0 font-body-sm text-body-sm font-medium text-text-primary transition-colors"
               href="/projects"
             >
               All projects

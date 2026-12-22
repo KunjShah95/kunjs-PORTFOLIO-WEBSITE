@@ -63,7 +63,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       aria-label="Switch between light and dark theme"
-      className={`w-10 h-10 shrink-0 rounded-lg text-text-secondary hover:text-text-primary hover:bg-text-primary/5 flex items-center justify-center pressable ${className ?? ""}`}
+      className={`size-11 lg:size-10 shrink-0 rounded-lg text-text-secondary hover:text-text-primary hover:bg-text-primary/5 flex items-center justify-center pressable ${className ?? ""}`}
       onClick={toggle}
       type="button"
     >
